@@ -1,0 +1,196 @@
+{
+  "id": "scene_05_recommit",
+  "title": "第五场 阿倾修正委托",
+  "entry": "scene_05_recommit.open_stage",
+  "meta": {
+    "time": "周日，近午（承接第四场）",
+    "location": "事务所",
+    "lighting": "冷蓝退去，回到事务所暖光；窗外雨仍在下，天色阴沉",
+    "audio": "雨声、挂钟、主理人手机接连响起的消息提示音（列车时刻提醒、小满的车次动态）",
+    "screen": "recommit",
+    "layer": "reality"
+  },
+  "nodes": [
+    {
+      "id": "scene_05_recommit.open_stage",
+      "type": "narration",
+      "variant": "stage",
+      "text": "工作台上，旧伞已经被修好——伞骨复位。",
+      "next": "scene_05_recommit.branch_repair"
+    },
+    {
+      "id": "scene_05_recommit.branch_repair",
+      "type": "branch",
+      "cases": [
+        {
+          "when": { "variable_eq": ["repair_style", "保留旧痕"] },
+          "next": "scene_05_recommit.repair_kept"
+        }
+      ],
+      "next": "scene_05_recommit.repair_fresh"
+    },
+    {
+      "id": "scene_05_recommit.repair_kept",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主骨处留下一道细细的加固痕迹，清晰可见。",
+      "next": "scene_05_recommit.aqing_reposition"
+    },
+    {
+      "id": "scene_05_recommit.repair_fresh",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主骨处被完全翻新，看不出修补过的痕迹。",
+      "next": "scene_05_recommit.aqing_reposition"
+    },
+    {
+      "id": "scene_05_recommit.aqing_reposition",
+      "type": "narration",
+      "variant": "stage",
+      "text": "阿倾站在伞旁，没有像往常一样靠上去。",
+      "next": "scene_05_recommit.line_aqing_01"
+    },
+    {
+      "id": "scene_05_recommit.line_aqing_01",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "text": "所以，她说“别来”，不是让他别爱她。",
+      "next": "scene_05_recommit.line_steward_01"
+    },
+    {
+      "id": "scene_05_recommit.line_steward_01",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "她是在说，她也爱他。只是她的爱，长着一副生气的样子。",
+      "next": "scene_05_recommit.line_aqing_02"
+    },
+    {
+      "id": "scene_05_recommit.line_aqing_02",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "text": "可他听见的是前一句，她记住的是他的回答。",
+      "next": "scene_05_recommit.stage_touch_umbrella"
+    },
+    {
+      "id": "scene_05_recommit.stage_touch_umbrella",
+      "type": "narration",
+      "variant": "stage",
+      "text": "它伸出手，轻轻碰了碰修好的伞骨。",
+      "next": "scene_05_recommit.line_aqing_03"
+    },
+    {
+      "id": "scene_05_recommit.line_aqing_03",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "text": "他听见“别来”，就以为自己是累赘；她听见“我不能让你淋雨”，就以为他永远不把自己的伤当回事。……我呢？我听见行李箱走远，就替他们把后半段，全想成了我熟悉的样子。",
+      "next": "scene_05_recommit.line_steward_02"
+    },
+    {
+      "id": "scene_05_recommit.line_steward_02",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "现在还想让我，直接把你送到林国平手里吗？",
+      "next": "scene_05_recommit.stage_long_silence"
+    },
+    {
+      "id": "scene_05_recommit.stage_long_silence",
+      "type": "narration",
+      "variant": "stage",
+      "text": "阿倾沉默了很久。窗外有列车远远驶过的声音。",
+      "next": "scene_05_recommit.line_aqing_04"
+    },
+    {
+      "id": "scene_05_recommit.line_aqing_04",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "text": "我不知道。",
+      "next": "scene_05_recommit.stage_first_time_unsure"
+    },
+    {
+      "id": "scene_05_recommit.stage_first_time_unsure",
+      "type": "narration",
+      "variant": "stage",
+      "text": "它第一次没有用“肯定”的语气说话。",
+      "next": "scene_05_recommit.line_aqing_05"
+    },
+    {
+      "id": "scene_05_recommit.line_aqing_05",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "text": "如果他们还是只听自己熟悉的那一部分，我就算被修得再直，陪他去十次南站，也没有用。伞能遮住雨……遮不住没说出口的话。",
+      "next": "scene_05_recommit.stage_write_card"
+    },
+    {
+      "id": "scene_05_recommit.stage_write_card",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主理人拿起委托卡。原来的委托文字下面，它写下新的一行。",
+      "next": "scene_05_recommit.commission_card"
+    },
+    {
+      "id": "scene_05_recommit.commission_card",
+      "type": "narration",
+      "variant": "card",
+      "title": "委托记录・委托修正",
+      "lines": [
+        "原委托（已完成修复部分）：修好旧伞，周日雨前送达林国平手中。",
+        "委托修正：如何交付这把伞？",
+        "是照旧送他去南站，是劝他留下、替他传话，是让他们看完彼此的记忆、把话说完，还是——只修好伞，不介入他们的人生。"
+      ],
+      "next": "scene_05_recommit.sfx_phone_vibrate"
+    },
+    {
+      "id": "scene_05_recommit.sfx_phone_vibrate",
+      "type": "audio",
+      "cue": "sfx_phone_message_alert",
+      "text": "主理人手机震动。屏幕上是两条时间提醒。",
+      "next": "scene_05_recommit.system_time_reminders"
+    },
+    {
+      "id": "scene_05_recommit.system_time_reminders",
+      "type": "narration",
+      "variant": "system",
+      "title": "时间提醒",
+      "lines": [
+        "林小满所乘车次：12:40 到站",
+        "林国平的备忘录（B 线可获得 / 或此刻阿倾说出）：11:30 出门，早点到，风大。"
+      ],
+      "next": "scene_05_recommit.line_aqing_06"
+    },
+    {
+      "id": "scene_05_recommit.line_aqing_06",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "望向窗外",
+      "emotion": "动摇",
+      "text": "快十一点半了。老林要换鞋了。",
+      "next": "scene_05_recommit.choice_5_1"
+    },
+    {
+      "id": "scene_05_recommit.choice_5_1",
+      "type": "choice",
+      "prompt": "选择 5-1：进入第六场前的最后确认",
+      "hint": "系统在此向玩家简要展示：已获线索、真相完整度、小满意愿、介入倾向（可在右侧线索册与下方状态栏查看）。",
+      "options": [
+        {
+          "id": "proceed",
+          "text": "盘点完毕，就这样行动",
+          "note": "进入第六场：现实干预",
+          "next": "scene_05_recommit.checkpoint_04"
+        }
+      ]
+    },
+    {
+      "id": "scene_05_recommit.checkpoint_04",
+      "type": "checkpoint",
+      "checkpoint_id": "checkpoint_04",
+      "label": "存档点 ④：最终干预前",
+      "next_scene": "scene_06_intervention"
+    }
+  ]
+}

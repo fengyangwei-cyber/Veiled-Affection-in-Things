@@ -1,0 +1,25 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.log
+
+# Vite
+.vite/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# Build output
+build/

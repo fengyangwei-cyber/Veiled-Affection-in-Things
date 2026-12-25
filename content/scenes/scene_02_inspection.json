@@ -1,0 +1,408 @@
+{
+  "id": "scene_02_inspection",
+  "title": "第二场 初次检查",
+  "entry": "scene_02_inspection.open",
+  "meta": {
+    "time": "周五，19:00–20:00",
+    "location": "事务所・工作台",
+    "lighting": "工作台射灯集中照亮旧伞，四周压暗；记忆闪回时切冷蓝光",
+    "audio": "雨声变弱，工具轻碰声、伞骨开合的金属声",
+    "screen": "workbench",
+    "layer": "reality"
+  },
+  "nodes": [
+    {
+      "id": "scene_02_inspection.open",
+      "type": "narration",
+      "variant": "stage",
+      "text": "阿倾的“本体”——那把藏青色旧伞平放在工作台上；拟人化的阿倾坐在工作台边的高脚凳上，紧张地看着主理人的手，像在看体检报告。",
+      "next": "scene_02_inspection.line_steward_01"
+    },
+    {
+      "id": "scene_02_inspection.line_steward_01",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "我先检查。你别紧张。",
+      "next": "scene_02_inspection.line_aqing_01"
+    },
+    {
+      "id": "scene_02_inspection.line_aqing_01",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "我不紧张。一把伞，有什么好紧张的。",
+      "next": "scene_02_inspection.stage_fidget"
+    },
+    {
+      "id": "scene_02_inspection.stage_fidget",
+      "type": "narration",
+      "variant": "stage",
+      "text": "它说话时，手指不自觉地抠着右袖的湿痕。",
+      "next": "scene_02_inspection.inspection_hub"
+    },
+    {
+      "id": "scene_02_inspection.inspection_hub",
+      "type": "choice",
+      "prompt": "选择 2-1：先检查哪里？",
+      "hint": "玩家可自由选择四条线索的检查顺序，顺序不影响结果，仅影响阿倾的反应台词。",
+      "layout": "grid",
+      "options": [
+        {
+          "id": "inspect_repairs",
+          "text": "检查伞骨：七处修理痕迹",
+          "condition": { "not": { "has_clue": "clue_01" } },
+          "next": "scene_02_inspection.clue_01_stage"
+        },
+        {
+          "id": "inspect_grips",
+          "text": "检查伞柄：两处握持痕迹",
+          "condition": { "not": { "has_clue": "clue_02" } },
+          "next": "scene_02_inspection.clue_02_stage"
+        },
+        {
+          "id": "inspect_handwriting",
+          "text": "翻开伞内侧：儿童字迹",
+          "condition": { "not": { "has_clue": "clue_03" } },
+          "next": "scene_02_inspection.clue_03_stage"
+        },
+        {
+          "id": "inspect_fracture",
+          "text": "查看断口：新断骨与灰色颗粒",
+          "condition": { "not": { "has_clue": "clue_04" } },
+          "next": "scene_02_inspection.clue_04_stage"
+        },
+        {
+          "id": "listen_sound",
+          "text": "戴上手套，握住断骨，听听看",
+          "note": "四条线索检查完毕后解锁",
+          "condition": {
+            "all_of": [
+              { "has_clue": "clue_01" },
+              { "has_clue": "clue_02" },
+              { "has_clue": "clue_03" },
+              { "has_clue": "clue_04" }
+            ]
+          },
+          "next": "scene_02_inspection.sound_stage"
+        }
+      ]
+    },
+    {
+      "id": "scene_02_inspection.clue_01_stage",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主理人逐节检查伞骨。伞骨上有七处明显的修理痕迹：铁丝缠绕、胶水加固、不同型号的零件、新旧不一的铆钉。",
+      "next": "scene_02_inspection.clue_01_line_steward"
+    },
+    {
+      "id": "scene_02_inspection.clue_01_line_steward",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "断过很多次。",
+      "next": "scene_02_inspection.clue_01_line_aqing"
+    },
+    {
+      "id": "scene_02_inspection.clue_01_line_aqing",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "立刻",
+      "text": "七次。老林每次都修，从不肯换。",
+      "next": "scene_02_inspection.clue_01_stage_correction"
+    },
+    {
+      "id": "scene_02_inspection.clue_01_stage_correction",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主理人的手指停在同一根主伞骨上。那里有反复校正的痕迹——金属被掰开过、调整过、再固定，表面布满细密的校正划痕，比其他六处都多。",
+      "next": "scene_02_inspection.clue_01_repairs"
+    },
+    {
+      "id": "scene_02_inspection.clue_01_repairs",
+      "type": "clue",
+      "clue_id": "clue_01",
+      "title": "七处修理痕迹",
+      "description": "伞骨多次损坏，林国平每次都选择修理而非丢弃；其中同一根主伞骨被反复校正、调整过很多次，不像只为“修好”，更像有人在反复调试它的角度。",
+      "effects": { "add_clues": ["clue_01"] },
+      "next": "scene_02_inspection.clue_01_line_aqing_03"
+    },
+    {
+      "id": "scene_02_inspection.clue_01_line_aqing_03",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "目光闪了一下",
+      "text": "……他手笨，修不好，就多试几次。",
+      "next": "scene_02_inspection.inspection_hub"
+    },
+    {
+      "id": "scene_02_inspection.clue_02_stage",
+      "type": "narration",
+      "variant": "stage",
+      "text": "伞柄上有两处深浅不同的包浆与磨损。一处宽大、有力，是成年男人常年握持留下的；另一处位置明显偏低，握痕小而浅，像是一个孩子曾经努力踮起脚、双手抱着伞柄留下的。",
+      "next": "scene_02_inspection.clue_02_grips"
+    },
+    {
+      "id": "scene_02_inspection.clue_02_grips",
+      "type": "clue",
+      "clue_id": "clue_02",
+      "title": "两处握持痕迹",
+      "description": "一处属于成年男人林国平；另一处位置较低，是年幼的林小满踮脚握伞留下的。",
+      "effects": { "add_clues": ["clue_02"] },
+      "next": "scene_02_inspection.clue_02_line_aqing"
+    },
+    {
+      "id": "scene_02_inspection.clue_02_line_aqing",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "声音软下来",
+      "text": "小满小时候，非要自己撑伞。她那么矮，举不动，就抱着伞柄，整个人挂在上面。",
+      "next": "scene_02_inspection.inspection_hub"
+    },
+    {
+      "id": "scene_02_inspection.clue_03_stage",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主理人翻开伞的内侧。靠近伞沿的位置，有一行早已褪色、却被人用透明胶带小心保护起来的儿童铅笔字，字迹歪歪扭扭：",
+      "next": "scene_02_inspection.clue_03_quote"
+    },
+    {
+      "id": "scene_02_inspection.clue_03_quote",
+      "type": "narration",
+      "variant": "prop",
+      "text": "“爸爸，你的肩膀又湿了。”",
+      "next": "scene_02_inspection.clue_03_handwriting"
+    },
+    {
+      "id": "scene_02_inspection.clue_03_handwriting",
+      "type": "clue",
+      "clue_id": "clue_03",
+      "title": "内侧儿童字迹",
+      "description": "年幼的林小满写下，被仔细保护至今。",
+      "effects": { "add_clues": ["clue_03"] },
+      "next": "scene_02_inspection.clue_03_line_aqing"
+    },
+    {
+      "id": "scene_02_inspection.clue_03_line_aqing",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "别过脸",
+      "text": "她写的。那年她三年级。老林看到以后，在阳台坐了一晚上，第二天又来接她。",
+      "next": "scene_02_inspection.inspection_hub"
+    },
+    {
+      "id": "scene_02_inspection.clue_04_stage",
+      "type": "narration",
+      "variant": "stage",
+      "text": "最新的断口在主伞骨中段，断口很新，金属茬口发亮。断口缝隙与伞面边缘沾着一些灰色颗粒，不是泥土，质地粗糙，像是某种地坪涂层的碎屑。",
+      "next": "scene_02_inspection.clue_04_prop"
+    },
+    {
+      "id": "scene_02_inspection.clue_04_prop",
+      "type": "narration",
+      "variant": "prop",
+      "text": "灰色颗粒被主理人用镊子取下，放进透明证物袋。",
+      "next": "scene_02_inspection.clue_04_line_steward"
+    },
+    {
+      "id": "scene_02_inspection.clue_04_line_steward",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "这不是家里的东西。",
+      "next": "scene_02_inspection.clue_04_line_aqing"
+    },
+    {
+      "id": "scene_02_inspection.clue_04_line_aqing",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "低声",
+      "text": "……南站。南站外面的地，上个月新刷了一层灰色的东西，滑得很。",
+      "next": "scene_02_inspection.clue_04_fracture"
+    },
+    {
+      "id": "scene_02_inspection.clue_04_fracture",
+      "type": "clue",
+      "clue_id": "clue_04",
+      "title": "新断骨与灰色颗粒",
+      "description": "断口很新，沾有南站新铺设的灰色防滑地坪颗粒；断骨与南站摔倒事件直接相关。",
+      "effects": { "add_clues": ["clue_04"] },
+      "next": "scene_02_inspection.inspection_hub"
+    },
+    {
+      "id": "scene_02_inspection.sound_stage",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主理人戴上手套，握住断骨，闭上眼。",
+      "next": "scene_02_inspection.sound_audio_env"
+    },
+    {
+      "id": "scene_02_inspection.sound_audio_env",
+      "type": "audio",
+      "cue": "sfx_env_suction_rain_broadcast",
+      "text": "所有环境声骤然抽空，只剩刺耳的雨声、南站广播的混响、急促的脚步——",
+      "next": "scene_02_inspection.sound_visual_mind"
+    },
+    {
+      "id": "scene_02_inspection.sound_visual_mind",
+      "type": "visual",
+      "layer": "mind",
+      "effect": "memory_flash_cold_blue",
+      "text": "冷蓝。",
+      "next": "scene_02_inspection.sound_fragment_xiaoman"
+    },
+    {
+      "id": "scene_02_inspection.sound_fragment_xiaoman",
+      "type": "dialogue",
+      "speaker": "林小满",
+      "direction": "声音碎片，带着哭腔与怒气",
+      "text": "我说了……别来……",
+      "next": "scene_02_inspection.sound_fragment_guoping"
+    },
+    {
+      "id": "scene_02_inspection.sound_fragment_guoping",
+      "type": "dialogue",
+      "speaker": "林国平",
+      "direction": "声音碎片，喘着气",
+      "text": "你难得回来，我不能……",
+      "next": "scene_02_inspection.sound_audio_collapse"
+    },
+    {
+      "id": "scene_02_inspection.sound_audio_collapse",
+      "type": "audio",
+      "cue": "sfx_fall_umbrella_break_luggage",
+      "text": "重物倒地的闷响、伞骨折断的脆响、行李箱滚轮声——",
+      "next": "scene_02_inspection.sound_cutoff"
+    },
+    {
+      "id": "scene_02_inspection.sound_cutoff",
+      "type": "narration",
+      "variant": "stage",
+      "effect": "sound_cutoff",
+      "text": "声音在最关键处戛然而止，像被人一把掐断。",
+      "next": "scene_02_inspection.clue_05_incomplete_sound"
+    },
+    {
+      "id": "scene_02_inspection.clue_05_incomplete_sound",
+      "type": "clue",
+      "clue_id": "clue_05",
+      "title": "残缺的声音",
+      "description": "林小满：“我说了……别来……”；林国平：“你难得回来，我不能……”；随后是重物倒地的闷响、伞骨折断的脆响、行李箱滚轮声——声音在最高点戛然而止。冲突片段的记忆在骨折处中断。",
+      "effects": { "add_clues": ["clue_05"] },
+      "next": "scene_02_inspection.sound_back_to_reality"
+    },
+    {
+      "id": "scene_02_inspection.sound_back_to_reality",
+      "type": "visual",
+      "layer": "reality",
+      "effect": "return_to_workbench",
+      "text": "主理人睁眼，回到暖黄的工作台。",
+      "next": "scene_02_inspection.sound_line_aqing_react"
+    },
+    {
+      "id": "scene_02_inspection.sound_line_aqing_react",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "正盯着它",
+      "text": "你也听到了。她在怪他。她每次都这样，嘴上说不用，看到他摔了，又只会发脾气。",
+      "next": "scene_02_inspection.choice_2_2"
+    },
+    {
+      "id": "scene_02_inspection.choice_2_2",
+      "type": "choice",
+      "prompt": "选择 2-2：主理人的态度",
+      "hint": "记录为 attitude，不锁后续内容",
+      "options": [
+        {
+          "id": "doubt",
+          "text": "“也许她不是怪他。”",
+          "note": "质疑倾向 +1",
+          "effects": { "attitude": "质疑" },
+          "next": "scene_02_inspection.line_aqing_summary"
+        },
+        {
+          "id": "agree",
+          "text": "“先按你知道的来。”",
+          "note": "暂时认同阿倾，阿倾明显松一口气",
+          "effects": { "attitude": "认同" },
+          "next": "scene_02_inspection.line_aqing_summary"
+        },
+        {
+          "id": "neutral",
+          "text": "不表态，继续检查。",
+          "note": "中立",
+          "effects": { "attitude": "中立" },
+          "next": "scene_02_inspection.line_aqing_summary"
+        }
+      ]
+    },
+    {
+      "id": "scene_02_inspection.line_aqing_summary",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "认真地、近乎固执地总结",
+      "text": "我了解他们十五年。小满说“不用”，就是小时候那句“你以后不用来接我”——她心里是盼着他来的。只要我修直了，后天他顺利接到她，一切就跟上一次……不，跟上十五年里的每一次一样。",
+      "next": "scene_02_inspection.stage_steward_looks"
+    },
+    {
+      "id": "scene_02_inspection.stage_steward_looks",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主理人没有立刻回答。它看着证物袋里的灰色颗粒，又看了看那行儿童字。",
+      "next": "scene_02_inspection.line_steward_ask"
+    },
+    {
+      "id": "scene_02_inspection.line_steward_ask",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "你刚才说，修好以后，要我把你送到他手里。你自己不能回去？",
+      "next": "scene_02_inspection.stage_aqing_silence"
+    },
+    {
+      "id": "scene_02_inspection.stage_aqing_silence",
+      "type": "narration",
+      "variant": "stage",
+      "text": "阿倾沉默了一会儿，倾斜的影子在墙上轻轻晃。",
+      "next": "scene_02_inspection.line_aqing_confession"
+    },
+    {
+      "id": "scene_02_inspection.line_aqing_confession",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "我们这种东西……心意在的时候，能走、能说话、能来求你。等你把我修好了，心意了了，我大概……就只是一把伞了。",
+      "next": "scene_02_inspection.stage_aqing_smile"
+    },
+    {
+      "id": "scene_02_inspection.stage_aqing_smile",
+      "type": "narration",
+      "variant": "stage",
+      "text": "它抬起头，努力笑了一下。",
+      "next": "scene_02_inspection.line_aqing_request"
+    },
+    {
+      "id": "scene_02_inspection.line_aqing_request",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "所以拜托你，亲自把我交给他。别让我在半路又断掉。",
+      "next": "scene_02_inspection.sfx_clock_nine"
+    },
+    {
+      "id": "scene_02_inspection.sfx_clock_nine",
+      "type": "audio",
+      "cue": "amb_rain_clock_nine",
+      "text": "雨声中，挂钟敲了九下。",
+      "next": "scene_02_inspection.visual_fade_out"
+    },
+    {
+      "id": "scene_02_inspection.visual_fade_out",
+      "type": "visual",
+      "layer": "reality",
+      "effect": "light_fade_out",
+      "text": "灯光渐暗，第二场结束。",
+      "next": "scene_02_inspection.checkpoint_02"
+    },
+    {
+      "id": "scene_02_inspection.checkpoint_02",
+      "type": "checkpoint",
+      "checkpoint_id": "checkpoint_02",
+      "label": "存档点 ②：四条基础线索已获得；残缺声音已听取",
+      "next_scene": "scene_03_investigation"
+    }
+  ]
+}

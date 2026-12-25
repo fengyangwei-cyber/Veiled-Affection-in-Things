@@ -1,0 +1,264 @@
+{
+  "id": "scene_01_arrival",
+  "title": "第一场 雨夜来客",
+  "entry": "scene_01_arrival.open",
+  "next_scene": "scene_02_inspection",
+  "meta": {
+    "time": "周五，18:40，事务所即将打烊",
+    "location": "旧物修复店・事务所",
+    "lighting": "室内暖黄灯，窗外冷蓝雨幕；门口挂着“营业中”小牌",
+    "audio": "持续雨声、偶尔驶过的车轮碾水声、挂钟滴答",
+    "screen": "office",
+    "layer": "reality"
+  },
+  "nodes": [
+    {
+      "id": "scene_01_arrival.open",
+      "type": "narration",
+      "variant": "stage",
+      "text": "店面不大，柜台后是工具墙，伞架、台灯、几只待修的旧物。主理人正在关灯、收拾台面。门铃没有被按响，门却被轻轻顶开了。",
+      "next": "scene_01_arrival.sfx_door"
+    },
+    {
+      "id": "scene_01_arrival.sfx_door",
+      "type": "audio",
+      "cue": "sfx_door_hinge_rain_in",
+      "text": "门轴轻响，雨声一下子涌进来，又被关上的门截断。",
+      "next": "scene_01_arrival.stage_aqing_enters"
+    },
+    {
+      "id": "scene_01_arrival.stage_aqing_enters",
+      "type": "narration",
+      "variant": "stage",
+      "text": "阿倾走进来。它“倒着”进门——身体微微后倾、向一侧歪着，像一根被雨压弯的伞骨；收拢的伞骨轮廓像一件湿透的衣摆。它走过的地板上没有脚印和水渍，只有它的右袖，是一片深下去的湿痕，仿佛永远不会干。",
+      "next": "scene_01_arrival.line_aqing_01"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_01",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "认真地、微微鞠躬",
+      "text": "请问，这里……能修伞吗？",
+      "next": "scene_01_arrival.line_steward_01"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_01",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "可以。你想修哪里？",
+      "next": "scene_01_arrival.line_aqing_02"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_02",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "把我修直。",
+      "next": "scene_01_arrival.line_aqing_03"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_03",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "顿了顿，望向窗外的雨",
+      "text": "后天有雨。小满回来，老林还要去南站接她。",
+      "next": "scene_01_arrival.line_steward_02"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_02",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "她希望他来接吗？",
+      "next": "scene_01_arrival.line_aqing_04"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_04",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "她说不用。",
+      "next": "scene_01_arrival.line_steward_03"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_03",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "那为什么还要去？",
+      "next": "scene_01_arrival.line_aqing_05"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_05",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "几乎立刻回答，像背过很多遍",
+      "text": "她小时候也总这么说。可每次在学校门口看到我，她都会笑。",
+      "next": "scene_01_arrival.choice_1_1"
+    },
+    {
+      "id": "scene_01_arrival.choice_1_1",
+      "type": "choice",
+      "prompt": "选择 1-1",
+      "options": [
+        {
+          "id": "accept_directly",
+          "text": "“先说说委托吧。”",
+          "note": "进入正式委托",
+          "effects": { "intervene": "-1" },
+          "next": "scene_01_arrival.line_steward_04"
+        },
+        {
+          "id": "ask_more",
+          "text": "“你好像很确定她的心思。再聊聊？”",
+          "note": "追加追问，获得额外信息后再进入委托",
+          "effects": { "intervene": "+1" },
+          "next": "scene_01_arrival.inquiry_01"
+        }
+      ]
+    },
+    {
+      "id": "scene_01_arrival.inquiry_01",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "你跟了他们很久？",
+      "next": "scene_01_arrival.inquiry_02"
+    },
+    {
+      "id": "scene_01_arrival.inquiry_02",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "十五年，也许更久。我是老林用第一笔退休金买的。小满小学第一天，就是我接的。",
+      "next": "scene_01_arrival.inquiry_03"
+    },
+    {
+      "id": "scene_01_arrival.inquiry_03",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "那你为什么觉得，这次会出问题？",
+      "next": "scene_01_arrival.inquiry_04"
+    },
+    {
+      "id": "scene_01_arrival.inquiry_04",
+      "type": "narration",
+      "variant": "stage",
+      "text": "阿倾下意识地缩了缩右袖。",
+      "next": "scene_01_arrival.inquiry_05"
+    },
+    {
+      "id": "scene_01_arrival.inquiry_05",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "上个月……没接到她。是我的伞骨，突然断了。",
+      "next": "scene_01_arrival.clue_00_background"
+    },
+    {
+      "id": "scene_01_arrival.clue_00_background",
+      "type": "clue",
+      "clue_id": "clue_00",
+      "title": "委托背景",
+      "description": "上个月南站接站失败，直接原因是旧伞伞骨折断；阿倾对此怀有强烈自责。",
+      "effects": { "add_clues": ["clue_00"] },
+      "next": "scene_01_arrival.line_aqing_06"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_06",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "抬头，语气近乎恳求",
+      "text": "这次不能再出错了。后天之前，把我修好，送到老林手里。他腿不好，走得慢，有我在，至少……至少他肩膀不会再全湿。",
+      "next": "scene_01_arrival.line_steward_04"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_04",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "委托内容是？",
+      "next": "scene_01_arrival.line_aqing_07"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_07",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "修好我，在后天之前，把我送到林国平手里。",
+      "next": "scene_01_arrival.stage_commission_card"
+    },
+    {
+      "id": "scene_01_arrival.stage_commission_card",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主理人取出委托卡，写下核心委托记录。",
+      "next": "scene_01_arrival.commission_card"
+    },
+    {
+      "id": "scene_01_arrival.commission_card",
+      "type": "narration",
+      "variant": "card",
+      "title": "委托记录・第一案",
+      "lines": [
+        "委托人：阿倾（藏青色旧伞）",
+        "委托人诉求：修复伞骨，于周日雨前送达林国平手中。",
+        "待解问题：",
+        "林小满说“不用接”，真正的意思，是否仍然是“希望你来”？"
+      ],
+      "next": "scene_01_arrival.line_steward_05"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_05",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "direction": "写完，抬眼",
+      "text": "如果答案是否定的呢？",
+      "next": "scene_01_arrival.line_aqing_08"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_08",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "愣住，倾斜的身体晃了一下，像没听懂这个问题",
+      "text": "……不会的。她看到我，会笑的。",
+      "next": "scene_01_arrival.sfx_rain_clock"
+    },
+    {
+      "id": "scene_01_arrival.sfx_rain_clock",
+      "type": "audio",
+      "cue": "amb_rain_swell_clock_1845",
+      "text": "雨声渐强，挂钟指向 18:45。",
+      "next": "scene_01_arrival.line_aqing_09"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_09",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "声音低下去",
+      "text": "我今晚可以留在这里吗？我怕……我怕我这个样子走回去，路上又断一次。",
+      "next": "scene_01_arrival.stage_stay"
+    },
+    {
+      "id": "scene_01_arrival.stage_stay",
+      "type": "narration",
+      "variant": "stage",
+      "text": "主理人看了它一眼，把伞架旁最稳的位置腾出来。阿倾走过去，像一个终于坐下的人，轻轻靠在伞架边。",
+      "next": "scene_01_arrival.line_aqing_10"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_10",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "direction": "几乎是自言自语",
+      "text": "修好了就好了。修直了，就不会再出错了。",
+      "next": "scene_01_arrival.visual_fade_out"
+    },
+    {
+      "id": "scene_01_arrival.visual_fade_out",
+      "type": "visual",
+      "layer": "reality",
+      "effect": "light_fade_out",
+      "text": "灯光渐暗，第一场结束。",
+      "next": "scene_01_arrival.checkpoint_01"
+    },
+    {
+      "id": "scene_01_arrival.checkpoint_01",
+      "type": "checkpoint",
+      "checkpoint_id": "checkpoint_01",
+      "label": "存档点 ①：委托已接受",
+      "next_scene": "scene_02_inspection"
+    }
+  ]
+}

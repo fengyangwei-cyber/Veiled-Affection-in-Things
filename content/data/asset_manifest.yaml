@@ -1,0 +1,60 @@
+# 《万物告白事务所》资源清单
+# 规范：docs/02_design/04_资源清单与制作流程.md
+# 状态枚举：待做 / 占位 / 制作中 / 已接入 / 已验收
+# 授权枚举：CC0 / 可商用 / 自行制作 / AI生成-需确认比赛合规 / 需确认
+
+version: v0.1
+updated_at: "2026-12-26"
+
+assets:
+  - id: ASSET_001
+    type: 场景
+    name: 事务所夜景（现实层）
+    file: bg_office_night.webp
+    path: assets/images/bg/bg_office_night.webp
+    spec: 1920x1080 WebP（q82，源样张见 assets/samples/）
+    usage: 第一场 雨夜来客（scene_01_arrival）事务所主界面背景
+    status: 已接入
+    source: AI 生成（WorkBuddy ImageGen）
+    license: AI生成-需确认比赛合规
+    priority: P0
+    note: 已接入 SceneBackdrop 组件（reality 层）；已压缩为 WebP（3.4MB -> 321KB，scripts/optimize_assets.py）
+
+  - id: ASSET_002
+    type: 场景
+    name: 事务所夜景（心意层）
+    file: bg_office_night_mind.webp
+    path: assets/images/bg/bg_office_night_mind.webp
+    spec: 1920x1080 WebP（q82，源样张见 assets/samples/）
+    usage: 心意层切换（visual 节点 layer=mind）；与 ASSET_001 同构图
+    status: 已接入
+    source: AI 生成（ImageGen 图生图，基于 ASSET_001）
+    license: AI生成-需确认比赛合规
+    priority: P0
+    note: 已接入 SceneBackdrop（mind/memory/restore 层共用，记忆层专属图待补）；同构图双层切换已验证
+
+  - id: ASSET_003
+    type: 立绘
+    name: 阿倾默认立绘
+    file: char_aqing_default.webp
+    path: assets/images/char/char_aqing_default.webp
+    spec: 1024x1536 透明 WebP（RGBA，AI matting 抠图，q90）
+    usage: 第一场/第二场对话；阿倾默认状态（右袖湿痕；体态微倾由 CSS rotate(-1.6deg) 呈现）
+    status: 已接入
+    source: AI 生成（ImageGen）+ AI 抠图（matting）
+    license: AI生成-需确认比赛合规
+    priority: P0
+    note: 已接入 CharacterSprite（office/workbench 现实层显示，mind 层隐去，含 idle 摇摆动画）；正式稿需重画加强倾斜
+
+  - id: ASSET_004
+    type: 物品
+    name: 旧伞断骨态
+    file: obj_umbrella_broken.webp
+    path: assets/images/obj/obj_umbrella_broken.webp
+    spec: 1024x1536 透明 WebP（RGBA，AI matting 抠图，q90）
+    usage: 第二场 初次检查（scene_02_inspection）断骨发现；南站还原物品卡
+    status: 制作中
+    source: AI 生成（ImageGen）+ AI 抠图（matting）
+    license: AI生成-需确认比赛合规
+    priority: P0
+    note: 已通过测试与构建；待接入工作台检查界面后转已接入
