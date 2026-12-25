@@ -8,7 +8,9 @@ import DialogueBox from '@/components/dialogue/DialogueBox.vue'
 import MessageComposer from '@/components/dialogue/MessageComposer.vue'
 import RestoreBoard from '@/components/restore-board/RestoreBoard.vue'
 import CharacterSprite from '@/components/scene/CharacterSprite.vue'
+import GuestSprite from '@/components/scene/GuestSprite.vue'
 import SceneBackdrop from '@/components/scene/SceneBackdrop.vue'
+import UmbrellaEvidence from '@/components/scene/UmbrellaEvidence.vue'
 import SceneIntro from '@/components/scene/SceneIntro.vue'
 import StageNarration from '@/components/scene/StageNarration.vue'
 import BackButton from '@/components/ui/BackButton.vue'
@@ -110,6 +112,17 @@ const aqingSpeaking = computed(() => {
   const node = game.node
   return node?.type === 'dialogue' && node.speaker === '阿倾'
 })
+
+// 配角立绘：dialogue 节点的说话人为配角时在舞台左侧显示（小满按场景分童年/成年）
+const guestSpeaker = computed(() => {
+  const node = game.node
+  return node?.type === 'dialogue' ? node.speaker : null
+})
+
+// 断伞证物：工作台检查解锁「新断骨与灰色颗粒」（clue_04）后展示
+const showUmbrellaEvidence = computed(
+  () => props.context === 'workbench' && game.clueIds.includes('clue_04'),
+)
 
 // 阿倾情绪差分：跟随其 dialogue 节点的 emotion 字段；非阿倾节点保持上一状态
 const aqingEmotion = ref('笃定')
@@ -548,6 +561,8 @@ onBeforeUnmount(() => {
 
     <div v-else class="scene-player__layout">
       <section class="stage" @click="tryAdvance">
+        <UmbrellaEvidence :visible="showUmbrellaEvidence" />
+        <GuestSprite :scene-id="game.sceneId" :speaker="guestSpeaker" />
         <CharacterSprite
           :visible="showSprite"
           :speaking="aqingSpeaking"

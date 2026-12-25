@@ -53,11 +53,11 @@ assets:
     path: assets/images/obj/obj_umbrella_broken.webp
     spec: 1024x1536 透明 WebP（RGBA，AI matting 抠图，q90）
     usage: 第二场 初次检查（scene_02_inspection）断骨发现；南站还原物品卡
-    status: 制作中
+    status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图（matting）
     license: AI生成-需确认比赛合规
     priority: P0
-    note: 已通过测试与构建；待接入工作台检查界面后转已接入
+    note: 已接入 UmbrellaEvidence（工作台解锁 clue_04 后作为证物展示）
 
   # ---- 场景背景（G-01 批量，2026-12-26 样张评审通过后制作）----
 
@@ -214,12 +214,12 @@ assets:
     file: char_lin_guoping.webp
     path: assets/images/char/char_lin_guoping.webp
     spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
-    usage: B 线林家对话 / 第六场（多角色演出待接入）
-    status: 制作中
+    usage: B 线林家对话 / 第四场还原 / 第六场 B 线（GuestSprite 按 speaker 显示）
+    status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图
     license: AI生成-需确认比赛合规
     priority: P1
-    note: 六十岁退休老工人、右膝旧伤、克制迟疑；拄伞柄站立体态；待 ScenePlayer 多角色演出接入
+    note: 已接入 GuestSprite（speaker=林国平时舞台左侧显示）；A 线童年段暂用同图，年轻差分待补
 
   - id: ASSET_017
     type: 立绘
@@ -227,12 +227,12 @@ assets:
     file: char_lin_xiaoman.webp
     path: assets/images/char/char_lin_xiaoman.webp
     spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
-    usage: C 线电话/到场 / 第六场回复（多角色演出待接入）
-    status: 制作中
+    usage: C 线电话 / 第四场还原记忆 / 第六场 C 线回复（GuestSprite 按 speaker 显示）
+    status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图
     license: AI生成-需确认比赛合规
     priority: P1
-    note: 二十八岁、疲惫防御带自责、拉行李箱；待 ScenePlayer 多角色演出接入
+    note: 二十八岁、疲惫防御带自责、拉行李箱；已接入 GuestSprite；童年版见 ASSET_019
 
   - id: ASSET_018
     type: 立绘
@@ -240,9 +240,22 @@ assets:
     file: char_station_staff.webp
     path: assets/images/char/char_station_staff.webp
     spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
-    usage: 第四场站务员证词段（多角色演出待接入）
-    status: 制作中
+    usage: 第四场站务员证词段（GuestSprite 按 speaker 显示）
+    status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图
     license: AI生成-需确认比赛合规
     priority: P2
-    note: 铁路制服+反光背心+对讲机；待 ScenePlayer 多角色演出接入
+    note: 铁路制服+反光背心+对讲机；已接入 GuestSprite
+
+  - id: ASSET_019
+    type: 立绘
+    name: 林小满童年立绘（九岁）
+    file: char_lin_xiaoman_child.webp
+    path: assets/images/char/char_lin_xiaoman_child.webp
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    usage: A 线童年记忆（scene_03_investigation_a）speaker=林小满 时显示
+    status: 已接入
+    source: AI 生成（ImageGen 图生图，基于成年小满保持画风）+ AI 抠图
+    license: AI生成-需确认比赛合规
+    priority: P1
+    note: 红领巾、大书包、抱大伞柄挂在头顶、半边淋雨——对应剧本「她那么矮，举不动，就抱着伞柄，整个人挂在上面」

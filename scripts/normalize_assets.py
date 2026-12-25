@@ -44,6 +44,7 @@ CHARACTERS: list[tuple[str, str]] = [
     ("char_aqing_ending3.png", "char_aqing_ending3.png"),
     ("char_lin_guoping.png", "char_lin_guoping.png"),
     ("char_lin_xiaoman.png", "char_lin_xiaoman.png"),
+    ("char_lin_xiaoman_child.png", "char_lin_xiaoman_child.png"),
     ("char_station_staff.png", "char_station_staff.png"),
 ]
 
