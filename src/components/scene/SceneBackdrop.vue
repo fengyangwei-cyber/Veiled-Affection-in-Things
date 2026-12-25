@@ -1,28 +1,75 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import bgOfficeMind from '@assets/images/bg/bg_office_night_mind.webp'
 import bgOfficeReality from '@assets/images/bg/bg_office_night.webp'
+import bgLinHome from '@assets/images/bg/bg_lin_home.webp'
+import bgSchoolGate from '@assets/images/bg/bg_school_gate.webp'
+import bgStationExit from '@assets/images/bg/bg_station_exit.webp'
+import bgWorkbench from '@assets/images/bg/bg_workbench.webp'
 
-const props = defineProps<{ layer: string }>()
+const props = defineProps<{ layer: string; sceneId: string }>()
 
-// reality -> 暖黄夜景；mind/memory/restore -> 冷蓝心意层（记忆层专属背景待补，暂用心意层）
-const realityActive = ref(props.layer === 'reality')
+interface BackdropPair {
+  reality: string
+  other: string
+}
+
+// 场景 -> 背景（02 视觉规范：现实层暖调 / 心意层冷蓝；记忆层旧照片质感由 school_gate 承载）
+const BACKDROP_TABLE: Record<string, BackdropPair> = {
+  scene_01_arrival: { reality: bgOfficeReality, other: bgOfficeMind },
+  scene_02_inspection: { reality: bgWorkbench, other: bgOfficeMind },
+  scene_03_investigation: { reality: bgOfficeReality, other: bgOfficeMind },
+  scene_03_investigation_a: { reality: bgSchoolGate, other: bgSchoolGate },
+  scene_03_investigation_b: { reality: bgLinHome, other: bgOfficeMind },
+  scene_03_investigation_c: { reality: bgOfficeReality, other: bgOfficeMind },
+  scene_04_restore: { reality: bgStationExit, other: bgStationExit },
+  scene_05_recommit: { reality: bgOfficeReality, other: bgOfficeMind },
+  scene_06_intervention: { reality: bgOfficeReality, other: bgOfficeMind },
+}
+
+const DEFAULT_PAIR: BackdropPair = { reality: bgOfficeReality, other: bgOfficeMind }
+
+const layerPair = computed(() => BACKDROP_TABLE[props.sceneId] ?? DEFAULT_PAIR)
+
+function resolveSrc(pair: BackdropPair, layer: string): string {
+  return layer === 'reality' ? pair.reality : pair.other
+}
+
+// 双槽交替：切换前先把新图写入非激活槽，再翻转激活态，保证任意背景变化都有 crossfade
+const slots = ref([
+  { src: resolveSrc(layerPair.value, props.layer), active: true },
+  { src: resolveSrc(layerPair.value, props.layer), active: false },
+])
+let activeIndex = 0
+let lastLayer = props.layer
 
 // 层切换瞬间的过曝闪效：现实层暖白闪、心意层冷蓝闪
 const flash = ref<'' | 'reality' | 'mind'>('')
 let flashTimer: ReturnType<typeof setTimeout> | null = null
 
 watch(
-  () => props.layer,
-  (layer) => {
-    realityActive.value = layer === 'reality'
+  () => `${props.sceneId}:${props.layer}`,
+  () => {
+    const next = resolveSrc(layerPair.value, props.layer)
+    if (slots.value[activeIndex]!.src !== next) {
+      const inactive = activeIndex === 0 ? 1 : 0
+      slots.value[inactive]!.src = next
+      slots.value[inactive]!.active = true
+      slots.value[activeIndex]!.active = false
+      activeIndex = inactive
+    }
+    const layerChanged = lastLayer !== props.layer
+    lastLayer = props.layer
+    if (!layerChanged) {
+      return
+    }
     const reduced =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
       return
     }
-    flash.value = layer === 'reality' ? 'reality' : 'mind'
+    flash.value = props.layer === 'reality' ? 'reality' : 'mind'
     if (flashTimer) {
       clearTimeout(flashTimer)
     }
@@ -36,16 +83,11 @@ watch(
 <template>
   <div class="scene-backdrop" aria-hidden="true">
     <img
+      v-for="(slot, index) in slots"
+      :key="index"
       class="scene-backdrop__img"
-      :class="{ 'scene-backdrop__img--active': realityActive }"
-      :src="bgOfficeReality"
-      alt=""
-      draggable="false"
-    />
-    <img
-      class="scene-backdrop__img"
-      :class="{ 'scene-backdrop__img--active': !realityActive }"
-      :src="bgOfficeMind"
+      :class="{ 'scene-backdrop__img--active': slot.active }"
+      :src="slot.src"
       alt=""
       draggable="false"
     />

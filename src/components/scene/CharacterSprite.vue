@@ -1,11 +1,33 @@
 <script setup lang="ts">
-import charAqing from '@assets/images/char/char_aqing_default.webp'
+import { computed } from 'vue'
+import charAqingDefault from '@assets/images/char/char_aqing_default.webp'
+import charAqingNervous from '@assets/images/char/char_aqing_nervous.webp'
+import charAqingShaken from '@assets/images/char/char_aqing_shaken.webp'
+import charAqingStraighten from '@assets/images/char/char_aqing_straighten.webp'
+import charAqingEnding3 from '@assets/images/char/char_aqing_ending3.webp'
 
 const props = defineProps<{
   visible: boolean
   /** 该角色是否正在说话：说话时立绘提亮聚焦，否则轻微退后 */
   speaking?: boolean
+  /** 阿倾当前情绪差分（取自剧本 dialogue 节点 emotion 字段） */
+  emotion?: string
 }>()
+
+// 剧本 emotion 值 -> 差分立绘（02 视觉规范五档：默认/紧张辩解/动摇沉默/站直又歪回去/结局三）
+const EMOTION_SPRITES: Record<string, string> = {
+  笃定: charAqingDefault,
+  紧张辩解: charAqingNervous,
+  动摇: charAqingShaken,
+  动摇沉默: charAqingShaken,
+  站直又歪回去: charAqingStraighten,
+  结局三: charAqingEnding3,
+}
+
+const spriteSrc = computed(() => {
+  const key = props.emotion ?? ''
+  return EMOTION_SPRITES[key] ?? charAqingDefault
+})
 </script>
 
 <template>
@@ -14,7 +36,7 @@ const props = defineProps<{
       v-if="props.visible"
       class="character-sprite"
       :class="{ 'character-sprite--speaking': props.speaking }"
-      :src="charAqing"
+      :src="spriteSrc"
       alt="阿倾"
       draggable="false"
     />

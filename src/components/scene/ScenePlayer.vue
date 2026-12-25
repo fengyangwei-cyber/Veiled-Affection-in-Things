@@ -111,6 +111,18 @@ const aqingSpeaking = computed(() => {
   return node?.type === 'dialogue' && node.speaker === '阿倾'
 })
 
+// 阿倾情绪差分：跟随其 dialogue 节点的 emotion 字段；非阿倾节点保持上一状态
+const aqingEmotion = ref('笃定')
+
+watch(
+  () => game.node,
+  (node) => {
+    if (node?.type === 'dialogue' && node.speaker === '阿倾' && node.emotion) {
+      aqingEmotion.value = node.emotion
+    }
+  },
+)
+
 // ---- 线索册折叠 ----
 const clueBookCollapsed = computed(() => settings.clueBookCollapsed)
 
@@ -431,7 +443,7 @@ onBeforeUnmount(() => {
     :class="`scene-player--${context}`"
     :data-layer="game.currentLayer"
   >
-    <SceneBackdrop :layer="game.currentLayer" />
+    <SceneBackdrop :layer="game.currentLayer" :scene-id="game.sceneId" />
     <SceneIntro
       :show="introVisible"
       :time="game.scene?.meta.time"
@@ -536,7 +548,11 @@ onBeforeUnmount(() => {
 
     <div v-else class="scene-player__layout">
       <section class="stage" @click="tryAdvance">
-        <CharacterSprite :visible="showSprite" :speaking="aqingSpeaking" />
+        <CharacterSprite
+          :visible="showSprite"
+          :speaking="aqingSpeaking"
+          :emotion="aqingEmotion"
+        />
 
         <div v-if="cueLabel" class="stage__cue">
           <span class="stage__cue-tag">{{ cueLabel.tag }}</span>
