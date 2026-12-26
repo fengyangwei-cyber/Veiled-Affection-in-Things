@@ -1,0 +1,168 @@
+{
+  "project": "万物告白事务所",
+  "episode": "第一案·偏向你的伞",
+  "asset_set": "case01_truth_cg",
+  "version": "1.0",
+  "status": "ready_for_generation",
+  "source_document": "docs/03_production/cg/第一案_偏向你的伞_CG分镜与提示词_v1.0.md",
+  "master": {
+    "landscape": {
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 24
+    },
+    "portrait": {
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 24,
+      "instruction": "独立生成或重新构图，不从横屏裁切"
+    },
+    "container": "mp4",
+    "video_codec": "h264_high",
+    "color_space": "rec709",
+    "burned_in_text": false,
+    "watermark": false
+  },
+  "style_lock": [
+    "原创手绘水彩与细钢笔线稿",
+    "旧纸纤维颗粒",
+    "低饱和电影分镜",
+    "真实克制的表演",
+    "不是3D",
+    "不是写实照片",
+    "不是日式赛璐璐"
+  ],
+  "global_negative_prompt": [
+    "字幕",
+    "水印",
+    "Logo",
+    "平台界面",
+    "乱码文字",
+    "额外手指",
+    "畸形手掌",
+    "多余肢体",
+    "人物换脸",
+    "服装变色",
+    "五官漂移",
+    "雨向跳变",
+    "3D渲染",
+    "塑料皮肤",
+    "过度磨皮",
+    "高饱和霓虹",
+    "镜头剧烈抖动",
+    "突然切镜"
+  ],
+  "references": {
+    "lin_guoping": "assets/samples/matted/char_lin_guoping.png",
+    "lin_xiaoman_adult": "assets/samples/matted/char_lin_xiaoman.png",
+    "station_staff": "assets/samples/matted/char_station_staff.png",
+    "umbrella_broken": "assets/samples/matted/obj_umbrella_broken.png",
+    "station_exit": "assets/images/bg/bg_station_exit.webp",
+    "konbini": "assets/images/bg/bg_konbini.webp"
+  },
+  "reference_notes": {
+    "lin_guoping": "参考图含拐杖与折叠伞，仅参考五官、体型和衣服；南站CG中不得出现拐杖或折叠伞，建议另裁头肩服装参考"
+  },
+  "shots": [
+    {
+      "id": "case01_s01_wait",
+      "title": "等待",
+      "start_sec": 0,
+      "duration_sec": 8,
+      "prompt_anchor": "S01｜等待",
+      "references": ["lin_guoping", "station_exit", "umbrella_broken"],
+      "camera": "站厅内侧看向出口，缓慢平稳推近上半身",
+      "visual_beat": "老林提前等在出口，伞始终朝出站方向倾斜，右肩被雨打湿",
+      "continuity": ["旧伞此时尚未折断", "灰褐旧夹克", "雨向左下"],
+      "audio_cue_in": "amb_station_rain",
+      "delivery_landscape": "case01_s01_wait_16x9_1080p.mp4",
+      "delivery_portrait": "case01_s01_wait_9x16_1080p.mp4",
+      "poster_time_sec": 4
+    },
+    {
+      "id": "case01_s02_fall",
+      "title": "断裂",
+      "start_sec": 8,
+      "duration_sec": 6,
+      "prompt_anchor": "S02｜断裂",
+      "references": ["lin_guoping", "station_exit", "umbrella_broken"],
+      "camera": "低机位中远景，固定机位带极轻微雨水震动",
+      "visual_beat": "老林右膝发软滑倒，旧伞脱手，主伞骨折断",
+      "continuity": ["无血腥", "伞落地后保持折断", "灰褐夹克被水打湿"],
+      "audio_cue_in": "sfx_fall_then_bone_break",
+      "delivery_landscape": "case01_s02_fall_16x9_1080p.mp4",
+      "delivery_portrait": "case01_s02_fall_9x16_1080p.mp4",
+      "poster_time_sec": 4.5
+    },
+    {
+      "id": "case01_s03_false_departure",
+      "title": "错误的远去",
+      "start_sec": 14,
+      "duration_sec": 6,
+      "prompt_anchor": "S03｜错误的“远去”",
+      "references": ["lin_xiaoman_adult", "station_exit"],
+      "camera": "贴地受限视角，失焦，边缘轻微水墨扭曲",
+      "visual_beat": "小满背影似乎拖着行李箱离开，实际是不完整的错误记忆",
+      "continuity": ["只给背影和服装轮廓", "不表现清晰正脸", "比真实记忆更冷更模糊"],
+      "audio_cue_in": "amb_rain_lowpass_luggage_away",
+      "delivery_landscape": "case01_s03_false_departure_16x9_1080p.mp4",
+      "delivery_portrait": "case01_s03_false_departure_9x16_1080p.mp4",
+      "poster_time_sec": 3
+    },
+    {
+      "id": "case01_s04_she_returned",
+      "title": "她没有走",
+      "start_sec": 20,
+      "duration_sec": 8,
+      "prompt_anchor": "S04｜她没有走",
+      "references": ["lin_xiaoman_adult", "lin_guoping", "station_exit"],
+      "camera": "中景小幅跟随，小满转身跑开后镜头停住",
+      "visual_beat": "小满冲到父亲身边，把行李箱推到父亲身旁挡风，再转身跑去找人",
+      "continuity": ["父亲仍抱折断旧伞", "小满米色风衣湿透", "行李箱留在父亲处"],
+      "audio_cue_in": "sfx_luggage_stop_wet_steps",
+      "delivery_landscape": "case01_s04_she_returned_16x9_1080p.mp4",
+      "delivery_portrait": "case01_s04_she_returned_9x16_1080p.mp4",
+      "poster_time_sec": 3
+    },
+    {
+      "id": "case01_s05_konbini",
+      "title": "门铃与热水",
+      "start_sec": 28,
+      "duration_sec": 8,
+      "prompt_anchor": "S05｜门铃与热水",
+      "references": ["lin_xiaoman_adult", "konbini"],
+      "camera": "收银台侧后方近景，先手后眼睛，再跟随转身出门",
+      "visual_beat": "小满抓起毛巾和热水，湿手微颤，随后冲回雨幕",
+      "continuity": ["无清楚品牌Logo", "热水容器为浅色无字", "门内微暖门外冷蓝"],
+      "audio_cue_in": "sfx_konbini_doorbell_plastic_bag",
+      "delivery_landscape": "case01_s05_konbini_16x9_1080p.mp4",
+      "delivery_portrait": "case01_s05_konbini_9x16_1080p.mp4",
+      "poster_time_sec": 4
+    },
+    {
+      "id": "case01_s06_press_knee",
+      "title": "按住膝盖",
+      "start_sec": 36,
+      "duration_sec": 12,
+      "prompt_anchor": "S06｜按住膝盖",
+      "references": ["lin_xiaoman_adult", "lin_guoping", "station_staff", "station_exit", "umbrella_broken"],
+      "camera": "中近景开始，缓移看到眼睛与手，最后平稳拉远跟随离开",
+      "visual_beat": "小满用毛巾按住伤处，老林先碰她湿肩；站务员协助，两人一起离开，断伞仍被抱着",
+      "continuity": ["无血液", "无拥抱和解", "旧伞保持折断", "雨仍在下"],
+      "audio_cue_in": "amb_rain_soften_low_piano_optional",
+      "delivery_landscape": "case01_s06_press_knee_16x9_1080p.mp4",
+      "delivery_portrait": "case01_s06_press_knee_9x16_1080p.mp4",
+      "poster_time_sec": 6
+    }
+  ],
+  "game_integration": {
+    "trigger_node": "scene_04_restore.restore_truth",
+    "trigger_outcome": "full",
+    "insert_before": "scene_04_restore.truth_memory_open",
+    "partial_outcome_policy": "不播放完整CG，进入冷色残缺记忆",
+    "wrong_outcome_policy": "停留在还原板并给出声音反馈",
+    "skip_enabled": true,
+    "replay_enabled": true,
+    "reduced_motion_fallback": "显示首帧/关键静帧并用游戏内文字承接"
+  }
+}

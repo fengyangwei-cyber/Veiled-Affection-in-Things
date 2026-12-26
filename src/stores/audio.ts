@@ -5,6 +5,7 @@ import {
   playSfxSequence,
   type SfxKey,
 } from '@/systems/audio/sfxSynth'
+import { startBgm, type BgmHandle, type BgmTrack } from '@/systems/audio/bgmSynth'
 
 /**
  * 音频引擎：Web Audio 三通道（music / ambient / sfx）。
@@ -37,6 +38,7 @@ let ctx: AudioContext | null = null
 let masterGain: GainNode | null = null
 const buses: Record<Bus, GainNode | null> = { music: null, ambient: null, sfx: null }
 let rainVoice: RainVoice | null = null
+let bgmHandle: BgmHandle | null = null
 
 function createNoiseBuffer(audio: AudioContext): AudioBuffer {
   const length = audio.sampleRate * 2
@@ -58,6 +60,7 @@ export const useAudioStore = defineStore('audio', {
     rainActive: false,
     rainDistant: false,
     volumes: { ...DEFAULT_VOLUMES } as Record<Bus, number>,
+    bgmTrack: null as BgmTrack | null,
   }),
 
   actions: {
@@ -84,8 +87,30 @@ export const useAudioStore = defineStore('audio', {
       buses.sfx = audio.createGain()
       buses.sfx.gain.value = this.volumes.sfx
       buses.sfx.connect(masterGain)
+      if (this.bgmTrack) {
+        bgmHandle = startBgm(audio, buses.music, this.bgmTrack)
+      }
       this.started = true
       void audio.resume()
+    },
+
+    /** 切换原创程序化 BGM；同一曲目重复调用不会重启。 */
+    setBgm(track: BgmTrack | null) {
+      if (this.bgmTrack === track) {
+        if (track && !bgmHandle) {
+          this.ensureStarted()
+        }
+        return
+      }
+      this.bgmTrack = track
+      this.ensureStarted()
+      if (bgmHandle) {
+        bgmHandle.stop()
+        bgmHandle = null
+      }
+      if (track && ctx && buses.music) {
+        bgmHandle = startBgm(ctx, buses.music, track)
+      }
     },
 
     /** 设置某一总线音量（0–1），设置面板与总线实时联动 */
@@ -250,6 +275,8 @@ export const useAudioStore = defineStore('audio', {
         rainVoice = null
       }
       this.rainActive = false
+      bgmHandle?.stop()
+      bgmHandle = null
       void ctx?.close().catch(() => undefined)
       ctx = null
       masterGain = null

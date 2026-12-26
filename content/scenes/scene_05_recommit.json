@@ -15,15 +15,46 @@
       "id": "scene_05_recommit.open_stage",
       "type": "narration",
       "variant": "stage",
-      "text": "工作台上，旧伞已经被修好——伞骨复位。",
-      "next": "scene_05_recommit.branch_repair"
+      "text": "主伞骨已经校直。主理人从抽屉里取出一卷新护套，又把老林缠过的铁丝放在旁边。",
+      "next": "scene_05_recommit.choice_repair_style"
+    },
+    {
+      "id": "scene_05_recommit.choice_repair_style",
+      "type": "choice",
+      "prompt": "最后一步：你想怎样修复这把旧伞？",
+      "hint": "修复不是抹掉过去。两种做法都能让它继续遮雨，只决定哪些痕迹留下来。",
+      "options": [
+        {
+          "id": "keep_scars",
+          "text": "保留七处旧痕，只在断骨处加固",
+          "note": "它仍然是一把修过很多次的旧伞，只是这次能稳稳撑开。",
+          "effects": {
+            "repair_style": "保留旧痕"
+          },
+          "next": "scene_05_recommit.branch_repair"
+        },
+        {
+          "id": "make_new",
+          "text": "把主骨完全翻新，让外观尽量像新伞",
+          "note": "旧伤被覆盖，但它经历过的十五年不会因此消失。",
+          "effects": {
+            "repair_style": "全新"
+          },
+          "next": "scene_05_recommit.branch_repair"
+        }
+      ]
     },
     {
       "id": "scene_05_recommit.branch_repair",
       "type": "branch",
       "cases": [
         {
-          "when": { "variable_eq": ["repair_style", "保留旧痕"] },
+          "when": {
+            "variable_eq": [
+              "repair_style",
+              "保留旧痕"
+            ]
+          },
           "next": "scene_05_recommit.repair_kept"
         }
       ],
@@ -47,7 +78,81 @@
       "id": "scene_05_recommit.aqing_reposition",
       "type": "narration",
       "variant": "stage",
-      "text": "阿倾站在伞旁，没有像往常一样靠上去。",
+      "text": "阿倾伸手去接修好的伞。台灯的光穿过它的手心，落在伞柄上。",
+      "next": "scene_05_recommit.return"
+    },
+    {
+      "id": "scene_05_recommit.return",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "以后下雨，我还能来这儿找您吗？",
+      "emotion": "动摇",
+      "next": "scene_05_recommit.clock"
+    },
+    {
+      "id": "scene_05_recommit.clock",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "挂钟跟我说，有些东西修好了，就再也不会说话了。",
+      "direction": "把手藏进袖子里",
+      "next": "scene_05_recommit.wish"
+    },
+    {
+      "id": "scene_05_recommit.wish",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "修好伞骨，只是让你能再撑开。等你牵挂的事有了着落，你才可能变回一把普通的伞。",
+      "next": "scene_05_recommit.fear"
+    },
+    {
+      "id": "scene_05_recommit.fear",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "你害怕吗？",
+      "next": "scene_05_recommit.little"
+    },
+    {
+      "id": "scene_05_recommit.little",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "……有一点。",
+      "emotion": "动摇沉默",
+      "next": "scene_05_recommit.ordinary"
+    },
+    {
+      "id": "scene_05_recommit.ordinary",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "我还想知道，小满以后出门记不记得带伞。老林的膝盖，会不会好一点。",
+      "next": "scene_05_recommit.closer"
+    },
+    {
+      "id": "scene_05_recommit.closer",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "还有，下次他们一起走路的时候……能不能靠得近一点。",
+      "next": "scene_05_recommit.measure"
+    },
+    {
+      "id": "scene_05_recommit.measure",
+      "type": "narration",
+      "variant": "stage",
+      "text": "它用两根手指在柜台上量了量距离，慢慢往中间挪了挪。两道指影碰在了一起。",
+      "next": "scene_05_recommit.let_go"
+    },
+    {
+      "id": "scene_05_recommit.let_go",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "不过，要是他们都好好的……那我不知道，好像也没关系。",
+      "direction": "低头笑了一下",
+      "next": "scene_05_recommit.pause"
+    },
+    {
+      "id": "scene_05_recommit.pause",
+      "type": "narration",
+      "variant": "stage",
+      "text": "我们谁也没出声。挂钟轻轻走了一格。阿倾望着那两道指影，忽然又想起南站的雨。",
       "next": "scene_05_recommit.line_aqing_01"
     },
     {
@@ -55,14 +160,14 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "所以，她说“别来”，不是让他别爱她。",
+      "text": "您说，她那天喊“别来”的时候，是不是吓坏了？",
       "next": "scene_05_recommit.line_steward_01"
     },
     {
       "id": "scene_05_recommit.line_steward_01",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "她是在说，她也爱他。只是她的爱，长着一副生气的样子。",
+      "text": "她看见爸爸坐在雨里，怎么扶都扶不起来。换了我，我也怕。",
       "next": "scene_05_recommit.line_aqing_02"
     },
     {
@@ -70,7 +175,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "可他听见的是前一句，她记住的是他的回答。",
+      "text": "老林一看她急，就只会说“没事”。",
       "next": "scene_05_recommit.stage_touch_umbrella"
     },
     {
@@ -85,14 +190,14 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "他听见“别来”，就以为自己是累赘；她听见“我不能让你淋雨”，就以为他永远不把自己的伤当回事。……我呢？我听见行李箱走远，就替他们把后半段，全想成了我熟悉的样子。",
+      "text": "以前他说没事，我也信。后来我才发现，回家上楼，他得走一层，歇一层。",
       "next": "scene_05_recommit.line_steward_02"
     },
     {
       "id": "scene_05_recommit.line_steward_02",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "现在还想让我，直接把你送到林国平手里吗？",
+      "text": "那……还照咱们说好的，把你送过去吗？",
       "next": "scene_05_recommit.stage_long_silence"
     },
     {
@@ -114,7 +219,7 @@
       "id": "scene_05_recommit.stage_first_time_unsure",
       "type": "narration",
       "variant": "stage",
-      "text": "它第一次没有用“肯定”的语气说话。",
+      "text": "它把伞柄往主理人手边推了半寸，又轻轻拉了回来。",
       "next": "scene_05_recommit.line_aqing_05"
     },
     {
@@ -122,14 +227,14 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "如果他们还是只听自己熟悉的那一部分，我就算被修得再直，陪他去十次南站，也没有用。伞能遮住雨……遮不住没说出口的话。",
+      "text": "以前一下雨，我就知道该往哪边偏。可这回……我想先听听，他俩到底想在哪儿见。",
       "next": "scene_05_recommit.stage_write_card"
     },
     {
       "id": "scene_05_recommit.stage_write_card",
       "type": "narration",
       "variant": "stage",
-      "text": "主理人拿起委托卡。原来的委托文字下面，它写下新的一行。",
+      "text": "主理人翻出那张被阿倾按出折角的委托卡，在原来那行字下面，添了一句。",
       "next": "scene_05_recommit.commission_card"
     },
     {
@@ -174,13 +279,13 @@
     {
       "id": "scene_05_recommit.choice_5_1",
       "type": "choice",
-      "prompt": "选择 5-1：进入第六场前的最后确认",
-      "hint": "系统在此向玩家简要展示：已获线索、真相完整度、小满意愿、介入倾向（可在右侧线索册与下方状态栏查看）。",
+      "prompt": "准备好出门了吗？",
+      "hint": "小满十二点四十到站。老林还在等这把伞。",
       "options": [
         {
           "id": "proceed",
-          "text": "盘点完毕，就这样行动",
-          "note": "进入第六场：现实干预",
+          "text": "收起委托卡，拿上伞。",
+          "note": "门外的雨还在下。",
           "next": "scene_05_recommit.checkpoint_04"
         }
       ]

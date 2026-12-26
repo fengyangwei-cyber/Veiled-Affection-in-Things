@@ -38,7 +38,7 @@ assets:
     name: 阿倾默认立绘
     file: char_aqing_default.webp
     path: assets/images/char/char_aqing_default.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting 抠图，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting 抠图，q96）
     usage: 第一场/第二场对话；阿倾默认状态（右袖湿痕；体态微倾由 CSS rotate(-1.6deg) 呈现）
     status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图（matting）
@@ -51,7 +51,7 @@ assets:
     name: 旧伞断骨态
     file: obj_umbrella_broken.webp
     path: assets/images/obj/obj_umbrella_broken.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting 抠图，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting 抠图，q96）
     usage: 第二场 初次检查（scene_02_inspection）断骨发现；南站还原物品卡
     status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图（matting）
@@ -159,7 +159,7 @@ assets:
     name: 阿倾・动摇沉默差分
     file: char_aqing_shaken.webp
     path: assets/images/char/char_aqing_shaken.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q96）
     usage: dialogue emotion=动摇/动摇沉默（全案 12 处）
     status: 已接入
     source: AI 生成（ImageGen 图生图，input_fidelity=high）+ AI 抠图
@@ -172,7 +172,7 @@ assets:
     name: 阿倾・紧张辩解差分
     file: char_aqing_nervous.webp
     path: assets/images/char/char_aqing_nervous.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q96）
     usage: dialogue emotion=紧张辩解（第一至三场阿倾辩解/恳求节点已标注）
     status: 已接入
     source: AI 生成（ImageGen 图生图）+ AI 抠图
@@ -185,7 +185,7 @@ assets:
     name: 阿倾・站直又歪回去差分
     file: char_aqing_straighten.webp
     path: assets/images/char/char_aqing_straighten.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q96）
     usage: dialogue emotion=站直又歪回去（4 处）
     status: 已接入
     source: AI 生成（ImageGen 图生图）+ AI 抠图
@@ -198,7 +198,7 @@ assets:
     name: 阿倾・结局三差分
     file: char_aqing_ending3.webp
     path: assets/images/char/char_aqing_ending3.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q96）
     usage: 结局三《雨停以后》阿倾状态（预留，待结局演出标注）
     status: 已接入
     source: AI 生成（ImageGen 图生图）+ AI 抠图
@@ -213,7 +213,7 @@ assets:
     name: 林国平立绘
     file: char_lin_guoping.webp
     path: assets/images/char/char_lin_guoping.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q96）
     usage: B 线林家对话 / 第四场还原 / 第六场 B 线（GuestSprite 按 speaker 显示）
     status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图
@@ -226,7 +226,7 @@ assets:
     name: 林小满立绘
     file: char_lin_xiaoman.webp
     path: assets/images/char/char_lin_xiaoman.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q96）
     usage: C 线电话 / 第四场还原记忆 / 第六场 C 线回复（GuestSprite 按 speaker 显示）
     status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图
@@ -239,7 +239,7 @@ assets:
     name: 站务员立绘
     file: char_station_staff.webp
     path: assets/images/char/char_station_staff.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q96）
     usage: 第四场站务员证词段（GuestSprite 按 speaker 显示）
     status: 已接入
     source: AI 生成（ImageGen）+ AI 抠图
@@ -252,7 +252,7 @@ assets:
     name: 林小满童年立绘（九岁）
     file: char_lin_xiaoman_child.webp
     path: assets/images/char/char_lin_xiaoman_child.webp
-    spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
+    spec: 1024x1536 透明 WebP（RGBA，AI matting，q96）
     usage: A 线童年记忆（scene_03_investigation_a）speaker=林小满 时显示
     status: 已接入
     source: AI 生成（ImageGen 图生图，基于成年小满保持画风）+ AI 抠图

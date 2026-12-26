@@ -227,6 +227,7 @@ describe('分支矩阵：真实场景 JSON 从标题走到结局', () => {
         'scene_03_investigation.hub': ['enter_a', 'enter_c', 'finish'],
         ...A_DEEP_CHOICES,
         ...C_GENTLE_CHOICES,
+        'scene_05_recommit.choice_repair_style': 'make_new',
         'scene_06_intervention.final_action': 'action_c',
       },
     })
@@ -239,6 +240,7 @@ describe('分支矩阵：真实场景 JSON 从标题走到结局', () => {
     expect(game.variables.final_action).toBe('C')
     expect(game.variables.truth_level).toBe(2)
     expect(game.variables.cognition).toBeGreaterThanOrEqual(2)
+    expect(game.variables.repair_style).toBe('全新')
     expect(game.clueIds).toEqual(
       expect.arrayContaining([
         'clue_A1',

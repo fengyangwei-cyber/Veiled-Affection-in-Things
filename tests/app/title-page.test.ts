@@ -6,6 +6,7 @@ import TitlePage from '@/app/views/TitlePage.vue'
 import { routes } from '@/router'
 import { createInitialVariables } from '@/systems/narrative/stateMutator'
 import { clearLocalStorageSave, saveToLocalStorage } from '@/systems/save/saveManager'
+import { useAudioStore } from '@/stores/audio'
 import { useGameStore } from '@/stores/game'
 
 async function mountTitlePage() {
@@ -17,7 +18,7 @@ async function mountTitlePage() {
     global: { plugins: [pinia, router] },
   })
   await flushPromises()
-  return { wrapper, router, game: useGameStore(pinia) }
+  return { wrapper, router, game: useGameStore(pinia), audio: useAudioStore(pinia) }
 }
 
 describe('标题页', () => {
@@ -26,11 +27,15 @@ describe('标题页', () => {
   })
 
   it('渲染标题与主菜单入口，无存档时禁用继续游戏', async () => {
-    const { wrapper } = await mountTitlePage()
+    const { wrapper, audio } = await mountTitlePage()
 
     expect(wrapper.get('h1').text()).toBe('万物告白事务所')
     expect(wrapper.text()).toContain('偏向你的伞')
     expect(wrapper.text()).toContain('开始游戏')
+    expect(wrapper.text()).toContain('旧物替他们记得')
+    expect(wrapper.text()).toContain('旧物会开口')
+    expect(wrapper.text()).toContain('记忆会偏听')
+    expect(audio.bgmTrack).toBe('title')
 
     const continueButton = wrapper
       .findAll('button')
@@ -40,7 +45,7 @@ describe('标题页', () => {
     expect(continueButton!.text()).toContain('暂无存档')
   })
 
-  it('点击“开始游戏”进入第一场并跳转到 /office', async () => {
+  it('点击“开始游戏”先进入交互式序章并跳转到 /office', async () => {
     const { wrapper, router, game } = await mountTitlePage()
 
     const startButton = wrapper
@@ -51,8 +56,8 @@ describe('标题页', () => {
     await flushPromises()
 
     expect(router.currentRoute.value.path).toBe('/office')
-    expect(game.sceneId).toBe('scene_01_arrival')
-    expect(game.node?.id).toBe('scene_01_arrival.open')
+    expect(game.sceneId).toBe('scene_00_prologue')
+    expect(game.node?.id).toBe('scene_00_prologue.world_rule')
   })
 
   it('有存档时可以“继续游戏”，恢复到存档点 ①', async () => {

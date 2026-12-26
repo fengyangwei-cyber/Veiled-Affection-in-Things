@@ -7,11 +7,13 @@ import ChoiceList from '@/components/dialogue/ChoiceList.vue'
 import DialogueBox from '@/components/dialogue/DialogueBox.vue'
 import MessageComposer from '@/components/dialogue/MessageComposer.vue'
 import RestoreBoard from '@/components/restore-board/RestoreBoard.vue'
+import TruthRehear from '@/components/scene/TruthRehear.vue'
 import CharacterSprite from '@/components/scene/CharacterSprite.vue'
 import GuestSprite from '@/components/scene/GuestSprite.vue'
 import SceneBackdrop from '@/components/scene/SceneBackdrop.vue'
 import UmbrellaEvidence from '@/components/scene/UmbrellaEvidence.vue'
 import SceneIntro from '@/components/scene/SceneIntro.vue'
+import FirstCaseArt from '@/components/scene/FirstCaseArt.vue'
 import StageNarration from '@/components/scene/StageNarration.vue'
 import BackButton from '@/components/ui/BackButton.vue'
 import { getCluesByScene } from '@/systems/content/clueCatalog'
@@ -26,8 +28,10 @@ import type {
   MemoryNode,
   NarrationNode,
   RestoreNode,
+  RehearingNode,
 } from '@/systems/narrative/sceneLoader'
 import { getScene } from '@/systems/narrative/sceneLoader'
+import { bgmTrackForScene } from '@/systems/audio/bgmSynth'
 import { useGameStore } from '@/stores/game'
 import { useAudioStore } from '@/stores/audio'
 import { useSettingsStore } from '@/stores/settings'
@@ -66,7 +70,9 @@ const stageNarrationNode = computed<NarrationNode | null>(() => {
 })
 
 // 全屏舞台旁白（黑场字幕式演出）时进入沉浸模式：临时收起线索册，让背景与文字居中
-const cinematic = computed(() => Boolean(stageNarrationNode.value))
+const vignette = computed(() => game.node?.vignette)
+const fullFrame = computed(() => ['dark', 'cup', 'watch', 'rain', 'case'].includes(vignette.value ?? ''))
+const cinematic = computed(() => Boolean(stageNarrationNode.value || vignette.value))
 
 const dialogueNode = computed<DialogueNode | NarrationNode | MemoryNode | null>(() => {
   const node = game.node
@@ -100,6 +106,10 @@ const composerNode = computed<ComposerNode | null>(() =>
   game.node?.type === 'composer' ? game.node : null,
 )
 
+const rehearingNode = computed<RehearingNode | null>(() =>
+  game.node?.type === 'rehearing' ? game.node : null,
+)
+
 const endingNode = computed<EndingNode | null>(() =>
   game.node?.type === 'ending' ? game.node : null,
 )
@@ -108,7 +118,10 @@ const clueHighlight = computed(() => clueNode.value?.clue_id ?? null)
 
 // 阿倾以拟人形象贯穿全案：剧本设定"只有主理人看得见它"，玩家视角即主理人视角，
 // 因此事务所、心意层、林家、电话、南站还原与第六场均应显示拟人立绘（现实层中他人看不见）。
-const showSprite = computed(() => !game.finished && Boolean(game.sceneId))
+const showSprite = computed(
+  () => !game.finished && Boolean(game.sceneId) && game.sceneId !== 'scene_00_prologue'
+    && !vignette.value && game.nodeId !== 'scene_01_arrival.sfx_door',
+)
 
 // 说话人联动：阿倾说话时立绘提亮聚焦
 const aqingSpeaking = computed(() => {
@@ -231,6 +244,7 @@ const INTERACTIVE_NODE_TYPES: ReadonlySet<string> = new Set([
   'action',
   'composer',
   'restore',
+  'rehearing',
 ])
 
 const cueLabel = computed(() => {
@@ -291,7 +305,7 @@ const dialogueBoxRef = ref<InstanceType<typeof DialogueBox> | null>(null)
 
 /** 两段式推进：打字未完先跳过打字，再真正推进 */
 function tryAdvance() {
-  if (dialogueBoxRef.value?.skipTyping()) {
+  if (mobileBookOpen.value || rehearingNode.value || dialogueBoxRef.value?.skipTyping()) {
     return
   }
   void handleAdvance()
@@ -321,6 +335,12 @@ async function handleSelect(optionId: string) {
   }
 }
 
+function toggleMuted() {
+  const next = !settings.muted
+  settings.setMuted(next)
+  audio.setMuted(next)
+}
+
 function handleKeydown(event: KeyboardEvent) {
   if (
     event.defaultPrevented ||
@@ -329,6 +349,10 @@ function handleKeydown(event: KeyboardEvent) {
     event.ctrlKey ||
     event.metaKey
   ) {
+    return
+  }
+  if (event.key === 'Escape' && mobileBookOpen.value) {
+    mobileBookOpen.value = false
     return
   }
   const target = event.target as HTMLElement | null
@@ -349,7 +373,7 @@ function handleKeydown(event: KeyboardEvent) {
     event.preventDefault()
     tryAdvance()
   }
-  if (event.key.toLowerCase() === 'c') {
+  if (event.key.toLowerCase() === 'c' && !vignette.value) {
     event.preventDefault()
     toggleClueBook()
   }
@@ -411,13 +435,9 @@ watch(
     mobileBookOpen.value = false
     resetStageScroll()
     window.scrollTo(0, 0)
-    // 双层世界听觉：现实层雨声贴近，心意层雨声变远
-    audio.ensureStarted()
-    audio.startRain()
-    audio.setRainDistant(game.currentLayer !== 'reality')
 
     // 场景切换：先亮出幕间字幕，再释放灯光渐暗的黑场
-    introVisible.value = true
+    introVisible.value = !vignette.value
     if (introTimer) {
       clearTimeout(introTimer)
     }
@@ -436,10 +456,27 @@ watch(
 )
 
 watch(
-  () => game.currentLayer,
-  (layer) => {
+  () => [game.sceneId, game.currentLayer] as const,
+  ([sceneId, layer]) => {
+    if (!sceneId) return
+    audio.startRain()
     audio.setRainDistant(layer !== 'reality')
   },
+  { immediate: true },
+)
+
+watch(
+  () => [game.sceneId, game.currentLayer, game.nodeId] as const,
+  ([sceneId, layer, nodeId]) => {
+    if (sceneId) {
+      audio.setBgm(vignette.value === 'dark' ? null : bgmTrackForScene(sceneId, layer, nodeId))
+      if (nodeId === 'scene_00_prologue.door_shadow') audio.playSfx('door_knock')
+      if (vignette.value === 'watch' || nodeId === 'scene_05_recommit.pause') audio.playSfx('clock_tick')
+      if (vignette.value === 'shadow') audio.playSfx('motion_light')
+      if (vignette.value === 'shape') audio.playSfx('memory_shimmer')
+    }
+  },
+  { immediate: true },
 )
 
 watch(
@@ -517,8 +554,11 @@ onBeforeUnmount(() => {
 <template>
   <div
     class="scene-player"
-    :class="`scene-player--${context}`"
+
+    :data-scene="game.sceneId"
     :data-layer="game.currentLayer"
+    :data-vignette="vignette"
+    :class="[`scene-player--${context}`, { 'scene-player--full': fullFrame }]"
   >
     <SceneBackdrop
       :layer="game.currentLayer"
@@ -526,7 +566,7 @@ onBeforeUnmount(() => {
       :override-key="bgOverride || undefined"
     />
     <SceneIntro
-      :show="introVisible"
+      :show="introVisible && !vignette"
       :time="game.scene?.meta.time"
       :location="game.scene?.meta.location"
     />
@@ -549,7 +589,8 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="mute-button book-toggle"
-          :aria-expanded="!clueBookCollapsed"
+          :disabled="Boolean(vignette)"
+          :aria-expanded="isMobileLayout ? mobileBookOpen : !clueBookCollapsed"
           title="线索册（C）"
           @click="toggleClueBook"
         >
@@ -575,9 +616,9 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="mute-button"
-          :class="{ 'mute-button--muted': audio.muted }"
-          :aria-label="audio.muted ? '取消静音' : '一键静音'"
-          @click="audio.setMuted(!audio.muted)"
+          :class="{ 'mute-button--muted': settings.muted }"
+          :aria-label="settings.muted ? '取消静音' : '一键静音'"
+          @click="toggleMuted"
         >
           <svg
             viewBox="0 0 24 24"
@@ -591,7 +632,7 @@ onBeforeUnmount(() => {
             aria-hidden="true"
           >
             <path d="M11 5L6 9H2v6h4l5 4z" />
-            <template v-if="!audio.muted">
+            <template v-if="!settings.muted">
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
             </template>
@@ -632,16 +673,19 @@ onBeforeUnmount(() => {
       class="scene-player__layout"
       :class="{ 'scene-player__layout--cinematic': cinematic }"
     >
-      <section ref="stageRef" class="stage" @click="tryAdvance">
-        <UmbrellaEvidence :visible="showUmbrellaEvidence" />
-        <GuestSprite :scene-id="game.sceneId" :speaker="guestSpeaker" />
-        <CharacterSprite
-          :visible="showSprite"
-          :speaking="aqingSpeaking"
-          :emotion="aqingEmotion"
-        />
+      <section :inert="mobileBookOpen" ref="stageRef" class="stage" @click.self="tryAdvance">
+        <div class="stage__art">
+          <FirstCaseArt v-if="vignette" :phase="vignette" />
+          <UmbrellaEvidence :visible="showUmbrellaEvidence" />
+          <GuestSprite :scene-id="game.sceneId" :speaker="guestSpeaker" />
+          <CharacterSprite
+            :visible="showSprite"
+            :speaking="aqingSpeaking"
+            :emotion="aqingEmotion"
+          />
+        </div>
 
-        <div v-if="cueLabel" class="stage__cue">
+        <div v-if="cueLabel && !vignette" class="stage__cue">
           <span class="stage__cue-tag">{{ cueLabel.tag }}</span>
           <span class="stage__cue-text">{{ cueLabel.text }}</span>
         </div>
@@ -665,6 +709,7 @@ onBeforeUnmount(() => {
         <template v-else>
           <StageNarration
             v-if="stageNarrationNode"
+            :key="stageNarrationNode.id"
             :node="stageNarrationNode"
             @advance="tryAdvance"
           />
@@ -708,6 +753,13 @@ onBeforeUnmount(() => {
             :hint="composerNode.hint"
           />
 
+          <TruthRehear
+            v-else-if="rehearingNode"
+            :key="rehearingNode.id"
+            :node="rehearingNode"
+            @advance="handleAdvance"
+          />
+
           <section v-else-if="endingNode" class="checkpoint-card">
             <p class="checkpoint-card__eyebrow">结局已判定</p>
             <h2 class="checkpoint-card__title">结局卡已生成</h2>
@@ -744,6 +796,7 @@ onBeforeUnmount(() => {
 
       <div
         class="scene-player__book"
+        :inert="isMobileLayout ? !mobileBookOpen : clueBookCollapsed || cinematic"
         :class="{
           'scene-player__book--collapsed': clueBookCollapsed,
           'scene-player__book--mobile-open': mobileBookOpen,
@@ -763,7 +816,7 @@ onBeforeUnmount(() => {
 
     <Transition name="toast">
       <button
-        v-if="game.notice && toastVisible"
+        v-if="game.notice && toastVisible && !vignette"
         type="button"
         class="scene-toast"
         @click="game.dismissNotice()"
@@ -788,8 +841,11 @@ onBeforeUnmount(() => {
   --scene-button-text: #0d1422;
   --scene-card-shadow: 0 20px 48px rgb(0 0 0 / 46%);
 
-  min-height: 100vh;
-  padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-7)) var(--space-7);
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-7)) var(--space-5);
   background:
     radial-gradient(
       circle at 12% 0%,
@@ -1003,7 +1059,14 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
+.scene-player__header, .workbench-progress, .scene-player__layout {
+  width: 100%;
+}
+
 .scene-player__layout {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1;
   position: relative;
   z-index: 1;
   display: grid;
@@ -1027,6 +1090,8 @@ onBeforeUnmount(() => {
 
 /* 线索册折叠容器：宽度过渡，折叠后舞台占满整行 */
 .scene-player__book {
+  contain: size;
+  align-self: stretch;
   width: 330px;
   overflow: hidden;
   opacity: 1;
@@ -1066,21 +1131,28 @@ onBeforeUnmount(() => {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: safe flex-end;
+  overflow-y: auto;
   gap: var(--space-3);
-  min-height: calc(100vh - 132px);
+  min-height: 0;
+  align-self: stretch;
 }
 
-.stage > :not(.character-sprite) {
-  position: relative;
+/* 立绘的旋转、呼吸和进出场动画不参与内容滚动范围计算。 */
+.stage__art {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.stage > :where(:not(.stage__art, .stage-narration)) {
+  flex-shrink: 0;
   z-index: 1;
 }
 
 .stage__cue {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
+  margin-bottom: auto;
   z-index: 2;
   display: flex;
   align-items: baseline;
@@ -1103,14 +1175,11 @@ onBeforeUnmount(() => {
 }
 
 .scene-player__aside {
-  position: sticky;
-  top: var(--space-5);
-  max-height: calc(100vh - var(--space-7));
+  height: 100%;
   overflow-y: auto;
   padding: var(--space-4);
   border: 1px solid rgb(255 255 255 / 14%);
   border-radius: var(--radius-lg);
-  background: rgb(10 13 20 / 46%);
   backdrop-filter: blur(8px);
   /* 档案玻璃板：线索册固定为浅色文字环境，不再随层变量变化 */
   --scene-text: #e8e6de;
@@ -1118,7 +1187,7 @@ onBeforeUnmount(() => {
   --scene-border: rgb(232 230 222 / 20%);
   --scene-surface: rgb(22 27 38 / 58%);
   --scene-accent: #8fb3e0;
-  padding-right: var(--space-2);
+  background: linear-gradient(160deg, rgb(27 36 52 / 94%), rgb(11 16 25 / 93%));
 }
 
 .checkpoint-card,
@@ -1269,6 +1338,9 @@ onBeforeUnmount(() => {
   .stage {
     height: 100%;
     min-height: 0;
+    /* 内容较短时沿用底部对白布局；内容超高时从顶部开始排布，避免 flex-end 把标题和前半段挤出可滚动区域。 */
+    justify-content: flex-start;
+    justify-content: safe flex-end;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -1319,5 +1391,59 @@ onBeforeUnmount(() => {
     opacity: 1;
     pointer-events: auto;
   }
+}
+
+@media (max-width: 700px) {
+  .scene-player__header { flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+  .scene-player__heading { width: 100%; }
+  .scene-player__title { font-size: 19px; line-height: 1.4; }
+  .scene-player__eyebrow { font-size: 12px; margin: 0; line-height: 1.5; }
+  .scene-player__controls { width: 100%; gap: 6px; }
+  .book-toggle, .scene-player__controls :deep(.back-button) { padding: 0 8px; }
+  .layer-badge { margin-left: auto; padding: 2px 5px; font-size: 12px; }
+}
+@media (max-height: 500px) {
+  .scene-player { padding: 5px 10px; }
+  .scene-player__header { padding: 4px 8px; gap: 4px; }
+  .scene-player__eyebrow { display: none; }
+  .scene-player__title { font-size: 17px; }
+  .scene-player__heading, .scene-player__controls { width: auto; }
+  .scene-player__layout { margin-top: 6px; }
+}
+
+.scene-player { overflow: clip; }
+.stage, .scene-player__aside {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.stage:hover, .scene-player__aside:hover,
+.scene-player__layout:not(:hover) :is(.stage, .scene-player__aside):focus-within {
+  scrollbar-color: rgb(196 211 232 / 45%) transparent;
+}
+.stage[inert] { overflow: hidden; }
+@media (forced-colors: active) {
+  .stage, .scene-player__aside { scrollbar-color: auto; }
+}
+
+.scene-player.scene-player--full {
+  padding: 0;
+}
+.scene-player.scene-player--full .scene-player__header {
+  display: none;
+}
+.scene-player[data-vignette] .scene-player__layout { margin-top: 0; max-width: none; }
+.scene-player[data-vignette] .stage__art { z-index: 0; }
+.book-toggle:disabled { opacity: .45; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .stage :deep(.choice-list) { animation: none; }
+}
+.scene-player[data-vignette="umbrella"] .stage :deep(.dialogue-box) {
+  min-height: 0;
+}
+@media (max-height: 480px) and (min-width: 620px) {
+  [data-scene="scene_00_prologue"] .stage :deep(.choice-option) { padding: 8px 12px; }
+  [data-scene="scene_00_prologue"] .stage :deep(.choice-list__options) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>

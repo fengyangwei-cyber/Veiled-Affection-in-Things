@@ -27,7 +27,7 @@
       "type": "narration",
       "variant": "stage",
       "background": "lin_home",
-      "text": "周六上午，主理人带着旧伞按地址上门。阿倾以伞的本体随行；拟人化的阿倾只有主理人看得见，可安排它蹲在伞袋旁 / 主理人肩侧。",
+      "text": "林家的门铃刚响，伞袋就轻轻动了一下。阿倾压低声音：“等会儿您替我看看，他走路还跛不跛。”",
       "next": "scene_03_investigation_b.stage_guoping_opens"
     },
     {
@@ -41,14 +41,14 @@
       "id": "scene_03_investigation_b.line_guoping_01",
       "type": "dialogue",
       "speaker": "林国平",
-      "text": "哎哟，是修伞店的师傅吧？快进来快进来。这伞……是我前天念叨着要送去的，它自己……嗨，人老了，记性也不行，我都忘了放哪儿了，原来是被你们找着了。",
+      "text": "哎，这伞怎么在您手里？我正满屋找呢。前天还念叨着得送去修……瞧我这记性。",
       "next": "scene_03_investigation_b.line_steward_01"
     },
     {
       "id": "scene_03_investigation_b.line_steward_01",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "伞我们检查过了，有些情况想跟您核对一下，关于上个月南站。",
+      "text": "林师傅，这根伞骨断得厉害。方便问一句，是上个月在南站摔断的吗？",
       "next": "scene_03_investigation_b.line_guoping_02"
     },
     {
@@ -72,7 +72,7 @@
       "id": "scene_03_investigation_b.stage_living_room",
       "type": "narration",
       "variant": "stage",
-      "text": "客厅不大，收拾得过分整齐。主理人可以在对话间隙查看客厅里的东西，自由查看，顺序不限；每查看一样，获得对应线索。",
+      "text": "林国平转身去倒水。水壶慢慢响起来，茶几玻璃下露出一角白纸。",
       "next": "scene_03_investigation_b.item_hub"
     },
     {
@@ -96,7 +96,7 @@
         },
         {
           "id": "inspect_recheck",
-          "text": "③ 骨科复查单（电视柜抽屉 / 茶几玻璃板下）",
+          "text": "③ 茶几玻璃下的复查单",
           "condition": { "not": { "has_clue": "clue_B3" } },
           "next": "scene_03_investigation_b.item3_stage"
         },
@@ -273,7 +273,7 @@
       "id": "scene_03_investigation_b.b3_line_steward_01",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "说说上个月吧。南站，到底发生了什么？",
+      "text": "您刚才一听我提南站，就把膝盖往里收。那天摔得挺重吧？",
       "next": "scene_03_investigation_b.b3_stage_silence"
     },
     {
@@ -294,7 +294,7 @@
       "id": "scene_03_investigation_b.b3_line_steward_02",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "小满什么反应？",
+      "text": "小满出来的时候，您还坐在地上？",
       "next": "scene_03_investigation_b.b3_line_guoping_02"
     },
     {
@@ -309,14 +309,14 @@
       "id": "scene_03_investigation_b.b3_line_steward_03",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "她为什么发那么大的脾气？",
+      "text": "您刚才说她是担心。可我听着，您好像还有点怕见她？",
       "next": "scene_03_investigation_b.b3_stage_smile"
     },
     {
       "id": "scene_03_investigation_b.b3_stage_smile",
       "type": "narration",
       "variant": "stage",
-      "text": "林国平搓了搓手，露出一个防御性的、很淡的笑。",
+      "text": "林国平把两只手在膝上搓了搓，像是想笑一下。",
       "next": "scene_03_investigation_b.b3_audio_tv"
     },
     {
@@ -330,7 +330,7 @@
       "id": "scene_03_investigation_b.b3_line_guoping_03",
       "type": "dialogue",
       "speaker": "林国平",
-      "text": "年轻人嘛……可能觉得，有个这样的爸，在出站口摔一跤，丢人吧。",
+      "text": "那天围了好些人看。我就想啊，摊上这么个爸，叫她在那么多人跟前……多丢人哪。",
       "next": "scene_03_investigation_b.clue_b6"
     },
     {
@@ -359,21 +359,21 @@
       "options": [
         {
           "id": "gentle_probe",
-          "text": "“她发脾气，也许不是嫌您丢人。人在特别害怕失去什么的时候，说话会很难听。”",
+          "text": "“您摔下去那一下，她大概也吓坏了吧？”",
           "note": "温和追问：愿意继续谈。rapport_B +1",
           "effects": { "rapport_B": "+1" },
           "next": "scene_03_investigation_b.b2_reaction_gentle"
         },
         {
           "id": "direct_hit",
-          "text": "“她是吓坏了。她要是嫌您丢人，就不会特意回来陪您复查、给您买新伞。”",
+          "text": "“她连伞柄滑不滑都替您想到了。您再想想，她急的是谁？”",
           "note": "直接点破：cognition +1，rapport_B 中性偏正",
           "effects": { "cognition": "+1", "rapport_B": "+0" },
           "next": "scene_03_investigation_b.b2_reaction_direct"
         },
         {
           "id": "hold_back",
-          "text": "“……也许吧。”",
+          "text": "把热水往他手边推了推，等他自己开口。",
           "note": "暂不说破：此选项下结局二更容易走向 B2 误解变体",
           "effects": { "rapport_B": "-1" },
           "next": "scene_03_investigation_b.b2_reaction_hold"
@@ -391,14 +391,14 @@
       "id": "scene_03_investigation_b.b2_reaction_direct",
       "type": "dialogue",
       "speaker": "林国平",
-      "text": "你们年轻人，会说话。",
+      "text": "这张纸啊，我都给揉皱了。她还特意嘱咐我收好。",
       "next": "scene_03_investigation_b.b2_reaction_direct_stage"
     },
     {
       "id": "scene_03_investigation_b.b2_reaction_direct_stage",
       "type": "narration",
       "variant": "stage",
-      "text": "他嘴上防御，手却把那张便签抚平了。",
+      "text": "他嘴上没说什么，手却把那张便签抚平了。",
       "next": "scene_03_investigation_b.b4_open"
     },
     {

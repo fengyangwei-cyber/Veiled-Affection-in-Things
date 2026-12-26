@@ -65,7 +65,7 @@ const SCREEN_ROUTES: Record<string, string> = {
   ending: '/ending',
 }
 
-const INITIAL_SCENE_ID = 'scene_01_arrival'
+const INITIAL_SCENE_ID = 'scene_00_prologue'
 
 export const useGameStore = defineStore('game', () => {
   const cluesStore = useCluesStore()
@@ -255,6 +255,7 @@ export const useGameStore = defineStore('game', () => {
       type === 'narration' ||
       type === 'clue' ||
       type === 'memory' ||
+      type === 'rehearing' ||
       type === 'checkpoint'
     )
   })

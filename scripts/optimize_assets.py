@@ -6,7 +6,7 @@
 
 规则：
 - 背景（RGB）：有损 quality=82，油画质感知觉无损
-- 立绘/物品（RGBA）：有损 quality=90 + method=6，优先保住透明边缘干净
+- 立绘/物品（RGBA）：有损 quality=96 + method=6，优先保住发丝、衣料纹理和透明边缘
 - 转换后校验尺寸与透明通道一致，防止静默劣化
 """
 
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "assets" / "images"
 
 BG_QUALITY = 82
-RGBA_QUALITY = 90
+RGBA_QUALITY = 96
 
 
 def convert(src: Path) -> Path:

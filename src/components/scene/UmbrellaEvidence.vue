@@ -47,8 +47,11 @@ const props = defineProps<{
 
 .umbrella-evidence__img {
   height: 170px;
-  opacity: 0.9;
-  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 24%));
+  width: auto;
+  image-rendering: auto;
+  object-fit: contain;
+  opacity: 1;
+  filter: brightness(0.94) drop-shadow(0 10px 18px rgb(0 0 0 / 24%));
 }
 
 .evidence-enter-active,

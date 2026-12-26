@@ -3,8 +3,9 @@ import { getClue, listClues } from '@/systems/content/clueCatalog'
 import { listSceneIds, loadScene } from '@/systems/narrative/sceneLoader'
 
 describe('场景数据与线索册一致性', () => {
-  it('已注册第一案全部九个场景', () => {
+  it('已注册序章与第一案共十个场景', () => {
     expect(listSceneIds()).toEqual([
+      'scene_00_prologue',
       'scene_01_arrival',
       'scene_02_inspection',
       'scene_03_investigation',

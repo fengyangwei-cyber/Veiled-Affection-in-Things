@@ -51,11 +51,20 @@ const spriteSrc = computed(() => {
   z-index: 0;
   /* 底部让位于贴底对话框，主要露出头肩与持伞手势，避免全身被硬切断 */
   height: min(54vh, 470px);
+  height: min(54dvh, 470px, 72vw);
+  width: auto;
   max-height: none;
+  image-rendering: auto;
+  object-fit: contain;
+  object-position: center bottom;
   pointer-events: none;
   user-select: none;
-  filter: brightness(0.88) drop-shadow(0 18px 28px rgb(0 0 0 / 28%));
-  opacity: 0.88;
+  /*
+   * 非说话状态只压暗，不降低整张立绘的透明度。
+   * opacity < 1 会让背景雨纹和家具纹理透进人物皮肤与衣服，在 DPR 较高的屏幕上像脏像素。
+   */
+  filter: brightness(0.88) saturate(0.96) drop-shadow(0 18px 28px rgb(0 0 0 / 28%));
+  opacity: 1;
   /* 剧本设定：身体始终微微向一侧倾斜，像被风吹歪又强行站稳的伞。
      入场先短暂"摆正"再歪回去，呼应第一场"倒着进门"。 */
   transform: rotate(-1.6deg);
@@ -68,7 +77,7 @@ const spriteSrc = computed(() => {
 }
 
 .character-sprite--speaking {
-  filter: brightness(1.06) drop-shadow(0 22px 34px rgb(0 0 0 / 36%));
+  filter: brightness(1.03) saturate(1.02) drop-shadow(0 22px 34px rgb(0 0 0 / 36%));
   opacity: 1;
 }
 
@@ -85,7 +94,7 @@ const spriteSrc = computed(() => {
   }
 
   100% {
-    opacity: 0.88;
+    opacity: 1;
     transform: translateX(0) rotate(-1.6deg);
   }
 }

@@ -6,12 +6,15 @@ import {
   getEndingParagraphs,
   getEndingVariantLabel,
 } from '@/systems/content/endingCatalog'
+import { useAudioStore } from '@/stores/audio'
 import { useGameStore } from '@/stores/game'
 
 const game = useGameStore()
+const audio = useAudioStore()
 
 onMounted(() => {
   game.refreshGallery()
+  audio.setBgm('ending')
 })
 
 const resolution = computed(() => game.endingResolution)

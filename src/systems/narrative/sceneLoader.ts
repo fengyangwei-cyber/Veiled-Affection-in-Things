@@ -10,6 +10,7 @@ export type SceneNodeType =
   | 'memory'
   | 'restore'
   | 'composer'
+  | 'rehearing'
   | 'branch'
   | 'checkpoint'
   | 'action'
@@ -29,11 +30,13 @@ interface SceneNodeBase {
    * 省略表示沿用上一节点/场景默认背景（粘性）；显式传空字符串表示清除覆盖、回到场景默认。
    */
   background?: string
+  vignette?: 'dark' | 'cup' | 'watch' | 'rain' | 'threshold' | 'umbrella' | 'shadow' | 'shape' | 'case'
 }
 
 export interface DialogueNode extends SceneNodeBase {
   type: 'dialogue'
   speaker: string
+  displayName?: string
   text: string
   direction?: string
   emotion?: string
@@ -137,6 +140,26 @@ export interface ComposerNode extends SceneNodeBase {
   next_scene?: string
 }
 
+/**
+ * “重听”演出：先呈现物件当时信以为真的版本，补齐声音后再让同一段记忆显形。
+ * 与普通旁白不同，它把“听法改变事实含义”变成玩家亲手完成的一次演出。
+ */
+export interface RehearingNode extends SceneNodeBase {
+  type: 'rehearing'
+  title: string
+  eyebrow?: string
+  false_label: string
+  false_memory: string
+  initial_sounds: string[]
+  restored_sounds: string[]
+  restored_audio_ids: string[]
+  restore_action: string
+  heard_label: string
+  reveal_lines: string[]
+  closing: string
+  continue_label: string
+}
+
 export interface BranchCase {
   when: ConditionNode
   next?: string
@@ -171,6 +194,7 @@ export type SceneNode =
   | ActionNode
   | RestoreNode
   | ComposerNode
+  | RehearingNode
   | BranchNode
   | CheckpointNode
   | EndingNode

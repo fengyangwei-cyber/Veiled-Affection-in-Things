@@ -33,7 +33,7 @@
       "id": "scene_03_investigation.intro_stage",
       "type": "narration",
       "variant": "stage",
-      "text": "周六早晨。事务所柜台上摆着三张调查卡，分别写着：“A. 进入旧伞的记忆”“B. 拜访林国平”“C. 联系林小满”。阿倾蹲在柜台一角，右袖的湿痕在白天依然清晰。",
+      "text": "周六清晨，雨还没停。柜台上摊着老林的地址、小满的电话，还有那把一夜没干的伞。",
       "next": "scene_03_investigation.intro_line_aqing"
     },
     {
@@ -47,7 +47,7 @@
       "id": "scene_03_investigation.hub",
       "type": "choice",
       "prompt": "选择调查方向",
-      "hint": "三条线可按任意顺序进行，也可跳过其中一部分直接进入第四场；跳过的线索会在结局判定中体现为“信息不完整”。",
+      "hint": "可以先听伞里的记忆，也可以去问问父女俩。离开这里去还原南站的经过后，就不能再回来补问了。",
       "layout": "grid",
       "options": [
         {

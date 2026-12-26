@@ -15,14 +15,14 @@
       "id": "scene_02_inspection.open",
       "type": "narration",
       "variant": "stage",
-      "text": "阿倾的“本体”——那把藏青色旧伞平放在工作台上；拟人化的阿倾坐在工作台边的高脚凳上，紧张地看着主理人的手，像在看体检报告。",
+      "text": "藏青色的旧伞躺在工作台上。阿倾挨着台沿坐下，主理人的手碰到哪根伞骨，它的目光就跟到哪儿。",
       "next": "scene_02_inspection.line_steward_01"
     },
     {
       "id": "scene_02_inspection.line_steward_01",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "我先检查。你别紧张。",
+      "text": "我先撑开看看。你要是觉得疼，就叫我停。",
       "next": "scene_02_inspection.line_aqing_01"
     },
     {
@@ -44,7 +44,7 @@
       "id": "scene_02_inspection.inspection_hub",
       "type": "choice",
       "prompt": "选择 2-1：先检查哪里？",
-      "hint": "玩家可自由选择四条线索的检查顺序，顺序不影响结果，仅影响阿倾的反应台词。",
+      "hint": "伞骨、伞柄、伞面和断口都看过以后，再试着听听断骨里藏着什么。",
       "layout": "grid",
       "options": [
         {
@@ -98,7 +98,7 @@
       "id": "scene_02_inspection.clue_01_line_steward",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "断过很多次。",
+      "text": "这几圈铁丝，都是后来缠上去的吧？",
       "next": "scene_02_inspection.clue_01_line_aqing"
     },
     {
@@ -210,7 +210,7 @@
       "id": "scene_02_inspection.clue_04_line_steward",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "这不是家里的东西。",
+      "text": "断口里还嵌着点灰渣。你认得吗？",
       "next": "scene_02_inspection.clue_04_line_aqing"
     },
     {
@@ -235,7 +235,7 @@
       "id": "scene_02_inspection.sound_stage",
       "type": "narration",
       "variant": "stage",
-      "text": "主理人戴上手套，握住断骨，闭上眼。",
+      "text": "我戴上手套，轻轻合住断口。手指能摸到裂痕，闭上眼，还能听到它裂开的那一刻。只是，伞听见的未必是全部。",
       "next": "scene_02_inspection.sound_audio_env"
     },
     {
@@ -307,7 +307,7 @@
       "speaker": "阿倾",
       "emotion": "紧张辩解",
       "direction": "正盯着它",
-      "text": "你也听到了。她在怪他。她每次都这样，嘴上说不用，看到他摔了，又只会发脾气。",
+      "text": "你听，她又冲他嚷了。老林都摔在地上了……她怎么还怪他呢？",
       "next": "scene_02_inspection.choice_2_2"
     },
     {
@@ -345,21 +345,21 @@
       "speaker": "阿倾",
       "emotion": "笃定",
       "direction": "认真地、近乎固执地总结",
-      "text": "我了解他们十五年。小满说“不用”，就是小时候那句“你以后不用来接我”——她心里是盼着他来的。只要我修直了，后天他顺利接到她，一切就跟上一次……不，跟上十五年里的每一次一样。",
+      "text": "可我记得清清楚楚。小时候她也说不用接，出了校门，头一件事就是踮起脚找我们。你说，这才过了几年，怎么就……",
       "next": "scene_02_inspection.stage_steward_looks"
     },
     {
       "id": "scene_02_inspection.stage_steward_looks",
       "type": "narration",
       "variant": "stage",
-      "text": "主理人没有立刻回答。它看着证物袋里的灰色颗粒，又看了看那行儿童字。",
+      "text": "主理人把那袋灰渣放在伞边。阿倾伸手去拢伞面，手指却从布料里穿了过去。",
       "next": "scene_02_inspection.line_steward_ask"
     },
     {
       "id": "scene_02_inspection.line_steward_ask",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "你刚才说，修好以后，要我把你送到他手里。你自己不能回去？",
+      "text": "阿倾，有件事我一直想问。你能自己来，怎么回去还得我送？",
       "next": "scene_02_inspection.stage_aqing_silence"
     },
     {
@@ -374,7 +374,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇沉默",
-      "text": "我们这种东西……心意在的时候，能走、能说话、能来求你。等你把我修好了，心意了了，我大概……就只是一把伞了。",
+      "text": "来的时候，我一直想着老林还在雨里，就这么一步一步走过来了。可回去的路……我试了好几次，走到门口，脚就没了。",
       "next": "scene_02_inspection.stage_aqing_smile"
     },
     {
@@ -404,7 +404,7 @@
       "type": "visual",
       "layer": "reality",
       "effect": "light_fade_out",
-      "text": "灯光渐暗，第二场结束。",
+      "text": "这一晚，伞架旁的灯一直没关。",
       "next": "scene_02_inspection.checkpoint_02"
     },
     {

@@ -51,7 +51,7 @@
       "type": "visual",
       "layer": "memory",
       "effect": "memory_flash_cold_blue",
-      "text": "冷蓝色漫开，舞台 / 画面切换为十五年前的学校门口。",
+      "text": "一阵风把雨吹到脸上。咦……怎么一点也不凉？",
       "next": "scene_03_investigation_a.stage_a1_scene"
     },
     {
@@ -59,7 +59,7 @@
       "background": "school",
       "type": "narration",
       "variant": "stage",
-      "text": "十五年前，小学门口，傍晚骤雨。接孩子的家长挤在校门外，伞连成一片。你不是任何人物，而是“伞”的视角——视野微微倾斜、边缘是藏青色伞面，下方能看见一只成年男人的大手握着伞柄，再往下，是一个背着小书包、只到男人腰际的小女孩。年轻一些的林国平接到了林小满。",
+      "text": "十五年前，校门口。你低头，看见一只大手握着你的伞柄。伞沿下钻进一个背着书包的小姑娘，发梢擦过你的一根伞骨。",
       "next": "scene_03_investigation_a.line_xiaoman_01"
     },
     {
@@ -157,7 +157,7 @@
       "id": "scene_03_investigation_a.narration_no_perfect",
       "type": "narration",
       "variant": "system",
-      "text": "没有完美的位置。除非——",
+      "text": "伞沿只差那么一点。要是他们再靠近一些呢？",
       "next": "scene_03_investigation_a.stage_a2_gate"
     },
     {
@@ -193,14 +193,14 @@
       "id": "scene_03_investigation_a.sfx_next_day_bell",
       "type": "audio",
       "cue": "sfx_next_day_rain_bell",
-      "text": "雨声过渡为第二日的雨，下课铃再次响起。",
+      "text": "雨声没停，下课铃却又响了一遍。",
       "next": "scene_03_investigation_a.line_aqing_narrator"
     },
     {
       "id": "scene_03_investigation_a.line_aqing_narrator",
       "type": "narration",
       "variant": "stage",
-      "text": "第二天下雨，他还是来了。他这个人，答应得快，反悔得也快。",
+      "text": "第二天，同一个路口。雨伞挤挤挨挨，最前头露出半截熟悉的藏青色。",
       "next": "scene_03_investigation_a.stage_next_day_gate"
     },
     {
@@ -222,7 +222,7 @@
       "type": "dialogue",
       "speaker": "林国平",
       "direction": "把伞倾向她，语气平平",
-      "text": "我说“好”，是听见你说自己能回来。不是答应，让你淋雨。",
+      "text": "我答应你自己走啊。你走你的，爸给你打伞。",
       "next": "scene_03_investigation_a.stage_push_umbrella"
     },
     {
@@ -245,12 +245,12 @@
       "id": "scene_03_investigation_a.choice_a2_hidden",
       "type": "choice",
       "prompt": "选择 A-2：记忆深处似乎还有一段声音",
-      "hint": "A-3 深夜练伞是隐藏片段，只有选择继续深入才会解锁。",
+      "hint": "下课铃已经远了。雨声里，还有一下、又一下很轻的金属响。",
       "options": [
         {
           "id": "dive_deeper",
           "text": "“再往深处看看。”",
-          "note": "进入隐藏片段：深夜楼道里的练习",
+          "note": "循着声音往里走。",
           "next": "scene_03_investigation_a.a3_open"
         },
         {
@@ -274,14 +274,14 @@
       "background": "corridor",
       "type": "narration",
       "variant": "stage",
-      "text": "楼道窗边，林国平穿着背心，膝盖上搭着旧伞和工具，就着窗外路灯，一遍遍地开合伞、调整同一根主伞骨的角度。他把伞撑在地上，自己退后两步，歪头看它稳不稳、正不正；又站到伞下，模拟身边站着一个小个子，把伞往左倾、再往左，确认伞沿能遮住那个高度。他的手指被铁丝划破，吮了一下，继续拧。小满房间的灯早已熄灭。桌上放着那行儿童字迹的铅笔原稿 / 或刚写完的作业本。",
+      "text": "楼道里，林国平把伞撑开，往左偏了偏。身旁空着，他却弯下腰，拿手比了个小满的个头。伞沿还差一点。他又坐回台阶上，拧松了那根铁丝。",
       "next": "scene_03_investigation_a.sfx_hallway_metal"
     },
     {
       "id": "scene_03_investigation_a.sfx_hallway_metal",
       "type": "audio",
       "cue": "sfx_hallway_light_metal",
-      "text": "声控灯电流声；铁丝与校正伞骨的细微金属声。",
+      "text": "灯灭了。他轻轻跺了跺脚。灯又亮起来，照见他指头上一道细细的血印。",
       "next": "scene_03_investigation_a.line_aqing_a3_01"
     },
     {
@@ -305,7 +305,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇沉默",
-      "text": "原来他每一次，都在练……怎么把我撑得更稳一点，怎么让她那边，一滴雨都落不进去。",
+      "text": "你看他空出来的那一小块地方……刚好够小满站进去。",
       "next": "scene_03_investigation_a.clue_a2"
     },
     {
@@ -337,7 +337,7 @@
       "background": "workbench",
       "type": "narration",
       "variant": "stage",
-      "text": "阿倾蹲在对面，眼眶的位置（伞面阴影）像湿了一块。",
+      "text": "阿倾抬手擦了擦眼角，却把湿漉漉的袖子贴在了脸上。",
       "next": "scene_03_investigation_a.line_aqing_a4_01"
     },
     {
@@ -346,7 +346,7 @@
       "speaker": "阿倾",
       "emotion": "动摇",
       "direction": "迅速恢复认真，下结论",
-      "text": "你都看见了。她小时候说“不用”，第二天看见我，还不是笑了？嘴上说不用，心里一直盼着他来。老林做得没错。只要这次把我修直，一切都会跟从前一样。",
+      "text": "你看，她一出校门就往这边找。要是那天老林真没来……她得在雨里站多久啊？",
       "next": "scene_03_investigation_a.choice_a3_response"
     },
     {
@@ -357,7 +357,7 @@
       "options": [
         {
           "id": "she_is_28",
-          "text": "“从前是从前。她现在二十八了。”",
+          "text": "“那是校门口。南站那天，她见到的可是摔倒的爸爸。”",
           "note": "阿倾一愣，认知修正 +1",
           "effects": { "cognition": "+1" },
           "next": "scene_03_investigation_a.return_hub"
@@ -370,7 +370,7 @@
         },
         {
           "id": "you_are_right",
-          "text": "“你说得对，修好伞最重要。”",
+          "text": "“那咱们先把伞修好。”",
           "note": "阿倾笃定，认知修正不变",
           "next": "scene_03_investigation_a.return_hub"
         }

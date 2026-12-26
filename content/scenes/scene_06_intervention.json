@@ -16,7 +16,7 @@
       "background": "lin_home",
       "type": "narration",
       "variant": "stage",
-      "text": "平行剪辑・开场：林国平家玄关。老林换上干鞋，膝盖缠着绷带，把时刻表折好塞进口袋，伸手去拿门后的旧伞——动作顿了一下，想起伞在修，于是拿起那把轻便的新折叠伞，又放下，最终决定先出门去修伞店取旧伞。",
+      "text": "林家玄关。林国平换好鞋，伸手往门后一摸，摸了个空。他看了看那把新伞，又低头去翻修伞店的地址。",
       "next": "scene_06_intervention.open_stage_02"
     },
     {
@@ -24,7 +24,7 @@
       "background": "station",
       "type": "narration",
       "variant": "stage",
-      "text": "另一侧：列车即将进站，林小满望着窗外的雨，手机屏幕停在和父亲的聊天框。事务所里，主理人握着修好的旧伞，阿倾站在伞架旁，倾斜着，等待决定。",
+      "text": "列车上，小满在和爸爸的聊天框里打了几个字，又删掉了。事务所里，阿倾抬头看着挂钟。",
       "next": "scene_06_intervention.line_aqing_01"
     },
     {
@@ -44,28 +44,28 @@
       "options": [
         {
           "id": "action_a",
-          "text": "A. 把伞送到南站，不阻止（或亲自促成）老林接站",
+          "text": "带伞去南站，陪老林接小满。",
           "note": "→ 结局一《雨里照旧》",
           "effects": { "final_action": "A" },
           "next": "scene_06_intervention.a_open"
         },
         {
           "id": "action_b",
-          "text": "B. 赶去劝住老林，替他传话，但不安排双方见面",
+          "text": "赶去林家，劝老林在家等，陪他给小满发条消息。",
           "note": "→ 结局二《这次没去》",
           "effects": { "final_action": "B" },
           "next": "scene_06_intervention.b_open"
         },
         {
           "id": "action_c",
-          "text": "C. 用完整真相促成双方到事务所相见，让他们听完彼此的记忆",
+          "text": "请父女俩来店里，一起听完伞里的记忆。",
           "note": "→ 结局三《雨停以后》（需真相完整、小满意愿中以上）",
           "effects": { "final_action": "C" },
           "next": "scene_06_intervention.c_open"
         },
         {
           "id": "action_d",
-          "text": "D. 只完成修复，不介入他们的现实，把阿倾留在店里 / 按地址寄回",
+          "text": "把修好的伞留在店里，等老林来取。",
           "note": "→ 结局四《未送达》",
           "effects": { "final_action": "D" },
           "next": "scene_06_intervention.d_open"
@@ -92,7 +92,7 @@
       "id": "scene_06_intervention.b_line_steward_01",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "林叔，今天别去南站了。",
+      "text": "林叔，先别忙着换鞋。咱们给小满打个电话，问问她走到哪儿了？",
       "next": "scene_06_intervention.b_line_guoping_01"
     },
     {
@@ -108,7 +108,7 @@
       "type": "dialogue",
       "speaker": "主理人",
       "direction": "把复查单和医嘱放到他面前",
-      "text": "您下午四点要复查。医生让您少走路、少站立。南站 3 号口的地刚翻新，上个月您就是在那儿摔的。",
+      "text": "可她下车要是又看见您扶着膝盖，您猜她还顾得上失落吗？",
       "next": "scene_06_intervention.b_stage_sit_down"
     },
     {
@@ -129,7 +129,7 @@
       "id": "scene_06_intervention.b_stage_suggest_message",
       "type": "narration",
       "variant": "stage",
-      "text": "主理人建议老林先给小满发一条消息，免得她到站担心 / 失落。",
+      "text": "主理人把手机递给他。“要不，趁她还没下车，先跟她说一声？”",
       "next": "scene_06_intervention.composer_b"
     },
     {
@@ -151,14 +151,14 @@
       "background": "lin_home",
       "type": "narration",
       "variant": "stage",
-      "text": "11:30 前，主理人带着修好的旧伞赶到林家，把复查单、医嘱和南站还原出的部分真相先讲给林国平听，但没有替女儿下任何结论。",
+      "text": "主理人赶到林家时，门刚开了一条缝。林国平一眼看见了那把修好的伞。",
       "next": "scene_06_intervention.c_line_steward_01"
     },
     {
       "id": "scene_06_intervention.c_line_steward_01",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "林叔，今天先别去南站。不是小满不想见您——是上个月在南站，她跑去找过站务员，还给您买了毛巾。这些，伞都记得。有些声音，我想让您和她，一起亲耳听一次。下午的复查，我陪你们一起去。",
+      "text": "林叔，上回您坐在雨里，小满跑去找人，又跑去买毛巾。她回来时说了什么，您还记得吗？今天咱们换个地方等她。去店里，一块儿听听这把伞记下的声音，好吗？",
       "next": "scene_06_intervention.c_stage_guoping_hesitate"
     },
     {
@@ -172,7 +172,7 @@
       "id": "scene_06_intervention.c_stage_message_step",
       "type": "narration",
       "variant": "stage",
-      "text": "第二步：发出消息与邀请。主理人协助林国平给小满发出那条稳住她的消息。",
+      "text": "林国平点点头，掏出手机。“那……我先跟她说一声，省得她下车到处找我。”",
       "next": "scene_06_intervention.composer_c"
     },
     {
@@ -197,7 +197,7 @@
       "id": "scene_06_intervention.c_invite_ok",
       "type": "narration",
       "variant": "stage",
-      "text": "紧接着，主理人用 C 线留下的联系方式发出邀请：“小满，我是修伞店的人。你父亲在我这里，他没有逞强出门。上个月南站之后的声音，都在这把伞里。到站后，能不能直接来店里一趟？地址我发你，就在南站到老城的路上。听完，再决定要不要怪他。”",
+      "text": "回到店里，林国平还在反复看那条消息。主理人拨通小满的电话：“小满，你爸跟我在店里等你。他没去南站。下车后，能来一趟吗？咱们一起把那天的事听完。”",
       "next": "scene_06_intervention.c_reply_branch"
     },
     {
@@ -235,7 +235,7 @@
     {
       "id": "scene_06_intervention.c_retry_choice",
       "type": "choice",
-      "prompt": "小满意愿不足：是否再次邀请？",
+      "prompt": "她还在犹豫。再邀请一次吗？",
       "hint": "主理人需用“毛巾包装纸 + 支付记录 + 复查单”再次电话邀请，可挽回一次；仍失败则降级结局二。",
       "options": [
         {
@@ -294,7 +294,7 @@
       "id": "scene_06_intervention.d_line_steward",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "委托写的是“修好”。我修好了。",
+      "text": "先不送了。等林叔自己来取吧。他们父女俩的事，我替谁拿主意都不合适。",
       "next": "scene_06_intervention.ending"
     },
     {

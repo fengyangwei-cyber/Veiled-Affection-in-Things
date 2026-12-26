@@ -1,18 +1,24 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
+import ItemStoryCard from '@/components/archive/ItemStoryCard.vue'
 import BackButton from '@/components/ui/BackButton.vue'
 import { archiveContent } from '@/systems/content/archiveCatalog'
 import { listClues } from '@/systems/content/clueCatalog'
 import { endingCatalog } from '@/systems/content/endingCatalog'
+import { listItemStories } from '@/systems/content/itemStoryCatalog'
+import { useAudioStore } from '@/stores/audio'
 import { useGameStore } from '@/stores/game'
 
 const game = useGameStore()
+const audio = useAudioStore()
 const router = useRouter()
 const clues = listClues()
+const itemStories = listItemStories()
 
 onMounted(() => {
   game.refreshGallery()
+  audio.setBgm('warm')
 })
 
 const unlockedClues = computed(() => new Set(game.clueIds))
@@ -41,6 +47,20 @@ async function startSecondRun() {
     <section class="archive-guide">
       <p class="archive-guide__quote">“{{ archiveContent.second_run_guide }}”</p>
       <p class="archive-guide__note">{{ archiveContent.second_run_note }}</p>
+    </section>
+
+    <section class="archive-section archive-section--stories">
+      <h2 class="archive-section__title">
+        旧物志
+        <span>把没听完的话，留在这里</span>
+      </h2>
+      <ItemStoryCard
+        v-for="item in itemStories"
+        :key="item.id"
+        :item="item"
+        :unlocked="game.clueIds.includes(item.unlock_clue_id)"
+        :repair-style="game.variables.repair_style"
+      />
     </section>
 
     <section class="archive-section">

@@ -9,6 +9,7 @@
 
 export type SfxKey =
   | 'rain_burst'
+  | 'door_knock'
   | 'clock_tick'
   | 'body_fall'
   | 'bone_break'
@@ -30,6 +31,7 @@ export type SfxKey =
 
 export const SFX_KEYS: readonly SfxKey[] = [
   'rain_burst',
+  'door_knock',
   'clock_tick',
   'body_fall',
   'bone_break',
@@ -173,6 +175,14 @@ const SYNTHS: Record<SfxKey, Synth> = {
     })
   },
 
+  door_knock(audio, dest, when) {
+    for (const delay of [0, 0.42, 1.02]) {
+      burst(audio, dest, when + delay, {
+        seconds: 0.16, type: 'bandpass', frequency: 390, q: 4,
+        points: [[0, 0.5], [0.04, 0.16], [0.16, 0.0001]],
+      })
+    }
+  },
   /** 挂钟：tick-tock 交替木感短音 */
   clock_tick(audio, dest, when) {
     for (let i = 0; i < 4; i += 1) {

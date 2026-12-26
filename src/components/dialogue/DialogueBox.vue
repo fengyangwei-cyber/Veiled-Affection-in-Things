@@ -5,6 +5,12 @@ import type {
   MemoryNode,
   NarrationNode,
 } from '@/systems/narrative/sceneLoader'
+import {
+  playVoiceover,
+  setVoiceoverVolume,
+  stopVoiceover,
+} from '@/systems/audio/voiceoverPlayer'
+import { useSettingsStore } from '@/stores/settings'
 
 const props = defineProps<{
   node: DialogueNode | NarrationNode | MemoryNode
@@ -15,6 +21,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   advance: []
 }>()
+
+const settings = useSettingsStore()
 
 const variant = computed(() => {
   if (props.node.type === 'dialogue') {
@@ -38,6 +46,7 @@ const speakerClass = computed(() => {
   if (props.node.type !== 'dialogue') {
     return ''
   }
+  if (props.node.displayName) return 'dialogue-box__speaker--guest'
   if (props.node.speaker === '阿倾') {
     return 'dialogue-box__speaker--aqing'
   }
@@ -116,9 +125,37 @@ function skipTyping(): boolean {
 
 defineExpose({ skipTyping })
 
-watch(() => props.node, startTyping, { immediate: true })
+watch(
+  [() => props.node, fullText],
+  ([node]) => {
+    startTyping()
+    stopVoiceover()
+    if (
+      node.type === 'dialogue' &&
+      settings.voiceEnabled &&
+      !settings.muted
+    ) {
+      playVoiceover(node.id, settings.voiceVolume)
+    }
+  },
+  { immediate: true },
+)
 
-onBeforeUnmount(clearTimer)
+watch(
+  () => [settings.voiceEnabled, settings.muted, settings.voiceVolume] as const,
+  ([enabled, muted, volume]) => {
+    if (!enabled || muted) {
+      stopVoiceover()
+    } else {
+      setVoiceoverVolume(volume)
+    }
+  },
+)
+
+onBeforeUnmount(() => {
+  clearTimer()
+  stopVoiceover()
+})
 
 function handleClick() {
   if (typing.value) {
@@ -138,12 +175,12 @@ function handleClick() {
     ]"
     role="button"
     tabindex="0"
-    @click="handleClick"
-    @keydown.enter.prevent="handleClick"
-    @keydown.space.prevent="handleClick"
+    @click.stop="handleClick"
+    @keydown.enter.prevent="!$event.repeat && handleClick()"
+    @keydown.space.prevent="!$event.repeat && handleClick()"
   >
     <template v-if="node.type === 'dialogue' && !isFragment">
-      <p class="dialogue-box__speaker" :class="speakerClass">{{ node.speaker }}</p>
+      <p class="dialogue-box__speaker" :class="speakerClass">{{ node.displayName ?? node.speaker }}</p>
       <p v-if="node.direction" class="dialogue-box__direction">{{ node.direction }}</p>
       <p class="dialogue-box__text dialogue-box__text--line">{{ displayedText }}</p>
     </template>
@@ -175,7 +212,7 @@ function handleClick() {
     </template>
 
     <p class="dialogue-box__hint">
-      {{ typing ? '点击跳过' : '点击或按 Enter / 空格继续' }}
+      <span class="dialogue-box__keys">Enter / 空格 · </span>{{ typing ? '点击跳过逐字显示' : '点击继续  ›' }}
     </p>
   </div>
 </template>
@@ -185,14 +222,16 @@ function handleClick() {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 9px;
+  flex: none;
+  overflow-wrap: anywhere;
   min-height: 172px;
   padding: var(--space-5) clamp(var(--space-5), 3vw, var(--space-7)) var(--space-4);
   border: 1px solid rgb(255 255 255 / 13%);
   border-top-color: rgb(255 255 255 / 20%);
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(180deg, rgb(28 35 52 / 62%) 0%, rgb(13 17 27 / 86%) 100%);
+    linear-gradient(180deg, rgb(23 30 46 / 84%) 0%, rgb(13 17 27 / 86%) 100%);
   backdrop-filter: blur(14px) saturate(1.08);
   color: var(--scene-text);
   box-shadow:
@@ -214,11 +253,12 @@ function handleClick() {
   outline-offset: 3px;
 }
 
-/* 说话人名牌：浮出对话框上沿 */
+/* 说话人名牌：随文字自然排版，长名字可换行 */
 .dialogue-box__speaker {
-  position: absolute;
-  top: -15px;
-  left: clamp(var(--space-5), 3vw, var(--space-7));
+  margin: 0;
+  align-self: flex-start;
+  max-width: 100%;
+  line-height: 1.45;
   display: inline-flex;
   align-items: center;
   padding: 3px var(--space-4);
@@ -255,7 +295,7 @@ function handleClick() {
   margin: 0;
   padding-left: 10px;
   border-left: 2px solid color-mix(in srgb, var(--scene-accent) 42%, transparent);
-  color: color-mix(in srgb, var(--scene-muted) 80%, transparent);
+  color: rgb(232 236 245 / 82%);
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.6;
@@ -311,11 +351,12 @@ function handleClick() {
 /* 证物特写 */
 .dialogue-box--prop {
   border-style: dashed;
+  padding-top: 46px;
 }
 
 .dialogue-box__prop-tag {
   position: absolute;
-  top: -12px;
+  top: 12px;
   right: var(--space-5);
   padding: 2px var(--space-3);
   border: 1px solid var(--scene-accent);
@@ -365,10 +406,28 @@ function handleClick() {
 .dialogue-box__hint {
   margin: auto 0 0;
   padding-top: var(--space-2);
-  color: color-mix(in srgb, var(--scene-muted) 52%, transparent);
+  color: rgb(232 236 245 / 70%);
   font-family: var(--font-sans);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-align: right;
+}
+
+.dialogue-box__speaker--steward {
+  color: #ffdfa6;
+  border-color: rgb(255 213 147 / 50%);
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  .dialogue-box {
+    min-height: 0;
+    padding: 14px 16px;
+    gap: 7px;
+  }
+  .dialogue-box--prop { padding-top: 46px; }
+  .dialogue-box__speaker { font-size: 15px; padding: 3px 12px; }
+  .dialogue-box__text { min-height: 0; font-size: 17px; line-height: 1.7; }
+  .dialogue-box__keys { display: none; }
+  .dialogue-box__hint { padding-top: 0; }
 }
 </style>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import { routes, screens } from '@/router'
+import { routes, screens, scrollBehavior } from '@/router'
 
 const expectedNames = [
   'title',
@@ -40,5 +40,16 @@ describe('路由骨架', () => {
     const router = createRouter({ history: createMemoryHistory(), routes })
     await router.push('/not-exist')
     expect(router.currentRoute.value.name).toBe('title')
+  })
+
+  it('普通路由切换回到页首，浏览器前进后退时恢复原位置', () => {
+    const target = { hash: '', query: {}, name: 'archive' }
+    const source = { hash: '', query: {}, name: 'ending' }
+
+    expect(scrollBehavior(target as never, source as never, null)).toEqual({ top: 0 })
+    expect(scrollBehavior(target as never, source as never, { left: 0, top: 1086 })).toEqual({
+      left: 0,
+      top: 1086,
+    })
   })
 })

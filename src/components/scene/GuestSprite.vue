@@ -63,10 +63,17 @@ const guestName = computed(() => {
   left: var(--space-2);
   z-index: 0;
   height: min(52vh, 450px);
+  height: min(52dvh, 450px, 72vw);
+  width: auto;
+  max-height: none;
+  image-rendering: auto;
+  object-fit: contain;
+  object-position: center bottom;
   pointer-events: none;
   user-select: none;
-  filter: brightness(0.84) drop-shadow(0 16px 24px rgb(0 0 0 / 26%));
-  opacity: 0.86;
+  /* 与主立绘一致：保持 100% 不透明，仅用亮度区分对白焦点。 */
+  filter: brightness(0.88) saturate(0.96) drop-shadow(0 16px 24px rgb(0 0 0 / 26%));
+  opacity: 1;
   transition:
     filter 0.45s ease,
     opacity 0.45s ease;

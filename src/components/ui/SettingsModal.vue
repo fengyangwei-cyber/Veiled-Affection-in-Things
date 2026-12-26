@@ -2,6 +2,7 @@
 import { watch } from 'vue'
 import { useAudioStore } from '@/stores/audio'
 import { useSettingsStore } from '@/stores/settings'
+import { setVoiceoverVolume, stopVoiceover } from '@/systems/audio/voiceoverPlayer'
 
 const props = defineProps<{ open: boolean }>()
 
@@ -16,18 +17,33 @@ const settings = useSettingsStore()
 watch(
   () => settings.musicVolume,
   (value) => audio.setVolume('music', value),
+  { immediate: true },
 )
 watch(
   () => settings.sfxVolume,
   (value) => audio.setVolume('sfx', value),
+  { immediate: true },
 )
 watch(
   () => settings.ambientVolume,
   (value) => audio.setVolume('ambient', value),
+  { immediate: true },
 )
 watch(
   () => settings.muted,
   (value) => audio.setMuted(value),
+  { immediate: true },
+)
+watch(
+  () => [settings.voiceEnabled, settings.muted, settings.voiceVolume] as const,
+  ([enabled, muted, volume]) => {
+    if (!enabled || muted) {
+      stopVoiceover()
+    } else {
+      setVoiceoverVolume(volume)
+    }
+  },
+  { immediate: true },
 )
 
 function handleClose() {
@@ -61,6 +77,16 @@ function handleClose() {
               type="checkbox"
               class="settings-switch"
               :aria-label="settings.muted ? '取消静音' : '开启静音'"
+            />
+          </label>
+
+          <label class="settings-row settings-row--toggle">
+            <span class="settings-row__label">角色配音</span>
+            <input
+              v-model="settings.voiceEnabled"
+              type="checkbox"
+              class="settings-switch"
+              :aria-label="settings.voiceEnabled ? '关闭角色配音' : '开启角色配音'"
             />
           </label>
 
@@ -106,7 +132,21 @@ function handleClose() {
             <span class="settings-row__value">{{ Math.round(settings.ambientVolume * 100) }}%</span>
           </label>
 
-          <p class="settings-panel__note">混音优先级遵循剧本约定：环境声不盖台词，音乐不压证据音效。</p>
+          <label class="settings-row">
+            <span class="settings-row__label">配音</span>
+            <input
+              v-model.number="settings.voiceVolume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              class="settings-slider"
+              aria-label="角色配音音量"
+            />
+            <span class="settings-row__value">{{ Math.round(settings.voiceVolume * 100) }}%</span>
+          </label>
+
+          <p class="settings-panel__note">环境声不盖台词，音乐不压证据音效。角色语音支持单独开关与调节；正式真人录音可按同一角色文件替换。</p>
         </section>
       </div>
     </Transition>

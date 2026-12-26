@@ -1,13 +1,14 @@
 import { flushPromises, mount } from '@vue/test-utils'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import ArchivePage from '@/app/views/ArchivePage.vue'
 import EndingPage from '@/app/views/EndingPage.vue'
 import MessageComposer from '@/components/dialogue/MessageComposer.vue'
 import RestoreBoard from '@/components/restore-board/RestoreBoard.vue'
+import TruthRehear from '@/components/scene/TruthRehear.vue'
 import { routes } from '@/router'
-import type { RestoreNode } from '@/systems/narrative/sceneLoader'
+import type { RehearingNode, RestoreNode } from '@/systems/narrative/sceneLoader'
 import { getNodeById, loadScene } from '@/systems/narrative/sceneLoader'
 import { clearGallery, clearLocalStorageSave } from '@/systems/save/saveManager'
 import { useGameStore } from '@/stores/game'
@@ -50,6 +51,39 @@ describe('南站还原板界面（卡片列表 + 播放顺序）', () => {
 
     await buttonByText('按阿倾的指引填入').trigger('click')
     expect(wrapper.findAll('.timeline__slot--filled')).toHaveLength(5)
+  })
+})
+
+describe('真相重听演出', () => {
+  it('先把遗漏的声音放回原位，再显示被漏听的后半段，最后由玩家继续', async () => {
+    vi.useFakeTimers()
+    try {
+      const pinia = createPinia()
+      setActivePinia(pinia)
+      const scene = await loadScene('scene_04_restore')
+      const node = getNodeById(scene, 'scene_04_restore.rehear_open') as RehearingNode
+      const wrapper = mount(TruthRehear, {
+        props: { node },
+        global: { plugins: [pinia] },
+      })
+
+      expect(wrapper.text()).toContain(node.false_memory)
+      expect(wrapper.text()).not.toContain(node.closing)
+
+      await wrapper.get('.truth-rehear__button--primary').trigger('click')
+      expect(wrapper.text()).toContain('正在把遗漏的声音放回原位')
+      vi.advanceTimersByTime(900)
+      await flushPromises()
+
+      expect(wrapper.classes()).toContain('truth-rehear--heard')
+      expect(wrapper.text()).toContain('折返脚步')
+      expect(wrapper.text()).toContain(node.closing)
+
+      await wrapper.get('.truth-rehear__button--primary').trigger('click')
+      expect(wrapper.emitted('advance')).toHaveLength(1)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 
@@ -122,6 +156,7 @@ describe('结局卡与档案页界面', () => {
     expect(endingWrapper.get('.ending-card__title').text()).toContain('雨停以后')
     expect(endingWrapper.text()).toContain('两人共持，居中不偏')
     expect(endingWrapper.text()).toContain('雨声由密转疏，终于停下')
+    expect(endingWrapper.text()).toContain('挂钟没有再拦我')
     expect(endingWrapper.text()).toContain('委托以“关系修复进行中”结案')
 
     await router.push('/archive')
@@ -139,5 +174,15 @@ describe('结局卡与档案页界面', () => {
     expect(archiveWrapper.findAll('.archive-clue')).toHaveLength(19)
     expect(archiveWrapper.findAll('.archive-clue--locked')).toHaveLength(12)
     expect(archiveWrapper.text()).toContain('仍有未听完的话')
+    expect(archiveWrapper.find('.item-story').exists()).toBe(true)
+    expect(archiveWrapper.text()).toContain('它当时相信的版本')
+    expect(archiveWrapper.text()).toContain('它当时漏听的后半句')
+    expect(archiveWrapper.text()).toContain('爱藏在什么地方')
+    expect(archiveWrapper.text()).toContain('这次留下的修复痕迹 · 保留旧痕')
+
+    game.variables.repair_style = '全新'
+    await flushPromises()
+    expect(archiveWrapper.text()).toContain('这次留下的修复痕迹 · 全新')
+    expect(archiveWrapper.text()).toContain('表面看不出旧伤')
   })
 })

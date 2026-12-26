@@ -16,21 +16,117 @@
       "id": "scene_01_arrival.open",
       "type": "narration",
       "variant": "stage",
-      "text": "店面不大，柜台后是工具墙，伞架、台灯、几只待修的旧物。主理人正在关灯、收拾台面。门铃没有被按响，门却被轻轻顶开了。",
-      "next": "scene_01_arrival.sfx_door"
+      "text": "我把台灯转向门口，拉开门。巷子里空荡荡的，连个撑伞的人也没有。",
+      "next": "scene_01_arrival.sfx_door",
+      "vignette": "threshold"
     },
     {
       "id": "scene_01_arrival.sfx_door",
       "type": "audio",
       "cue": "sfx_door_hinge_rain_in",
-      "text": "门轴轻响，雨声一下子涌进来，又被关上的门截断。",
+      "text": "门轴轻响，雨声涌了进来。",
       "next": "scene_01_arrival.stage_aqing_enters"
     },
     {
       "id": "scene_01_arrival.stage_aqing_enters",
       "type": "narration",
       "variant": "stage",
-      "text": "阿倾走进来。它“倒着”进门——身体微微后倾、向一侧歪着，像一根被雨压弯的伞骨；收拢的伞骨轮廓像一件湿透的衣摆。它走过的地板上没有脚印和水渍，只有它的右袖，是一片深下去的湿痕，仿佛永远不会干。",
+      "text": "门槛上倒着一把藏青色的旧伞。一根伞骨从布里戳了出来。",
+      "next": "scene_01_arrival.reach",
+      "vignette": "umbrella"
+    },
+    {
+      "id": "scene_01_arrival.reach",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "谁把伞落在这儿了？",
+      "direction": "俯身去捡",
+      "vignette": "umbrella",
+      "next": "scene_01_arrival.pain"
+    },
+    {
+      "id": "scene_01_arrival.pain",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "小心……那儿疼。",
+      "displayName": "门槛下的声音",
+      "vignette": "umbrella",
+      "next": "scene_01_arrival.shadow"
+    },
+    {
+      "id": "scene_01_arrival.shadow",
+      "type": "narration",
+      "variant": "stage",
+      "text": "手指还没碰到伞，灯芯轻轻一颤。地上那道细长的影子，先我一步站了起来。",
+      "vignette": "shadow",
+      "next": "scene_01_arrival.shape"
+    },
+    {
+      "id": "scene_01_arrival.shape",
+      "type": "narration",
+      "variant": "stage",
+      "text": "伞还躺在原地。灯下却多了一个歪着身子的少年。他捂着右臂，袖口正对着那根断骨。",
+      "vignette": "shape",
+      "next": "scene_01_arrival.sorry"
+    },
+    {
+      "id": "scene_01_arrival.sorry",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "对不起……我敲了半天，够不着门铃。",
+      "displayName": "湿透的少年",
+      "emotion": "紧张辩解",
+      "next": "scene_01_arrival.ask_name"
+    },
+    {
+      "id": "scene_01_arrival.ask_name",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "没事，我听见了。怎么称呼你？",
+      "next": "scene_01_arrival.name"
+    },
+    {
+      "id": "scene_01_arrival.name",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "阿倾。倾斜的倾。以前，小满总笑我撑不直。",
+      "next": "scene_01_arrival.journey"
+    },
+    {
+      "id": "scene_01_arrival.journey",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "阿倾，能自己走到这儿，挺不容易吧？",
+      "next": "scene_01_arrival.wind"
+    },
+    {
+      "id": "scene_01_arrival.wind",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "text": "我跟着这盏灯走了好久。风一吹，我差点就散了。",
+      "emotion": "动摇",
+      "next": "scene_01_arrival.welcome"
+    },
+    {
+      "id": "scene_01_arrival.welcome",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "进来吧。伞我替你拿，保证不碰疼你。",
+      "next": "scene_01_arrival.wake"
+    },
+    {
+      "id": "scene_01_arrival.wake",
+      "type": "narration",
+      "variant": "stage",
+      "text": "旧物被人惦记得久了，也会有牵挂。偶尔，那份牵挂强到能让它们借一副人的模样，来敲我的门。",
+      "next": "scene_01_arrival.case_title"
+    },
+    {
+      "id": "scene_01_arrival.case_title",
+      "type": "narration",
+      "variant": "stage",
+      "text": "有些人淋了许多年的雨，只为了让另一个人以为，伞足够大。",
+      "vignette": "case",
       "next": "scene_01_arrival.line_aqing_01"
     },
     {
@@ -46,7 +142,7 @@
       "id": "scene_01_arrival.line_steward_01",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "可以。你想修哪里？",
+      "text": "能修。先过来，灯底下亮些。哪儿坏了？",
       "next": "scene_01_arrival.line_aqing_02"
     },
     {
@@ -54,7 +150,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "笃定",
-      "text": "把我修直。",
+      "text": "这儿。您看，我怎么都站不直了。",
       "next": "scene_01_arrival.line_aqing_03"
     },
     {
@@ -63,14 +159,14 @@
       "speaker": "阿倾",
       "emotion": "笃定",
       "direction": "顿了顿，望向窗外的雨",
-      "text": "后天有雨。小满回来，老林还要去南站接她。",
+      "text": "您能赶在后天以前修好吗？小满要回来了，老林得带我去南站接她。",
       "next": "scene_01_arrival.line_steward_02"
     },
     {
       "id": "scene_01_arrival.line_steward_02",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "她希望他来接吗？",
+      "text": "这么大的雨，他们约好在哪个口见了吗？",
       "next": "scene_01_arrival.line_aqing_04"
     },
     {
@@ -78,14 +174,14 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "她说不用。",
+      "text": "没约。小满说……不用去接。",
       "next": "scene_01_arrival.line_steward_03"
     },
     {
       "id": "scene_01_arrival.line_steward_03",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "那为什么还要去？",
+      "text": "那你怎么还这么着急？",
       "next": "scene_01_arrival.line_aqing_05"
     },
     {
@@ -104,16 +200,20 @@
       "options": [
         {
           "id": "accept_directly",
-          "text": "“先说说委托吧。”",
+          "text": "取出委托卡，记下送伞的地址。",
           "note": "进入正式委托",
-          "effects": { "intervene": "-1" },
+          "effects": {
+            "intervene": "-1"
+          },
           "next": "scene_01_arrival.line_steward_04"
         },
         {
           "id": "ask_more",
-          "text": "“你好像很确定她的心思。再聊聊？”",
+          "text": "“你连她出校门时的样子都记得？”",
           "note": "追加追问，获得额外信息后再进入委托",
-          "effects": { "intervene": "+1" },
+          "effects": {
+            "intervene": "+1"
+          },
           "next": "scene_01_arrival.inquiry_01"
         }
       ]
@@ -137,7 +237,7 @@
       "id": "scene_01_arrival.inquiry_03",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "那你为什么觉得，这次会出问题？",
+      "text": "都接了这么多年了。怎么偏偏这回，急成这样？",
       "next": "scene_01_arrival.inquiry_04"
     },
     {
@@ -161,7 +261,11 @@
       "clue_id": "clue_00",
       "title": "委托背景",
       "description": "上个月南站接站失败，直接原因是旧伞伞骨折断；阿倾对此怀有强烈自责。",
-      "effects": { "add_clues": ["clue_00"] },
+      "effects": {
+        "add_clues": [
+          "clue_00"
+        ]
+      },
       "next": "scene_01_arrival.line_aqing_06"
     },
     {
@@ -170,14 +274,14 @@
       "speaker": "阿倾",
       "emotion": "紧张辩解",
       "direction": "抬头，语气近乎恳求",
-      "text": "这次不能再出错了。后天之前，把我修好，送到老林手里。他腿不好，走得慢，有我在，至少……至少他肩膀不会再全湿。",
+      "text": "老林腿脚不好，走得慢。那天我一折，他半边身子都淋透了。我不想再来一回。",
       "next": "scene_01_arrival.line_steward_04"
     },
     {
       "id": "scene_01_arrival.line_steward_04",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "委托内容是？",
+      "text": "我记一下。修好以后，让谁来取？",
       "next": "scene_01_arrival.line_aqing_07"
     },
     {
@@ -185,14 +289,14 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "笃定",
-      "text": "修好我，在后天之前，把我送到林国平手里。",
+      "text": "能麻烦您送一趟吗？后天雨下起来以前，送到林国平手里。就是老林。",
       "next": "scene_01_arrival.stage_commission_card"
     },
     {
       "id": "scene_01_arrival.stage_commission_card",
       "type": "narration",
       "variant": "stage",
-      "text": "主理人取出委托卡，写下核心委托记录。",
+      "text": "主理人把笔转了个方向，推过去让阿倾看。它拿指尖压着纸角，目光一直停在最后一行。",
       "next": "scene_01_arrival.commission_card"
     },
     {
@@ -213,7 +317,7 @@
       "type": "dialogue",
       "speaker": "主理人",
       "direction": "写完，抬眼",
-      "text": "如果答案是否定的呢？",
+      "text": "阿倾，要是这回小满说不用，是真想让他在家等呢？",
       "next": "scene_01_arrival.line_aqing_08"
     },
     {
@@ -262,7 +366,7 @@
       "type": "visual",
       "layer": "reality",
       "effect": "light_fade_out",
-      "text": "灯光渐暗，第一场结束。",
+      "text": "台灯又亮了一格。主理人把刚收好的工具一件件摆了回来。",
       "next": "scene_01_arrival.checkpoint_01"
     },
     {

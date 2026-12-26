@@ -29,7 +29,7 @@ async function collectSceneCueIds(): Promise<string[]> {
 describe('音效映射完整性（G-02）', () => {
   it('合成音效注册表无重复键', () => {
     expect(new Set(SFX_KEYS).size).toBe(SFX_KEYS.length)
-    expect(SFX_KEYS.length).toBe(19)
+    expect(SFX_KEYS.length).toBe(20)
   })
 
   it('南站还原板全部声音卡都有音效映射', () => {

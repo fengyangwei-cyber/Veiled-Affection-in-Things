@@ -63,6 +63,7 @@ const ADVANCEABLE_NODE_TYPES: ReadonlySet<string> = new Set([
   'narration',
   'clue',
   'memory',
+  'rehearing',
   'checkpoint',
 ])
 
