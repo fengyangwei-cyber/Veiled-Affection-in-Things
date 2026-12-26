@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ChoiceOption } from '@/systems/narrative/sceneLoader'
+import {
+  visibleChoicePrompt,
+  visibleNodeHint,
+  visibleOptionNote,
+} from '@/systems/content/playerCopy'
 
 interface OptionStatus {
   done: boolean
@@ -23,6 +28,14 @@ const layoutClass = computed(() =>
   props.layout === 'grid' ? 'choice-list__options--grid' : 'choice-list__options--list',
 )
 
+const promptText = computed(() => visibleChoicePrompt(props.prompt))
+
+const hintText = computed(() => visibleNodeHint(props.hint))
+
+function noteText(note?: string): string {
+  return visibleOptionNote(note)
+}
+
 function statusFor(optionId: string): OptionStatus | null {
   return props.statuses?.[optionId] ?? null
 }
@@ -30,9 +43,9 @@ function statusFor(optionId: string): OptionStatus | null {
 
 <template>
   <section class="choice-list">
-    <header v-if="prompt || hint" class="choice-list__header">
-      <p v-if="prompt" class="choice-list__prompt">{{ prompt }}</p>
-      <p v-if="hint" class="choice-list__hint">{{ hint }}</p>
+    <header v-if="promptText || hintText" class="choice-list__header">
+      <p v-if="promptText" class="choice-list__prompt">{{ promptText }}</p>
+      <p v-if="hintText" class="choice-list__hint">{{ hintText }}</p>
     </header>
 
     <div class="choice-list__options" :class="layoutClass">
@@ -55,7 +68,9 @@ function statusFor(optionId: string): OptionStatus | null {
               {{ statusFor(option.id)?.label }}
             </span>
           </span>
-          <span v-if="option.note" class="choice-option__note">{{ option.note }}</span>
+          <span v-if="noteText(option.note)" class="choice-option__note">{{
+            noteText(option.note)
+          }}</span>
         </span>
       </button>
     </div>
@@ -71,7 +86,7 @@ function statusFor(optionId: string): OptionStatus | null {
 .choice-list__prompt {
   margin: 0;
   color: var(--scene-text);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: var(--font-size-lg);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -104,10 +119,11 @@ function statusFor(optionId: string): OptionStatus | null {
   border: 1px solid var(--scene-border);
   border-radius: var(--radius-md);
   background: var(--scene-surface);
+  backdrop-filter: blur(12px);
   color: var(--scene-text);
   font: inherit;
   text-align: left;
-  box-shadow: 0 6px 18px rgb(33 33 33 / 5%);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 30%);
   transition:
     border-color 0.2s ease,
     transform 0.2s ease;

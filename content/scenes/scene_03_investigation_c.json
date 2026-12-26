@@ -410,6 +410,7 @@
       "id": "scene_03_investigation_c.c5_line_aqing_01",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "direction": "第一次没有立刻下结论，声音发虚",
       "text": "她……去找人了？她还买了毛巾？",
       "next": "scene_03_investigation_c.c5_line_steward"
@@ -425,6 +426,7 @@
       "id": "scene_03_investigation_c.c5_line_aqing_02",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇沉默",
       "direction": "喃喃",
       "text": "我只听到……行李箱的声音，越来越远。我以为她走了。我以为，她跟小时候一样，嘴上说不要，心里是盼着的；可那天，她好像是真的生气了……",
       "next": "scene_03_investigation_c.c5_stage_hug"
@@ -440,6 +442,7 @@
       "id": "scene_03_investigation_c.c5_line_aqing_03",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇沉默",
       "text": "是我记错了吗？还是……我只记住了我想记住的部分？",
       "next": "scene_03_investigation_c.return_hub"
     },

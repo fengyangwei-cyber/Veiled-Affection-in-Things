@@ -49,7 +49,8 @@ const spriteSrc = computed(() => {
   bottom: 0;
   right: var(--space-2);
   z-index: 0;
-  height: min(58vh, 500px);
+  /* 底部让位于贴底对话框，主要露出头肩与持伞手势，避免全身被硬切断 */
+  height: min(54vh, 470px);
   max-height: none;
   pointer-events: none;
   user-select: none;

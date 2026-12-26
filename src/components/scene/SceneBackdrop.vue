@@ -1,17 +1,38 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import bgArchive from '@assets/images/bg/bg_archive.webp'
+import bgCorridor from '@assets/images/bg/bg_corridor.webp'
+import bgKonbini from '@assets/images/bg/bg_konbini.webp'
+import bgLinHome from '@assets/images/bg/bg_lin_home.webp'
 import bgOfficeMind from '@assets/images/bg/bg_office_night_mind.webp'
 import bgOfficeReality from '@assets/images/bg/bg_office_night.webp'
-import bgLinHome from '@assets/images/bg/bg_lin_home.webp'
 import bgSchoolGate from '@assets/images/bg/bg_school_gate.webp'
 import bgStationExit from '@assets/images/bg/bg_station_exit.webp'
 import bgWorkbench from '@assets/images/bg/bg_workbench.webp'
 
-const props = defineProps<{ layer: string; sceneId: string }>()
+const props = defineProps<{
+  layer: string
+  sceneId: string
+  /** 节点级背景覆盖 key（见 BG_REGISTRY）；省略时按场景 + 层选图 */
+  overrideKey?: string
+}>()
 
 interface BackdropPair {
   reality: string
   other: string
+}
+
+/** 全量背景注册表：节点 background 字段与场景默认表共用同一组 key。 */
+const BG_REGISTRY: Record<string, string> = {
+  office_reality: bgOfficeReality,
+  office_mind: bgOfficeMind,
+  workbench: bgWorkbench,
+  lin_home: bgLinHome,
+  school: bgSchoolGate,
+  station: bgStationExit,
+  corridor: bgCorridor,
+  konbini: bgKonbini,
+  archive: bgArchive,
 }
 
 // 场景 -> 背景（02 视觉规范：现实层暖调 / 心意层冷蓝；记忆层旧照片质感由 school_gate 承载）
@@ -31,14 +52,20 @@ const DEFAULT_PAIR: BackdropPair = { reality: bgOfficeReality, other: bgOfficeMi
 
 const layerPair = computed(() => BACKDROP_TABLE[props.sceneId] ?? DEFAULT_PAIR)
 
-function resolveSrc(pair: BackdropPair, layer: string): string {
-  return layer === 'reality' ? pair.reality : pair.other
+function resolveSrc(): string {
+  if (props.overrideKey) {
+    const override = BG_REGISTRY[props.overrideKey]
+    if (override) {
+      return override
+    }
+  }
+  return props.layer === 'reality' ? layerPair.value.reality : layerPair.value.other
 }
 
 // 双槽交替：切换前先把新图写入非激活槽，再翻转激活态，保证任意背景变化都有 crossfade
 const slots = ref([
-  { src: resolveSrc(layerPair.value, props.layer), active: true },
-  { src: resolveSrc(layerPair.value, props.layer), active: false },
+  { src: resolveSrc(), active: true },
+  { src: resolveSrc(), active: false },
 ])
 let activeIndex = 0
 let lastLayer = props.layer
@@ -48,9 +75,9 @@ const flash = ref<'' | 'reality' | 'mind'>('')
 let flashTimer: ReturnType<typeof setTimeout> | null = null
 
 watch(
-  () => `${props.sceneId}:${props.layer}`,
+  () => `${props.sceneId}:${props.layer}:${props.overrideKey ?? ''}`,
   () => {
-    const next = resolveSrc(layerPair.value, props.layer)
+    const next = resolveSrc()
     if (slots.value[activeIndex]!.src !== next) {
       const inactive = activeIndex === 0 ? 1 : 0
       slots.value[inactive]!.src = next
@@ -119,16 +146,17 @@ watch(
   opacity: 1;
 }
 
+/* 底部压暗更重，托住贴底对话框与立绘；顶部保证吸顶栏可读 */
 .scene-backdrop__vignette {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgb(0 0 0 / 48%) 0%,
-    rgb(0 0 0 / 16%) 24%,
-    transparent 44%,
-    rgb(0 0 0 / 16%) 68%,
-    rgb(0 0 0 / 46%) 100%
+    rgb(0 0 0 / 54%) 0%,
+    rgb(0 0 0 / 20%) 22%,
+    transparent 42%,
+    rgb(0 0 0 / 30%) 64%,
+    rgb(0 0 0 / 68%) 100%
   );
 }
 

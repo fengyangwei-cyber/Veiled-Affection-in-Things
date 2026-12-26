@@ -120,11 +120,11 @@ assets:
     path: assets/images/bg/bg_corridor.webp
     spec: 1920x1080 WebP（q82）
     usage: A 线深夜练伞记忆段（scene_03_investigation_a 内部切换）
-    status: 制作中
+    status: 已接入
     source: AI 生成（ImageGen）+ normalize 裁切
     license: AI生成-需确认比赛合规
     priority: P1
-    note: 资源已制作；待场景数据增加 visual 层切换节点后接入
+    note: 已接入 SceneBackdrop 背景注册表（key=corridor）；A 线 stage_a3_scene 等段落通过节点 background 字段换景，返回工作台自动切回
 
   - id: ASSET_010
     type: 场景
@@ -173,12 +173,12 @@ assets:
     file: char_aqing_nervous.webp
     path: assets/images/char/char_aqing_nervous.webp
     spec: 1024x1536 透明 WebP（RGBA，AI matting，q90）
-    usage: dialogue emotion=紧张辩解（预留，当前剧本未标注）
+    usage: dialogue emotion=紧张辩解（第一至三场阿倾辩解/恳求节点已标注）
     status: 已接入
     source: AI 生成（ImageGen 图生图）+ AI 抠图
     license: AI生成-需确认比赛合规
     priority: P1
-    note: 前倾抬手辩解、抠右袖口；映射已就位，待剧本数据标注后生效
+    note: 前倾抬手辩解、抠右袖口；已在 scene_01/02/03a/03b/03c 的辩解与恳求节点通过 emotion 字段触发
 
   - id: ASSET_014
     type: 立绘

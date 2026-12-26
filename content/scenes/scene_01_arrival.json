@@ -37,6 +37,7 @@
       "id": "scene_01_arrival.line_aqing_01",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "认真地、微微鞠躬",
       "text": "请问，这里……能修伞吗？",
       "next": "scene_01_arrival.line_steward_01"
@@ -52,6 +53,7 @@
       "id": "scene_01_arrival.line_aqing_02",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "text": "把我修直。",
       "next": "scene_01_arrival.line_aqing_03"
     },
@@ -59,6 +61,7 @@
       "id": "scene_01_arrival.line_aqing_03",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "顿了顿，望向窗外的雨",
       "text": "后天有雨。小满回来，老林还要去南站接她。",
       "next": "scene_01_arrival.line_steward_02"
@@ -74,6 +77,7 @@
       "id": "scene_01_arrival.line_aqing_04",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "text": "她说不用。",
       "next": "scene_01_arrival.line_steward_03"
     },
@@ -88,6 +92,7 @@
       "id": "scene_01_arrival.line_aqing_05",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "几乎立刻回答，像背过很多遍",
       "text": "她小时候也总这么说。可每次在学校门口看到我，她都会笑。",
       "next": "scene_01_arrival.choice_1_1"
@@ -124,6 +129,7 @@
       "id": "scene_01_arrival.inquiry_02",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "text": "十五年，也许更久。我是老林用第一笔退休金买的。小满小学第一天，就是我接的。",
       "next": "scene_01_arrival.inquiry_03"
     },
@@ -145,6 +151,7 @@
       "id": "scene_01_arrival.inquiry_05",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "text": "上个月……没接到她。是我的伞骨，突然断了。",
       "next": "scene_01_arrival.clue_00_background"
     },
@@ -161,6 +168,7 @@
       "id": "scene_01_arrival.line_aqing_06",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "紧张辩解",
       "direction": "抬头，语气近乎恳求",
       "text": "这次不能再出错了。后天之前，把我修好，送到老林手里。他腿不好，走得慢，有我在，至少……至少他肩膀不会再全湿。",
       "next": "scene_01_arrival.line_steward_04"
@@ -176,6 +184,7 @@
       "id": "scene_01_arrival.line_aqing_07",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "text": "修好我，在后天之前，把我送到林国平手里。",
       "next": "scene_01_arrival.stage_commission_card"
     },
@@ -211,6 +220,7 @@
       "id": "scene_01_arrival.line_aqing_08",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "direction": "愣住，倾斜的身体晃了一下，像没听懂这个问题",
       "text": "……不会的。她看到我，会笑的。",
       "next": "scene_01_arrival.sfx_rain_clock"
@@ -226,6 +236,7 @@
       "id": "scene_01_arrival.line_aqing_09",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇沉默",
       "direction": "声音低下去",
       "text": "我今晚可以留在这里吗？我怕……我怕我这个样子走回去，路上又断一次。",
       "next": "scene_01_arrival.stage_stay"
@@ -241,6 +252,7 @@
       "id": "scene_01_arrival.line_aqing_10",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇沉默",
       "direction": "几乎是自言自语",
       "text": "修好了就好了。修直了，就不会再出错了。",
       "next": "scene_01_arrival.visual_fade_out"

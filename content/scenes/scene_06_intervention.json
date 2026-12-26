@@ -13,6 +13,7 @@
   "nodes": [
     {
       "id": "scene_06_intervention.open_stage_01",
+      "background": "lin_home",
       "type": "narration",
       "variant": "stage",
       "text": "平行剪辑・开场：林国平家玄关。老林换上干鞋，膝盖缠着绷带，把时刻表折好塞进口袋，伸手去拿门后的旧伞——动作顿了一下，想起伞在修，于是拿起那把轻便的新折叠伞，又放下，最终决定先出门去修伞店取旧伞。",
@@ -20,6 +21,7 @@
     },
     {
       "id": "scene_06_intervention.open_stage_02",
+      "background": "station",
       "type": "narration",
       "variant": "stage",
       "text": "另一侧：列车即将进站，林小满望着窗外的雨，手机屏幕停在和父亲的聊天框。事务所里，主理人握着修好的旧伞，阿倾站在伞架旁，倾斜着，等待决定。",
@@ -35,6 +37,7 @@
     },
     {
       "id": "scene_06_intervention.final_action",
+      "background": "office_reality",
       "type": "action",
       "prompt": "最终行动选择",
       "hint": "主理人（玩家）必须决定如何交付这把伞、以及介入到什么程度。四个行动方向对应四个结局；部分选项的达成质量受 truth_level、rapport_C、intervene 影响。",
@@ -71,6 +74,7 @@
     },
     {
       "id": "scene_06_intervention.a_open",
+      "background": "station",
       "type": "narration",
       "variant": "stage",
       "text": "主理人拿起修好的旧伞，出门向南站走去。",
@@ -78,6 +82,7 @@
     },
     {
       "id": "scene_06_intervention.b_open",
+      "background": "lin_home",
       "type": "narration",
       "variant": "stage",
       "text": "主理人赶去林家。林国平已经换好鞋，正准备出门。",
@@ -143,6 +148,7 @@
     },
     {
       "id": "scene_06_intervention.c_open",
+      "background": "lin_home",
       "type": "narration",
       "variant": "stage",
       "text": "11:30 前，主理人带着修好的旧伞赶到林家，把复查单、医嘱和南站还原出的部分真相先讲给林国平听，但没有替女儿下任何结论。",
@@ -270,6 +276,7 @@
     },
     {
       "id": "scene_06_intervention.d_open",
+      "background": "office_reality",
       "type": "narration",
       "variant": "stage",
       "text": "事务所里，主理人把修好的旧伞放回伞架，没有出门。",

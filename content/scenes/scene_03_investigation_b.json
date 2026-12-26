@@ -26,6 +26,7 @@
       "id": "scene_03_investigation_b.open",
       "type": "narration",
       "variant": "stage",
+      "background": "lin_home",
       "text": "周六上午，主理人带着旧伞按地址上门。阿倾以伞的本体随行；拟人化的阿倾只有主理人看得见，可安排它蹲在伞袋旁 / 主理人肩侧。",
       "next": "scene_03_investigation_b.stage_guoping_opens"
     },
@@ -62,6 +63,7 @@
       "id": "scene_03_investigation_b.line_aqing_01",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "direction": "只有主理人听得见，小声",
       "text": "你看，他膝盖又缠上了，还说没事。",
       "next": "scene_03_investigation_b.stage_living_room"
@@ -170,6 +172,7 @@
       "id": "scene_03_investigation_b.item2_line_aqing",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "紧张辩解",
       "direction": "在主理人耳边，有点吃味",
       "text": "新伞有什么好的。风一吹就翻。她小时候，明明最喜欢我。",
       "next": "scene_03_investigation_b.item_hub"
@@ -343,6 +346,7 @@
       "id": "scene_03_investigation_b.b3_line_aqing",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "direction": "小声，但笃定",
       "text": "老林就是这样。什么都自己扛，什么都往自己身上怪。",
       "next": "scene_03_investigation_b.choice_b2"
@@ -451,6 +455,7 @@
       "id": "scene_03_investigation_b.b4_line_aqing",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "紧张辩解",
       "text": "他都这样了，你还不赶紧把我修直？周日他要是没伞，又要淋雨，膝盖又疼……",
       "next": "scene_03_investigation_b.return_hub"
     },

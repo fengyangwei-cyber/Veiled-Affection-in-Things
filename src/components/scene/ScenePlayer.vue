@@ -65,6 +65,9 @@ const stageNarrationNode = computed<NarrationNode | null>(() => {
   return node && node.type === 'narration' && node.variant === 'stage' ? node : null
 })
 
+// 全屏舞台旁白（黑场字幕式演出）时进入沉浸模式：临时收起线索册，让背景与文字居中
+const cinematic = computed(() => Boolean(stageNarrationNode.value))
+
 const dialogueNode = computed<DialogueNode | NarrationNode | MemoryNode | null>(() => {
   const node = game.node
   if (!node) {
@@ -136,11 +139,52 @@ watch(
   },
 )
 
-// ---- 线索册折叠 ----
+// 节点级背景覆盖：节点显式给 background 时换景；空串清除覆盖；未声明则保持（粘性换场）。
+// 同时监听 sceneId：切场景（含调查枢纽与各子线互跳）时丢弃上一场的粘性覆盖，
+// 并按新场景当前节点的 background 初始化，避免首节点背景被随后的清空逻辑抹掉。
+const bgOverride = ref('')
+
+watch(
+  () => [game.sceneId, game.node] as const,
+  ([sceneId, node], oldValue) => {
+    const sceneChanged = !oldValue || oldValue[0] !== sceneId
+    if (sceneChanged) {
+      bgOverride.value = node?.background !== undefined ? node.background : ''
+      return
+    }
+    if (node?.background !== undefined) {
+      bgOverride.value = node.background
+    }
+  },
+  { immediate: true },
+)
+
+// ---- 线索册：桌面为侧栏折叠；窄屏为覆盖式抽屉，使用独立开关 ----
 const clueBookCollapsed = computed(() => settings.clueBookCollapsed)
 
-/** 折叠期间解锁的新线索数：把手按钮上显示未读徽标 */
+const mobileBookOpen = ref(false)
+const isMobileLayout = ref(
+  typeof window !== 'undefined' && window.matchMedia('(max-width: 960px)').matches,
+)
+
+if (typeof window !== 'undefined') {
+  const mobileQuery = window.matchMedia('(max-width: 960px)')
+  mobileQuery.addEventListener('change', (event) => {
+    isMobileLayout.value = event.matches
+    if (!event.matches) {
+      mobileBookOpen.value = false
+    }
+  })
+}
+
+/** 折叠/抽屉关闭期间解锁的新线索数：按钮上显示未读徽标 */
 const unreadClueCount = ref(0)
+
+const showUnreadBadge = computed(
+  () =>
+    unreadClueCount.value > 0 &&
+    (isMobileLayout.value ? !mobileBookOpen.value : clueBookCollapsed.value),
+)
 
 watch(
   () => game.clueIds.length,
@@ -148,16 +192,33 @@ watch(
     if (previous === undefined || count <= previous) {
       return
     }
-    if (clueBookCollapsed.value) {
+    const hidden = isMobileLayout.value ? !mobileBookOpen.value : clueBookCollapsed.value
+    if (hidden) {
       unreadClueCount.value += count - previous
     }
   },
 )
 
 function toggleClueBook() {
+  if (isMobileLayout.value) {
+    mobileBookOpen.value = !mobileBookOpen.value
+    if (mobileBookOpen.value) {
+      unreadClueCount.value = 0
+    }
+    return
+  }
   settings.toggleClueBook()
   if (!clueBookCollapsed.value) {
     unreadClueCount.value = 0
+  }
+}
+
+/** 窄屏舞台自身是滚动容器，切场景时回到顶部 */
+const stageRef = ref<HTMLElement | null>(null)
+
+function resetStageScroll() {
+  if (stageRef.value) {
+    stageRef.value.scrollTop = 0
   }
 }
 
@@ -345,7 +406,10 @@ watch(
     if (!sceneId) {
       return
     }
-    // 场景切换后回到页面顶部，避免上一屏的滚动位置造成 header 被截
+    // 背景覆盖由 sceneId/node 联合 watcher 按新场景首节点统一处理。
+    // 窄屏切换场景后收起线索抽屉，并复位舞台内部滚动与页面滚动。
+    mobileBookOpen.value = false
+    resetStageScroll()
     window.scrollTo(0, 0)
     // 双层世界听觉：现实层雨声贴近，心意层雨声变远
     audio.ensureStarted()
@@ -456,7 +520,11 @@ onBeforeUnmount(() => {
     :class="`scene-player--${context}`"
     :data-layer="game.currentLayer"
   >
-    <SceneBackdrop :layer="game.currentLayer" :scene-id="game.sceneId" />
+    <SceneBackdrop
+      :layer="game.currentLayer"
+      :scene-id="game.sceneId"
+      :override-key="bgOverride || undefined"
+    />
     <SceneIntro
       :show="introVisible"
       :time="game.scene?.meta.time"
@@ -500,7 +568,7 @@ onBeforeUnmount(() => {
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
           </svg>
           <span>线索册</span>
-          <span v-if="clueBookCollapsed && unreadClueCount > 0" class="book-toggle__badge">
+          <span v-if="showUnreadBadge" class="book-toggle__badge">
             {{ unreadClueCount }}
           </span>
         </button>
@@ -559,8 +627,12 @@ onBeforeUnmount(() => {
 
     <p v-if="!game.scene" class="scene-player__loading">正在读取存档……</p>
 
-    <div v-else class="scene-player__layout">
-      <section class="stage" @click="tryAdvance">
+    <div
+      v-else
+      class="scene-player__layout"
+      :class="{ 'scene-player__layout--cinematic': cinematic }"
+    >
+      <section ref="stageRef" class="stage" @click="tryAdvance">
         <UmbrellaEvidence :visible="showUmbrellaEvidence" />
         <GuestSprite :scene-id="game.sceneId" :speaker="guestSpeaker" />
         <CharacterSprite
@@ -672,12 +744,21 @@ onBeforeUnmount(() => {
 
       <div
         class="scene-player__book"
-        :class="{ 'scene-player__book--collapsed': clueBookCollapsed }"
+        :class="{
+          'scene-player__book--collapsed': clueBookCollapsed,
+          'scene-player__book--mobile-open': mobileBookOpen,
+        }"
       >
         <aside class="scene-player__aside">
           <ClueBook :unlocked-ids="game.clueIds" :highlight-id="clueHighlight" />
         </aside>
       </div>
+      <div
+        class="scene-player__book-scrim"
+        :class="{ 'scene-player__book-scrim--show': mobileBookOpen }"
+        aria-hidden="true"
+        @click="mobileBookOpen = false"
+      ></div>
     </div>
 
     <Transition name="toast">
@@ -695,15 +776,17 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .scene-player {
-  --scene-bg: var(--color-reality-bg);
-  --scene-text: var(--color-reality-text);
-  --scene-muted: var(--color-text-secondary);
-  --scene-border: var(--color-reality-border);
-  --scene-surface: #fffdf8;
-  --scene-accent: var(--color-accent);
-  --scene-guest: var(--color-success);
-  --scene-button-text: #fff;
-  --scene-card-shadow: 0 14px 36px rgb(33 33 33 / 8%);
+  /* 夜间玻璃剧场：与吸顶栏、线索册统一为深色半透明面板，
+     让全屏背景与立绘成为主视觉，避免暖白卡片与黑玻璃硬拼。 */
+  --scene-bg: #0a0e17;
+  --scene-text: #f2ede2;
+  --scene-muted: rgb(236 231 220 / 66%);
+  --scene-border: rgb(255 255 255 / 15%);
+  --scene-surface: rgb(17 22 33 / 76%);
+  --scene-accent: #a9c6ef;
+  --scene-guest: #63d3c3;
+  --scene-button-text: #0d1422;
+  --scene-card-shadow: 0 20px 48px rgb(0 0 0 / 46%);
 
   min-height: 100vh;
   padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-7)) var(--space-7);
@@ -727,11 +810,11 @@ onBeforeUnmount(() => {
   --scene-text: var(--color-mind-text);
   --scene-muted: color-mix(in srgb, var(--color-mind-text) 68%, transparent);
   --scene-border: color-mix(in srgb, var(--color-mind-text) 26%, transparent);
-  --scene-surface: color-mix(in srgb, var(--color-mind-text) 8%, var(--color-mind-bg));
-  --scene-accent: color-mix(in srgb, var(--color-accent) 35%, var(--color-mind-text));
-  --scene-guest: color-mix(in srgb, var(--color-success) 55%, var(--color-mind-text));
-  --scene-button-text: var(--color-mind-bg);
-  --scene-card-shadow: 0 18px 40px rgb(0 0 0 / 30%);
+  --scene-surface: rgb(15 23 40 / 72%);
+  --scene-accent: #b9d2ff;
+  --scene-guest: #7fe0d2;
+  --scene-button-text: #0d1422;
+  --scene-card-shadow: 0 22px 52px rgb(0 0 0 / 52%);
 }
 
 .scene-player__header {
@@ -931,11 +1014,25 @@ onBeforeUnmount(() => {
   margin: var(--space-5) auto 0;
 }
 
+/* 全屏舞台旁白：临时收起线索册，背景字幕居中，不改变用户的折叠偏好 */
+.scene-player__layout--cinematic {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.scene-player__layout--cinematic .scene-player__book {
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* 线索册折叠容器：宽度过渡，折叠后舞台占满整行 */
 .scene-player__book {
   width: 330px;
   overflow: hidden;
-  transition: width 0.45s ease;
+  opacity: 1;
+  transition:
+    width 0.45s ease,
+    opacity 0.3s ease;
 }
 
 .scene-player__book--collapsed {
@@ -970,8 +1067,8 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: var(--space-4);
-  min-height: calc(100vh - 150px);
+  gap: var(--space-3);
+  min-height: calc(100vh - 132px);
 }
 
 .stage > :not(.character-sprite) {
@@ -1137,23 +1234,90 @@ onBeforeUnmount(() => {
   transform: translateY(8px);
 }
 
+.scene-player__book-scrim {
+  display: none;
+}
+
 @media (max-width: 960px) {
+  .scene-player {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: var(--space-3) var(--space-3) var(--space-2);
+  }
+
+  .scene-player__header,
+  .workbench-progress {
+    flex: none;
+  }
+
   .scene-player__layout {
-    grid-template-columns: 1fr;
-  }
-
-  .scene-player__book {
+    position: relative;
+    flex: 1;
+    align-self: stretch;
     width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    /* 覆盖桌面端的左右 auto 居中：flex 纵向布局里 auto 横向 margin 会把宽度收缩成内容宽 */
+    margin: var(--space-3) 0 0;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .scene-player__book--collapsed {
-    width: 0;
+  .stage {
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 线索册变为舞台区内的右侧覆盖抽屉（位于 header 下方），不再与舞台纵向堆叠 */
+  .scene-player__book,
+  .scene-player__book--collapsed,
+  .scene-player__layout--cinematic .scene-player__book {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    width: min(86vw, 380px);
+    max-width: 86vw;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(104%);
+    transition: transform 0.28s ease;
+  }
+
+  .scene-player__book--mobile-open {
+    transform: translateX(0);
   }
 
   .scene-player__aside {
     position: static;
-    max-height: none;
-    overflow: visible;
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scene-player__book-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: rgb(5 7 12 / 54%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .scene-player__book-scrim--show {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 </style>

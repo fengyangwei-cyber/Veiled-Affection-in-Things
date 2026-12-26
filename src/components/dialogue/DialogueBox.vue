@@ -144,7 +144,7 @@ function handleClick() {
   >
     <template v-if="node.type === 'dialogue' && !isFragment">
       <p class="dialogue-box__speaker" :class="speakerClass">{{ node.speaker }}</p>
-      <p v-if="node.direction" class="dialogue-box__direction">◈ {{ node.direction }}</p>
+      <p v-if="node.direction" class="dialogue-box__direction">{{ node.direction }}</p>
       <p class="dialogue-box__text dialogue-box__text--line">{{ displayedText }}</p>
     </template>
 
@@ -186,14 +186,18 @@ function handleClick() {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  min-height: 230px;
-  padding: var(--space-6);
-  border: 1px solid var(--scene-border);
+  min-height: 172px;
+  padding: var(--space-5) clamp(var(--space-5), 3vw, var(--space-7)) var(--space-4);
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-top-color: rgb(255 255 255 / 20%);
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--scene-surface) 84%, transparent);
-  backdrop-filter: blur(6px);
+  background:
+    linear-gradient(180deg, rgb(28 35 52 / 62%) 0%, rgb(13 17 27 / 86%) 100%);
+  backdrop-filter: blur(14px) saturate(1.08);
   color: var(--scene-text);
-  box-shadow: var(--scene-card-shadow);
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 52%),
+    inset 0 1px 0 rgb(255 255 255 / 7%);
   cursor: pointer;
   outline: none;
   transition:
@@ -213,20 +217,21 @@ function handleClick() {
 /* 说话人名牌：浮出对话框上沿 */
 .dialogue-box__speaker {
   position: absolute;
-  top: -16px;
-  left: var(--space-5);
+  top: -15px;
+  left: clamp(var(--space-5), 3vw, var(--space-7));
   display: inline-flex;
   align-items: center;
-  padding: 2px var(--space-4);
-  border: 1px solid var(--scene-border);
+  padding: 3px var(--space-4);
+  border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 999px;
-  background: var(--scene-surface);
+  background: rgb(12 16 26 / 94%);
   color: var(--scene-text);
   font-family: var(--font-sans);
   font-size: var(--font-size-md);
   font-weight: 600;
   letter-spacing: 0.14em;
-  box-shadow: 0 6px 16px rgb(33 33 33 / 12%);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 45%);
+  backdrop-filter: blur(8px);
 }
 
 .dialogue-box__speaker--aqing {
@@ -245,14 +250,16 @@ function handleClick() {
   font-weight: 400;
 }
 
-/* 演出指示（原剧本 stage direction） */
+/* 演出指示（原剧本 stage direction）：弱化为细竖线旁的低声提示，不与台词抢层级 */
 .dialogue-box__direction {
-  margin: var(--space-2) 0 calc(-1 * var(--space-2));
-  color: var(--scene-muted);
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--scene-accent) 42%, transparent);
+  color: color-mix(in srgb, var(--scene-muted) 80%, transparent);
   font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  font-style: italic;
-  letter-spacing: 0.02em;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
 }
 
 .dialogue-box__text {
@@ -264,10 +271,11 @@ function handleClick() {
 }
 
 .dialogue-box__text--line {
-  min-height: 96px;
-  margin-top: var(--space-3);
-  font-size: 22px;
+  min-height: 54px;
+  margin-top: 2px;
+  font-size: clamp(18px, 1.32vw, 20px);
   font-weight: 500;
+  line-height: 1.85;
 }
 
 /* 声音碎片：歪斜、冷调、无实感 */
@@ -356,10 +364,11 @@ function handleClick() {
 
 .dialogue-box__hint {
   margin: auto 0 0;
-  padding-top: var(--space-3);
-  color: var(--scene-muted);
+  padding-top: var(--space-2);
+  color: color-mix(in srgb, var(--scene-muted) 52%, transparent);
   font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-align: right;
 }
 </style>

@@ -24,6 +24,7 @@
     },
     {
       "id": "scene_03_investigation_a.open",
+      "background": "workbench",
       "type": "narration",
       "variant": "stage",
       "text": "主理人将旧伞握在手中，靠上椅背，闭上眼。",
@@ -33,6 +34,7 @@
       "id": "scene_03_investigation_a.line_aqing_01",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "声音忽然变得很远，像从伞骨里传出来",
       "text": "抓紧了。记忆里的雨，比现在大。",
       "next": "scene_03_investigation_a.sfx_memory_rain_bell"
@@ -54,6 +56,7 @@
     },
     {
       "id": "scene_03_investigation_a.stage_a1_scene",
+      "background": "school",
       "type": "narration",
       "variant": "stage",
       "text": "十五年前，小学门口，傍晚骤雨。接孩子的家长挤在校门外，伞连成一片。你不是任何人物，而是“伞”的视角——视野微微倾斜、边缘是藏青色伞面，下方能看见一只成年男人的大手握着伞柄，再往下，是一个背着小书包、只到男人腰际的小女孩。年轻一些的林国平接到了林小满。",
@@ -128,6 +131,7 @@
       "id": "scene_03_investigation_a.reaction_lean_xiaoman",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "画外，轻声",
       "text": "看见了吗？他总是这样。",
       "next": "scene_03_investigation_a.choice_a1_hub"
@@ -144,6 +148,7 @@
       "id": "scene_03_investigation_a.reaction_lean_middle",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇沉默",
       "direction": "喃喃",
       "text": "没用的……他们站得太远的时候，一把伞，怎么偏都不对。",
       "next": "scene_03_investigation_a.choice_a1_hub"
@@ -266,6 +271,7 @@
     },
     {
       "id": "scene_03_investigation_a.stage_a3_scene",
+      "background": "corridor",
       "type": "narration",
       "variant": "stage",
       "text": "楼道窗边，林国平穿着背心，膝盖上搭着旧伞和工具，就着窗外路灯，一遍遍地开合伞、调整同一根主伞骨的角度。他把伞撑在地上，自己退后两步，歪头看它稳不稳、正不正；又站到伞下，模拟身边站着一个小个子，把伞往左倾、再往左，确认伞沿能遮住那个高度。他的手指被铁丝划破，吮了一下，继续拧。小满房间的灯早已熄灭。桌上放着那行儿童字迹的铅笔原稿 / 或刚写完的作业本。",
@@ -282,6 +288,7 @@
       "id": "scene_03_investigation_a.line_aqing_a3_01",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "direction": "声音很轻，像怕惊动记忆里的人",
       "text": "七次。他修了七次。我以前以为，他是舍不得我这把伞。",
       "next": "scene_03_investigation_a.stage_a3_pause"
@@ -297,6 +304,7 @@
       "id": "scene_03_investigation_a.line_aqing_a3_02",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇沉默",
       "text": "原来他每一次，都在练……怎么把我撑得更稳一点，怎么让她那边，一滴雨都落不进去。",
       "next": "scene_03_investigation_a.clue_a2"
     },
@@ -326,6 +334,7 @@
     },
     {
       "id": "scene_03_investigation_a.stage_a4_scene",
+      "background": "workbench",
       "type": "narration",
       "variant": "stage",
       "text": "阿倾蹲在对面，眼眶的位置（伞面阴影）像湿了一块。",
@@ -335,6 +344,7 @@
       "id": "scene_03_investigation_a.line_aqing_a4_01",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "direction": "迅速恢复认真，下结论",
       "text": "你都看见了。她小时候说“不用”，第二天看见我，还不是笑了？嘴上说不用，心里一直盼着他来。老林做得没错。只要这次把我修直，一切都会跟从前一样。",
       "next": "scene_03_investigation_a.choice_a3_response"

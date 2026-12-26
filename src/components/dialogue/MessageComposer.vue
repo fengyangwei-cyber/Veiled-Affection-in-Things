@@ -8,11 +8,14 @@ import {
   resolveMessageReply,
 } from '@/systems/content/messageCatalog'
 import { useGameStore } from '@/stores/game'
+import { visibleNodeHint } from '@/systems/content/playerCopy'
 
-defineProps<{
+const props = defineProps<{
   prompt?: string
   hint?: string
 }>()
+
+const hintText = computed(() => visibleNodeHint(props.hint))
 
 const game = useGameStore()
 const modules = listMessageModules()
@@ -63,7 +66,7 @@ async function handleSubmit() {
     <header class="composer__header">
       <p class="composer__eyebrow">消息拼句器</p>
       <h2 class="composer__prompt">{{ prompt ?? '拼一条发给小满的消息' }}</h2>
-      <p v-if="hint" class="composer__hint">{{ hint }}</p>
+      <p v-if="hintText" class="composer__hint">{{ hintText }}</p>
     </header>
 
     <div class="composer__modules" role="group" aria-label="消息模块">

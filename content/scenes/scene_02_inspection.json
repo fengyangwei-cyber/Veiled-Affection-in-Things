@@ -29,6 +29,7 @@
       "id": "scene_02_inspection.line_aqing_01",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "紧张辩解",
       "text": "我不紧张。一把伞，有什么好紧张的。",
       "next": "scene_02_inspection.stage_fidget"
     },
@@ -104,6 +105,7 @@
       "id": "scene_02_inspection.clue_01_line_aqing",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "立刻",
       "text": "七次。老林每次都修，从不肯换。",
       "next": "scene_02_inspection.clue_01_stage_correction"
@@ -128,6 +130,7 @@
       "id": "scene_02_inspection.clue_01_line_aqing_03",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "目光闪了一下",
       "text": "……他手笨，修不好，就多试几次。",
       "next": "scene_02_inspection.inspection_hub"
@@ -152,6 +155,7 @@
       "id": "scene_02_inspection.clue_02_line_aqing",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "声音软下来",
       "text": "小满小时候，非要自己撑伞。她那么矮，举不动，就抱着伞柄，整个人挂在上面。",
       "next": "scene_02_inspection.inspection_hub"
@@ -183,6 +187,7 @@
       "id": "scene_02_inspection.clue_03_line_aqing",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "direction": "别过脸",
       "text": "她写的。那年她三年级。老林看到以后，在阳台坐了一晚上，第二天又来接她。",
       "next": "scene_02_inspection.inspection_hub"
@@ -212,6 +217,7 @@
       "id": "scene_02_inspection.clue_04_line_aqing",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇",
       "direction": "低声",
       "text": "……南站。南站外面的地，上个月新刷了一层灰色的东西，滑得很。",
       "next": "scene_02_inspection.clue_04_fracture"
@@ -299,6 +305,7 @@
       "id": "scene_02_inspection.sound_line_aqing_react",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "紧张辩解",
       "direction": "正盯着它",
       "text": "你也听到了。她在怪他。她每次都这样，嘴上说不用，看到他摔了，又只会发脾气。",
       "next": "scene_02_inspection.choice_2_2"
@@ -336,6 +343,7 @@
       "id": "scene_02_inspection.line_aqing_summary",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "笃定",
       "direction": "认真地、近乎固执地总结",
       "text": "我了解他们十五年。小满说“不用”，就是小时候那句“你以后不用来接我”——她心里是盼着他来的。只要我修直了，后天他顺利接到她，一切就跟上一次……不，跟上十五年里的每一次一样。",
       "next": "scene_02_inspection.stage_steward_looks"
@@ -365,6 +373,7 @@
       "id": "scene_02_inspection.line_aqing_confession",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "动摇沉默",
       "text": "我们这种东西……心意在的时候，能走、能说话、能来求你。等你把我修好了，心意了了，我大概……就只是一把伞了。",
       "next": "scene_02_inspection.stage_aqing_smile"
     },
@@ -379,6 +388,7 @@
       "id": "scene_02_inspection.line_aqing_request",
       "type": "dialogue",
       "speaker": "阿倾",
+      "emotion": "紧张辩解",
       "text": "所以拜托你，亲自把我交给他。别让我在半路又断掉。",
       "next": "scene_02_inspection.sfx_clock_nine"
     },

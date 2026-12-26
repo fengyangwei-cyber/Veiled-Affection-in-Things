@@ -24,6 +24,11 @@ interface SceneNodeBase {
   next?: string
   next_scene?: string
   effects?: StateEffect
+  /**
+   * 节点级背景覆盖（SceneBackdrop 注册表 key）。
+   * 省略表示沿用上一节点/场景默认背景（粘性）；显式传空字符串表示清除覆盖、回到场景默认。
+   */
+  background?: string
 }
 
 export interface DialogueNode extends SceneNodeBase {
