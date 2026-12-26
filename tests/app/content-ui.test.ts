@@ -155,8 +155,9 @@ describe('结局卡与档案页界面', () => {
     expect(endingWrapper.find('.ending-card').exists()).toBe(true)
     expect(endingWrapper.get('.ending-card__title').text()).toContain('雨停以后')
     expect(endingWrapper.text()).toContain('两人共持，居中不偏')
-    expect(endingWrapper.text()).toContain('雨声由密转疏，终于停下')
-    expect(endingWrapper.text()).toContain('挂钟没有再拦我')
+    expect(endingWrapper.text()).toContain('父女俩又绕到店门口')
+    expect(endingWrapper.text()).toContain('雨停后的门槛')
+    expect(endingWrapper.text()).toContain('挂钟照常走着')
     expect(endingWrapper.text()).toContain('委托以“关系修复进行中”结案')
 
     await router.push('/archive')

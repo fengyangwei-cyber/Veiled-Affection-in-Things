@@ -32,6 +32,30 @@ it('同一节点修订台词时，底部对白随文本更新', async () => {
   box.unmount()
 })
 
+it('系统旁白会显示 lines 中的提醒，而不是只显示标题', async () => {
+  const pinia = createPinia()
+  useSettingsStore(pinia).setMuted(true)
+  const node = reactive<{
+    type: 'narration'
+    id: string
+    variant: 'system'
+    title: string
+    lines: string[]
+  }>({
+    type: 'narration',
+    id: 'test.time-reminder',
+    variant: 'system',
+    title: '时间提醒',
+    lines: ['12:40 到站', '11:30 出门'],
+  })
+  const box = mount(DialogueBox, { props: { node }, global: { plugins: [pinia] } })
+
+  await box.trigger('click')
+  expect(box.get('.dialogue-box__text').text()).toContain('12:40 到站')
+  expect(box.get('.dialogue-box__text').text()).toContain('11:30 出门')
+  box.unmount()
+})
+
 async function setupOffice() {
   const pinia = createPinia()
   const router = createRouter({ history: createMemoryHistory(), routes })

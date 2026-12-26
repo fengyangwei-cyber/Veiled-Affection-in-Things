@@ -150,7 +150,52 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "笃定",
-      "text": "这儿。您看，我怎么都站不直了。",
+      "text": "这儿。……得修直。歪一点都不行。",
+      "next": "scene_01_arrival.line_steward_why"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_why",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "为什么非得修直？",
+      "next": "scene_01_arrival.line_aqing_straight"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_straight",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "笃定",
+      "text": "会漏。歪哪边，雨就往哪边淌。上个月我一断，老林半边身子都湿透了……小满全看见了。",
+      "next": "scene_01_arrival.line_steward_repair_rain"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_repair_rain",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "修直了，然后呢？",
+      "next": "scene_01_arrival.line_aqing_both"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_both",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "text": "然后……老林还撑我出门，小满回来，还肯往我底下站。跟从前一样。",
+      "next": "scene_01_arrival.line_steward_last_month"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_last_month",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "那上个月的事呢？",
+      "next": "scene_01_arrival.line_aqing_last_month"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_last_month",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "text": "……能不能，就当没下过那场雨？",
       "next": "scene_01_arrival.line_aqing_03"
     },
     {
@@ -191,6 +236,21 @@
       "emotion": "笃定",
       "direction": "几乎立刻回答，像背过很多遍",
       "text": "她小时候也总这么说。可每次在学校门口看到我，她都会笑。",
+      "next": "scene_01_arrival.line_steward_proof"
+    },
+    {
+      "id": "scene_01_arrival.line_steward_proof",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "你就这么有把握？她回来，还肯往你底下站？",
+      "next": "scene_01_arrival.line_aqing_insist"
+    },
+    {
+      "id": "scene_01_arrival.line_aqing_insist",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "笃定",
+      "text": "她只要还肯站进来，就是没怪我。",
       "next": "scene_01_arrival.choice_1_1"
     },
     {
@@ -230,7 +290,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "笃定",
-      "text": "十五年，也许更久。我是老林用第一笔退休金买的。小满小学第一天，就是我接的。",
+      "text": "十五年，也许更久。我是老林用攒了半年的钱买的。小满小学第一天，就是我接的。",
       "next": "scene_01_arrival.inquiry_03"
     },
     {
@@ -307,6 +367,7 @@
       "lines": [
         "委托人：阿倾（藏青色旧伞）",
         "委托人诉求：修复伞骨，于周日雨前送达林国平手中。",
+        "阿倾的附加要求：不要在伞里重放上个月的声音，只把我修好送回。",
         "待解问题：",
         "林小满说“不用接”，真正的意思，是否仍然是“希望你来”？"
       ],
@@ -358,7 +419,7 @@
       "speaker": "阿倾",
       "emotion": "动摇沉默",
       "direction": "几乎是自言自语",
-      "text": "修好了就好了。修直了，就不会再出错了。",
+      "text": "修好了就好了。修直了，他们就又能一起站在我下面。",
       "next": "scene_01_arrival.visual_fade_out"
     },
     {

@@ -18,10 +18,18 @@
         {
           "when": {
             "any_of": [
-              { "choice_made": "scene_03_investigation.hub:enter_a" },
-              { "choice_made": "scene_03_investigation.hub:enter_b" },
-              { "choice_made": "scene_03_investigation.hub:enter_c" },
-              { "choice_made": "scene_03_investigation.hub:finish" }
+              {
+                "choice_made": "scene_03_investigation.hub:enter_a"
+              },
+              {
+                "choice_made": "scene_03_investigation.hub:enter_b"
+              },
+              {
+                "choice_made": "scene_03_investigation.hub:enter_c"
+              },
+              {
+                "choice_made": "scene_03_investigation.hub:finish"
+              }
             ]
           },
           "next": "scene_03_investigation.hub"
@@ -41,6 +49,20 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "text": "先去哪儿？我都可以。我跟你说，先去见老林最好，他这个人，嘴上说没事，家里肯定又没好好吃饭。",
+      "next": "scene_03_investigation.stage_aqing_pressure"
+    },
+    {
+      "id": "scene_03_investigation.stage_aqing_pressure",
+      "type": "narration",
+      "variant": "stage",
+      "text": "阿倾嘴上在选调查方向，视线却一直落在那把旧伞上。它忽然压低声音：“查这些做什么？先把我修好。……修好了送回去，就都好了。”",
+      "next": "scene_03_investigation.line_steward_refuse"
+    },
+    {
+      "id": "scene_03_investigation.line_steward_refuse",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "我可以修你。可你没听见的那些，我不能替你编。",
       "next": "scene_03_investigation.hub"
     },
     {
@@ -53,9 +75,10 @@
         {
           "id": "enter_a",
           "text": "A. 进入旧伞的记忆",
-          "note": "旧伞的童年记忆与隐藏片段",
           "status": {
-            "done_when": { "choice_made": "scene_03_investigation_a.return_hub:return" },
+            "done_when": {
+              "choice_made": "scene_03_investigation_a.return_hub:return"
+            },
             "done_label": "已完成",
             "pending_label": "未完成"
           },
@@ -64,9 +87,10 @@
         {
           "id": "enter_b",
           "text": "B. 拜访林国平",
-          "note": "林国平家・周六上午",
           "status": {
-            "done_when": { "choice_made": "scene_03_investigation_b.return_hub:return" },
+            "done_when": {
+              "choice_made": "scene_03_investigation_b.return_hub:return"
+            },
             "done_label": "已完成",
             "pending_label": "未完成"
           },
@@ -75,9 +99,10 @@
         {
           "id": "enter_c",
           "text": "C. 联系林小满",
-          "note": "电话・周六下午",
           "status": {
-            "done_when": { "choice_made": "scene_03_investigation_c.return_hub:return" },
+            "done_when": {
+              "choice_made": "scene_03_investigation_c.return_hub:return"
+            },
             "done_label": "已完成",
             "pending_label": "未完成"
           },
@@ -86,7 +111,6 @@
         {
           "id": "finish",
           "text": "结束调查，前往南站还原",
-          "note": "未完成的调查线会按线索缺失处理",
           "next": "scene_03_investigation.checkpoint_03"
         }
       ]

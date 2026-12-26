@@ -50,25 +50,41 @@
         {
           "id": "inspect_repairs",
           "text": "检查伞骨：七处修理痕迹",
-          "condition": { "not": { "has_clue": "clue_01" } },
+          "condition": {
+            "not": {
+              "has_clue": "clue_01"
+            }
+          },
           "next": "scene_02_inspection.clue_01_stage"
         },
         {
           "id": "inspect_grips",
           "text": "检查伞柄：两处握持痕迹",
-          "condition": { "not": { "has_clue": "clue_02" } },
+          "condition": {
+            "not": {
+              "has_clue": "clue_02"
+            }
+          },
           "next": "scene_02_inspection.clue_02_stage"
         },
         {
           "id": "inspect_handwriting",
           "text": "翻开伞内侧：儿童字迹",
-          "condition": { "not": { "has_clue": "clue_03" } },
+          "condition": {
+            "not": {
+              "has_clue": "clue_03"
+            }
+          },
           "next": "scene_02_inspection.clue_03_stage"
         },
         {
           "id": "inspect_fracture",
           "text": "查看断口：新断骨与灰色颗粒",
-          "condition": { "not": { "has_clue": "clue_04" } },
+          "condition": {
+            "not": {
+              "has_clue": "clue_04"
+            }
+          },
           "next": "scene_02_inspection.clue_04_stage"
         },
         {
@@ -77,10 +93,18 @@
           "note": "四条线索检查完毕后解锁",
           "condition": {
             "all_of": [
-              { "has_clue": "clue_01" },
-              { "has_clue": "clue_02" },
-              { "has_clue": "clue_03" },
-              { "has_clue": "clue_04" }
+              {
+                "has_clue": "clue_01"
+              },
+              {
+                "has_clue": "clue_02"
+              },
+              {
+                "has_clue": "clue_03"
+              },
+              {
+                "has_clue": "clue_04"
+              }
             ]
           },
           "next": "scene_02_inspection.sound_stage"
@@ -123,7 +147,11 @@
       "clue_id": "clue_01",
       "title": "七处修理痕迹",
       "description": "伞骨多次损坏，林国平每次都选择修理而非丢弃；其中同一根主伞骨被反复校正、调整过很多次，不像只为“修好”，更像有人在反复调试它的角度。",
-      "effects": { "add_clues": ["clue_01"] },
+      "effects": {
+        "add_clues": [
+          "clue_01"
+        ]
+      },
       "next": "scene_02_inspection.clue_01_line_aqing_03"
     },
     {
@@ -148,7 +176,11 @@
       "clue_id": "clue_02",
       "title": "两处握持痕迹",
       "description": "一处属于成年男人林国平；另一处位置较低，是年幼的林小满踮脚握伞留下的。",
-      "effects": { "add_clues": ["clue_02"] },
+      "effects": {
+        "add_clues": [
+          "clue_02"
+        ]
+      },
       "next": "scene_02_inspection.clue_02_line_aqing"
     },
     {
@@ -180,7 +212,11 @@
       "clue_id": "clue_03",
       "title": "内侧儿童字迹",
       "description": "年幼的林小满写下，被仔细保护至今。",
-      "effects": { "add_clues": ["clue_03"] },
+      "effects": {
+        "add_clues": [
+          "clue_03"
+        ]
+      },
       "next": "scene_02_inspection.clue_03_line_aqing"
     },
     {
@@ -196,21 +232,21 @@
       "id": "scene_02_inspection.clue_04_stage",
       "type": "narration",
       "variant": "stage",
-      "text": "最新的断口在主伞骨中段，断口很新，金属茬口发亮。断口缝隙与伞面边缘沾着一些灰色颗粒，不是泥土，质地粗糙，像是某种地坪涂层的碎屑。",
+      "text": "最新的断口在主伞骨中段，断口很新，金属茬口发亮。缝隙里沾着灰色颗粒，不是泥土，像是某种地坪涂层的碎屑。断骨和伞布之间，还夹着一小角被磨白的塑料膜。",
       "next": "scene_02_inspection.clue_04_prop"
     },
     {
       "id": "scene_02_inspection.clue_04_prop",
       "type": "narration",
       "variant": "prop",
-      "text": "灰色颗粒被主理人用镊子取下，放进透明证物袋。",
+      "text": "主理人把灰色颗粒和那一小角塑料膜分别封进证物袋。阿倾看着塑料膜，伸手想把它拨开。",
       "next": "scene_02_inspection.clue_04_line_steward"
     },
     {
       "id": "scene_02_inspection.clue_04_line_steward",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "断口里还嵌着点灰渣。你认得吗？",
+      "text": "断口里还嵌着灰渣和一点塑料膜。你认得吗？",
       "next": "scene_02_inspection.clue_04_line_aqing"
     },
     {
@@ -220,6 +256,21 @@
       "emotion": "动摇",
       "direction": "低声",
       "text": "……南站。南站外面的地，上个月新刷了一层灰色的东西，滑得很。",
+      "next": "scene_02_inspection.clue_04_line_aqing_dismiss"
+    },
+    {
+      "id": "scene_02_inspection.clue_04_line_aqing_dismiss",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "紧张辩解",
+      "text": "旁边那点膜只是垃圾。它跟那天没关系。",
+      "next": "scene_02_inspection.clue_04_line_steward_push"
+    },
+    {
+      "id": "scene_02_inspection.clue_04_line_steward_push",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "垃圾不垃圾的，先留着。",
       "next": "scene_02_inspection.clue_04_fracture"
     },
     {
@@ -227,8 +278,12 @@
       "type": "clue",
       "clue_id": "clue_04",
       "title": "新断骨与灰色颗粒",
-      "description": "断口很新，沾有南站新铺设的灰色防滑地坪颗粒；断骨与南站摔倒事件直接相关。",
-      "effects": { "add_clues": ["clue_04"] },
+      "description": "断口很新，沾有南站新铺设的灰色防滑地坪颗粒；断骨与南站摔倒事件直接相关。断骨旁还夹着一小角磨白的塑料膜，暂时无法判断来源。",
+      "effects": {
+        "add_clues": [
+          "clue_04"
+        ]
+      },
       "next": "scene_02_inspection.inspection_hub"
     },
     {
@@ -290,7 +345,11 @@
       "clue_id": "clue_05",
       "title": "残缺的声音",
       "description": "林小满：“我说了……别来……”；林国平：“你难得回来，我不能……”；随后是重物倒地的闷响、伞骨折断的脆响、行李箱滚轮声——声音在最高点戛然而止。冲突片段的记忆在骨折处中断。",
-      "effects": { "add_clues": ["clue_05"] },
+      "effects": {
+        "add_clues": [
+          "clue_05"
+        ]
+      },
       "next": "scene_02_inspection.sound_back_to_reality"
     },
     {
@@ -308,6 +367,21 @@
       "emotion": "紧张辩解",
       "direction": "正盯着它",
       "text": "你听，她又冲他嚷了。老林都摔在地上了……她怎么还怪他呢？",
+      "next": "scene_02_inspection.sound_line_steward_challenge"
+    },
+    {
+      "id": "scene_02_inspection.sound_line_steward_challenge",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "她生气，也可能是吓着了。你就没想过，还有别的意思？",
+      "next": "scene_02_inspection.sound_line_aqing_guard"
+    },
+    {
+      "id": "scene_02_inspection.sound_line_aqing_guard",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "紧张辩解",
+      "text": "我只是一把伞。谁淋湿了，我看得见。别的，我不该去想。",
       "next": "scene_02_inspection.choice_2_2"
     },
     {
@@ -318,23 +392,26 @@
       "options": [
         {
           "id": "doubt",
-          "text": "“也许她不是怪他。”",
-          "note": "质疑倾向 +1",
-          "effects": { "attitude": "质疑" },
+          "text": "“也许你只听见了她最疼的那一句。”",
+          "effects": {
+            "attitude": "质疑"
+          },
           "next": "scene_02_inspection.line_aqing_summary"
         },
         {
           "id": "agree",
-          "text": "“先按你知道的来。”",
-          "note": "暂时认同阿倾，阿倾明显松一口气",
-          "effects": { "attitude": "认同" },
+          "text": "“好，先照你说的记下。”",
+          "effects": {
+            "attitude": "认同"
+          },
           "next": "scene_02_inspection.line_aqing_summary"
         },
         {
           "id": "neutral",
-          "text": "不表态，继续检查。",
-          "note": "中立",
-          "effects": { "attitude": "中立" },
+          "text": "“还没听完呢，急什么。”",
+          "effects": {
+            "attitude": "中立"
+          },
           "next": "scene_02_inspection.line_aqing_summary"
         }
       ]
@@ -375,6 +452,13 @@
       "speaker": "阿倾",
       "emotion": "动摇沉默",
       "text": "来的时候，我一直想着老林还在雨里，就这么一步一步走过来了。可回去的路……我试了好几次，走到门口，脚就没了。",
+      "next": "scene_02_inspection.line_steward_reach"
+    },
+    {
+      "id": "scene_02_inspection.line_steward_reach",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "……走不回去就别硬走。今晚还睡伞架那儿。",
       "next": "scene_02_inspection.stage_aqing_smile"
     },
     {
@@ -389,7 +473,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "紧张辩解",
-      "text": "所以拜托你，亲自把我交给他。别让我在半路又断掉。",
+      "text": "所以拜托你，亲自把我交给他。别让我在半路断掉，也别让他们再听下去了。听多了，他们就不会需要我。",
       "next": "scene_02_inspection.sfx_clock_nine"
     },
     {

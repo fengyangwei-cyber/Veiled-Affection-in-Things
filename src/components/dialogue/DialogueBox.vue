@@ -63,7 +63,8 @@ const fullText = computed(() => {
     return ''
   }
   if (node.type === 'narration') {
-    return node.text ?? ''
+    const lines = [node.text ?? '', ...(node.lines ?? [])].filter(Boolean)
+    return lines.join('\n')
   }
   return node.text
 })

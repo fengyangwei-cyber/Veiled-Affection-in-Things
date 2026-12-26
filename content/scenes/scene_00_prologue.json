@@ -149,7 +149,6 @@
         {
           "id": "leave",
           "text": "先不听了，准备关灯",
-          "note": "今晚的客人会自己找到这里",
           "next": "scene_00_prologue.before_leave"
         }
       ]

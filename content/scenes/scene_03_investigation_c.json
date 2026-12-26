@@ -16,7 +16,9 @@
       "type": "branch",
       "cases": [
         {
-          "when": { "choice_made": "scene_03_investigation_c.return_hub:return" },
+          "when": {
+            "choice_made": "scene_03_investigation_c.return_hub:return"
+          },
           "next": "scene_03_investigation_c.recap"
         }
       ],
@@ -26,7 +28,7 @@
       "id": "scene_03_investigation_c.open",
       "type": "narration",
       "variant": "stage",
-      "text": "主理人照着委托卡拨通小满的电话。阿倾悄悄挪近了些。",
+      "text": "主理人照着委托卡上的家属联系电话拨通小满。阿倾悄悄挪近了些，压低声音：“别问那天。她已经够生气了。”",
       "next": "scene_03_investigation_c.sfx_call"
     },
     {
@@ -55,7 +57,22 @@
       "id": "scene_03_investigation_c.line_steward_01",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "小满你好，我是万物告白事务所的修伞师傅。你爸那把藏青伞在我这儿。听说他周日还要用？",
+      "text": "喂，林小姐吗？我这儿是万物告白事务所，修伞的。您爸那把藏青旧伞在我店里，单子上留的您这个电话。想跟您核对一下断口——就两分钟，行吗？",
+      "next": "scene_03_investigation_c.line_xiaoman_check"
+    },
+    {
+      "id": "scene_03_investigation_c.line_xiaoman_check",
+      "type": "dialogue",
+      "speaker": "林小满",
+      "direction": "声音一下紧了",
+      "text": "我爸的伞？他这会儿……人没事吧？",
+      "next": "scene_03_investigation_c.line_steward_reassure"
+    },
+    {
+      "id": "scene_03_investigation_c.line_steward_reassure",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "人没事。伞是上个月摔断的，他不在我这儿。我就是想弄明白该怎么修，免得修坏了。",
       "next": "scene_03_investigation_c.stage_silence"
     },
     {
@@ -77,7 +94,7 @@
       "id": "scene_03_investigation_c.line_steward_02",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "行，我先不急着送。你们周日还有别的安排？",
+      "text": "行，伞先放我这儿。您要是记得这口子是怎么来的，跟我说一声。",
       "next": "scene_03_investigation_c.line_xiaoman_03"
     },
     {
@@ -94,7 +111,11 @@
       "clue_id": "clue_C1",
       "title": "回家的真实目的",
       "description": "林小满此次返乡的第一优先级是父亲的腿伤复查，而非被接站。",
-      "effects": { "add_clues": ["clue_C1"] },
+      "effects": {
+        "add_clues": [
+          "clue_C1"
+        ]
+      },
       "next": "scene_03_investigation_c.c2_line_steward_01"
     },
     {
@@ -108,7 +129,21 @@
       "id": "scene_03_investigation_c.c2_line_xiaoman_01",
       "type": "dialogue",
       "speaker": "林小满",
-      "text": "上个月，他为了接我，在南站门口摔了一跤，膝盖旧伤全扯了，伞都摔断了。医生当面跟他说少走路、少站立。结果呢？他转头就跟我说“没事”，这礼拜又开始查时刻表，说周日还要来。",
+      "text": "上个月，他为了接我，在南站门口摔了一跤。膝盖旧伤全扯了，伞都摔断了。",
+      "next": "scene_03_investigation_c.c2_line_steward_02"
+    },
+    {
+      "id": "scene_03_investigation_c.c2_line_steward_02",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "医生怎么说？",
+      "next": "scene_03_investigation_c.c2_line_xiaoman_01b"
+    },
+    {
+      "id": "scene_03_investigation_c.c2_line_xiaoman_01b",
+      "type": "dialogue",
+      "speaker": "林小满",
+      "text": "医生当面说的，让他少走、少站。结果呢？他转头就跟我说“没事”，这礼拜又开始查时刻表，说周日还要来。",
       "next": "scene_03_investigation_c.c2_stage_emphasis"
     },
     {
@@ -142,21 +177,27 @@
           "id": "gentle",
           "text": "“看见他坐在雨里的时候，你吓坏了吧？”",
           "note": "“上个月在南站，看到他坐在雨里的时候，你是不是吓坏了？” rapport_C +2",
-          "effects": { "rapport_C": "+2" },
+          "effects": {
+            "rapport_C": "+2"
+          },
           "next": "scene_03_investigation_c.c1_gentle_stage"
         },
         {
           "id": "direct",
           "text": "“他会不会听岔了，以为你嫌他当众摔倒，给你丢人了？”",
           "note": "“你有没有想过，你那句‘别来’，在他听来可能像嫌弃？他甚至觉得，你是嫌他在出站口给他丢人。” rapport_C +0",
-          "effects": { "rapport_C": "+0" },
+          "effects": {
+            "rapport_C": "+0"
+          },
           "next": "scene_03_investigation_c.c1_direct_line"
         },
         {
           "id": "fact_only",
           "text": "“后来呢？你带他去医院了吗？”",
           "note": "“先不说这个。能告诉我上个月摔倒之后，具体发生了什么吗？” rapport_C -1",
-          "effects": { "rapport_C": "-1" },
+          "effects": {
+            "rapport_C": "-1"
+          },
           "next": "scene_03_investigation_c.c1_fact_line"
         }
       ]
@@ -259,7 +300,21 @@
       "id": "scene_03_investigation_c.c3_line_xiaoman_04",
       "type": "dialogue",
       "speaker": "林小满",
-      "text": "后来我把他扶到边上，他站不直。我让他别动，我跑去找站务，又跑到便利店给他买毛巾、买热水。我拖着箱子不方便，就先把箱子推到他旁边……我来来回回跑了好几分钟。等我拿着毛巾回来，他抱着那把破伞，坐在那儿，像个做错事的小孩。",
+      "text": "后来我把他扶到边上，他站不直。我让他别动，跑去找站务，又跑到便利店买毛巾、买热水。",
+      "next": "scene_03_investigation_c.c3_line_steward_04"
+    },
+    {
+      "id": "scene_03_investigation_c.c3_line_steward_04",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "箱子呢？",
+      "next": "scene_03_investigation_c.c3_line_xiaoman_04b"
+    },
+    {
+      "id": "scene_03_investigation_c.c3_line_xiaoman_04b",
+      "type": "dialogue",
+      "speaker": "林小满",
+      "text": "推到他旁边了呀。……等我拿着毛巾回来，他抱着那把破伞，坐在那儿，像个做错事的小孩。",
       "next": "scene_03_investigation_c.clue_c2"
     },
     {
@@ -267,15 +322,20 @@
       "type": "clue",
       "clue_id": "clue_C2",
       "title": "折返与求助",
-      "description": "小满在摔倒后并未离开，而是找站务员求助、去便利店购买毛巾热水，曾短暂离开父亲身边后又折返。这直接推翻阿倾“她责备后拉行李离开”的错误记忆。",
-      "effects": { "add_clues": ["clue_C2"], "cognition": "+1" },
+      "description": "小满在摔倒后并未离开，而是先找站务员求助，又去便利店买毛巾和热水，随后折返。行李箱远去，并不表示她走了。",
+      "effects": {
+        "add_clues": [
+          "clue_C2"
+        ],
+        "cognition": "+1"
+      },
       "next": "scene_03_investigation_c.c3_line_steward_02"
     },
     {
       "id": "scene_03_investigation_c.c3_line_steward_02",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "等一下。伞骨里卡着一小片塑料纸，会不会是那条毛巾的包装？",
+      "text": "等一下。旧伞断口边卡着一小角塑料膜，会不会是那条毛巾的包装？",
       "next": "scene_03_investigation_c.c3_line_xiaoman_05"
     },
     {
@@ -290,8 +350,12 @@
       "type": "clue",
       "clue_id": "clue_C3",
       "title": "毛巾与支付记录",
-      "description": "旧伞上的便利店毛巾包装纸可与小满手机中的支付记录、便利店时间互证；如有需要，站务员 / 店员可作为人证（见第四场）。",
-      "effects": { "add_clues": ["clue_C3"] },
+      "description": "旧伞里的一小角塑料膜，与小满手机中的便利店支付记录和购买时间互相吻合。",
+      "effects": {
+        "add_clues": [
+          "clue_C3"
+        ]
+      },
       "next": "scene_03_investigation_c.c3_line_xiaoman_06"
     },
     {
@@ -308,14 +372,18 @@
       "clue_id": "clue_C4",
       "title": "女儿的真实诉求",
       "description": "“别来”不是拒绝父亲的爱，而是恐惧失去、是要求父亲停止用伤害自己的方式付出，并学会把她的担心听完。",
-      "effects": { "add_clues": ["clue_C4"] },
+      "effects": {
+        "add_clues": [
+          "clue_C4"
+        ]
+      },
       "next": "scene_03_investigation_c.c4_line_steward"
     },
     {
       "id": "scene_03_investigation_c.c4_line_steward",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "平时下雨，他也只肯带这把旧的？",
+      "text": "他平时只用这把旧伞？……我想知道该怎么修，才不给他添麻烦。",
       "next": "scene_03_investigation_c.c4_line_xiaoman_01"
     },
     {
@@ -344,6 +412,15 @@
       "type": "narration",
       "variant": "stage",
       "text": "主理人看了一眼工作台上的旧伞，阿倾正一动不动地“听”着，右袖的湿痕似乎更深了。",
+      "next": "scene_03_investigation_c.c5_line_aqing_invite_fear"
+    },
+    {
+      "id": "scene_03_investigation_c.c5_line_aqing_invite_fear",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "紧张辩解",
+      "direction": "声音很低，伸手挡住免提",
+      "text": "别邀请她。她要是来，就会知道我漏听了什么。",
       "next": "scene_03_investigation_c.choice_c2"
     },
     {
@@ -354,15 +431,18 @@
         {
           "id": "invite",
           "text": "“周日下车后，能来一趟店里吗？那把伞里，还留着南站的声音。”",
-          "note": "给她留出复查前的时间。",
-          "effects": { "rapport_C": "+0" },
+          "effects": {
+            "rapport_C": "+0"
+          },
           "next": "scene_03_investigation_c.c5_invite_branch"
         },
         {
           "id": "no_invite",
           "text": "“好，我记下了。路上小心。”",
           "note": "“没什么了，谢谢你说这些。” rapport_C 将降为低",
-          "effects": { "rapport_C": "低" },
+          "effects": {
+            "rapport_C": "低"
+          },
           "next": "scene_03_investigation_c.c5_no_invite_line"
         }
       ]
@@ -372,7 +452,12 @@
       "type": "branch",
       "cases": [
         {
-          "when": { "variable_eq": ["rapport_C", "高"] },
+          "when": {
+            "variable_eq": [
+              "rapport_C",
+              "高"
+            ]
+          },
           "next": "scene_03_investigation_c.c5_invite_high_line"
         }
       ],
@@ -419,7 +504,7 @@
       "id": "scene_03_investigation_c.c5_line_steward",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "嗯。箱子停下以后，她是跑着去的。",
+      "text": "嗯。箱子停了，她跑回去了。……你听见的是箱子。后面的，你没听见。",
       "next": "scene_03_investigation_c.c5_line_aqing_02"
     },
     {
@@ -443,7 +528,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇沉默",
-      "text": "是我记错了吗？还是……我只记住了我想记住的部分？",
+      "text": "……是我记错了？还是我就光记住了那一段？",
       "next": "scene_03_investigation_c.return_hub"
     },
     {
@@ -454,7 +539,6 @@
         {
           "id": "return",
           "text": "回到事务所",
-          "note": "若 A、C 与基础物证齐备，可进入第四场完整还原",
           "next_scene": "scene_03_investigation"
         }
       ]

@@ -235,6 +235,10 @@ describe('叙事引擎：第一场 → 第二场垂直切片', () => {
     expect(await resumed.engine.advance()).toBe(true)
     expect(resumed.engine.getNode()?.id).toBe('scene_03_investigation.intro_line_aqing')
     expect(await resumed.engine.advance()).toBe(true)
+    expect(resumed.engine.getNode()?.id).toBe('scene_03_investigation.stage_aqing_pressure')
+    expect(await resumed.engine.advance()).toBe(true)
+    expect(resumed.engine.getNode()?.id).toBe('scene_03_investigation.line_steward_refuse')
+    expect(await resumed.engine.advance()).toBe(true)
     expect(resumed.engine.getNode()?.id).toBe('scene_03_investigation.hub')
   })
 

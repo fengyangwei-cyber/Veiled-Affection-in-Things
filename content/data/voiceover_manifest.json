@@ -161,7 +161,7 @@
     "scene_01_arrival.inquiry_02": {
       "file": "scene_01_arrival_inquiry_02.mp3",
       "speaker": "阿倾",
-      "text_hash": "fb5acfd780358505",
+      "text_hash": "92fad4f3c173e101",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_01_arrival.inquiry_03": {
@@ -191,7 +191,7 @@
     "scene_01_arrival.line_aqing_02": {
       "file": "scene_01_arrival_line_aqing_02.mp3",
       "speaker": "阿倾",
-      "text_hash": "05655e716d77d930",
+      "text_hash": "e5108a83709259f0",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_01_arrival.line_aqing_03": {
@@ -239,7 +239,31 @@
     "scene_01_arrival.line_aqing_10": {
       "file": "scene_01_arrival_line_aqing_10.mp3",
       "speaker": "阿倾",
-      "text_hash": "3e8d7d97d0b65295",
+      "text_hash": "4b72660b95695c25",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_01_arrival.line_aqing_both": {
+      "file": "scene_01_arrival_line_aqing_both.mp3",
+      "speaker": "阿倾",
+      "text_hash": "0caacd2b7a3fbc1e",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_01_arrival.line_aqing_insist": {
+      "file": "scene_01_arrival_line_aqing_insist.mp3",
+      "speaker": "阿倾",
+      "text_hash": "b259029a34d4306e",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_01_arrival.line_aqing_last_month": {
+      "file": "scene_01_arrival_line_aqing_last_month.mp3",
+      "speaker": "阿倾",
+      "text_hash": "10dd02cbf76e6023",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_01_arrival.line_aqing_straight": {
+      "file": "scene_01_arrival_line_aqing_straight.mp3",
+      "speaker": "阿倾",
+      "text_hash": "91e34923e4c5b010",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_01_arrival.line_steward_01": {
@@ -270,6 +294,30 @@
       "file": "scene_01_arrival_line_steward_05.mp3",
       "speaker": "主理人",
       "text_hash": "f55c9a82eeded486",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_01_arrival.line_steward_last_month": {
+      "file": "scene_01_arrival_line_steward_last_month.mp3",
+      "speaker": "主理人",
+      "text_hash": "bfad654542968d6b",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_01_arrival.line_steward_proof": {
+      "file": "scene_01_arrival_line_steward_proof.mp3",
+      "speaker": "主理人",
+      "text_hash": "4fe56f6aca045376",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_01_arrival.line_steward_repair_rain": {
+      "file": "scene_01_arrival_line_steward_repair_rain.mp3",
+      "speaker": "主理人",
+      "text_hash": "02fcd993bf4fbf07",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_01_arrival.line_steward_why": {
+      "file": "scene_01_arrival_line_steward_why.mp3",
+      "speaker": "主理人",
+      "text_hash": "f353b355ba580915",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_01_arrival.name": {
@@ -344,10 +392,22 @@
       "text_hash": "86b15d1c0068afa2",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
+    "scene_02_inspection.clue_04_line_aqing_dismiss": {
+      "file": "scene_02_inspection_clue_04_line_aqing_dismiss.mp3",
+      "speaker": "阿倾",
+      "text_hash": "bd81fefc43506ba1",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
     "scene_02_inspection.clue_04_line_steward": {
       "file": "scene_02_inspection_clue_04_line_steward.mp3",
       "speaker": "主理人",
-      "text_hash": "49e6f68afb0c6885",
+      "text_hash": "0ea57310fee377d5",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_02_inspection.clue_04_line_steward_push": {
+      "file": "scene_02_inspection_clue_04_line_steward_push.mp3",
+      "speaker": "主理人",
+      "text_hash": "616ee9f6223a1510",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_02_inspection.line_aqing_01": {
@@ -365,7 +425,7 @@
     "scene_02_inspection.line_aqing_request": {
       "file": "scene_02_inspection_line_aqing_request.mp3",
       "speaker": "阿倾",
-      "text_hash": "7fc1b06c38c33695",
+      "text_hash": "d938be8b7dfd9a7d",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_02_inspection.line_aqing_summary": {
@@ -386,6 +446,12 @@
       "text_hash": "ac2b125247d4454e",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
+    "scene_02_inspection.line_steward_reach": {
+      "file": "scene_02_inspection_line_steward_reach.mp3",
+      "speaker": "主理人",
+      "text_hash": "609d1d0204411eee",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
     "scene_02_inspection.sound_fragment_guoping": {
       "file": "scene_02_inspection_sound_fragment_guoping.mp3",
       "speaker": "林国平",
@@ -398,17 +464,35 @@
       "text_hash": "466a2a3ebd98ba24",
       "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
     },
+    "scene_02_inspection.sound_line_aqing_guard": {
+      "file": "scene_02_inspection_sound_line_aqing_guard.mp3",
+      "speaker": "阿倾",
+      "text_hash": "8382458d5686e001",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
     "scene_02_inspection.sound_line_aqing_react": {
       "file": "scene_02_inspection_sound_line_aqing_react.mp3",
       "speaker": "阿倾",
       "text_hash": "83357ab70cd424a2",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
+    "scene_02_inspection.sound_line_steward_challenge": {
+      "file": "scene_02_inspection_sound_line_steward_challenge.mp3",
+      "speaker": "主理人",
+      "text_hash": "e342229aeb205b86",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
     "scene_03_investigation.intro_line_aqing": {
       "file": "scene_03_investigation_intro_line_aqing.mp3",
       "speaker": "阿倾",
       "text_hash": "1aedd60d863c4edc",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_03_investigation.line_steward_refuse": {
+      "file": "scene_03_investigation_line_steward_refuse.mp3",
+      "speaker": "主理人",
+      "text_hash": "8598a6b2ec1249c8",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_a.line_aqing_01": {
       "file": "scene_03_investigation_a_line_aqing_01.mp3",
@@ -425,13 +509,19 @@
     "scene_03_investigation_a.line_aqing_a3_02": {
       "file": "scene_03_investigation_a_line_aqing_a3_02.mp3",
       "speaker": "阿倾",
-      "text_hash": "1bb97c11a8d46623",
+      "text_hash": "f0d72e96b03fc3a6",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_03_investigation_a.line_aqing_a4_01": {
       "file": "scene_03_investigation_a_line_aqing_a4_01.mp3",
       "speaker": "阿倾",
-      "text_hash": "0b74bbf5aaa9ee1e",
+      "text_hash": "434d0c60ef16e234",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_03_investigation_a.line_aqing_a4_defend": {
+      "file": "scene_03_investigation_a_line_aqing_a4_defend.mp3",
+      "speaker": "阿倾",
+      "text_hash": "7041e31495fc4a3b",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_03_investigation_a.line_guoping_01": {
@@ -451,6 +541,12 @@
       "speaker": "林国平",
       "text_hash": "9a234d6fd4bdc449",
       "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_03_investigation_a.line_steward_a4": {
+      "file": "scene_03_investigation_a_line_steward_a4.mp3",
+      "speaker": "主理人",
+      "text_hash": "6905e97a3a4c682a",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_a.line_xiaoman_01": {
       "file": "scene_03_investigation_a_line_xiaoman_01.mp3",
@@ -497,7 +593,13 @@
     "scene_03_investigation_b.b3_line_aqing": {
       "file": "scene_03_investigation_b_b3_line_aqing.mp3",
       "speaker": "阿倾",
-      "text_hash": "c686c434be4211a8",
+      "text_hash": "864e0af6659c8753",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_03_investigation_b.b3_line_aqing_deny": {
+      "file": "scene_03_investigation_b_b3_line_aqing_deny.mp3",
+      "speaker": "阿倾",
+      "text_hash": "c4a65359ad3622bc",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_03_investigation_b.b3_line_guoping_01": {
@@ -521,7 +623,7 @@
     "scene_03_investigation_b.b3_line_steward_01": {
       "file": "scene_03_investigation_b_b3_line_steward_01.mp3",
       "speaker": "主理人",
-      "text_hash": "bd65d1ee6c17a4cc",
+      "text_hash": "8389c1c42f448da8",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_b.b3_line_steward_02": {
@@ -534,6 +636,12 @@
       "file": "scene_03_investigation_b_b3_line_steward_03.mp3",
       "speaker": "主理人",
       "text_hash": "0cb873be226b360b",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_03_investigation_b.b3_line_steward_confront": {
+      "file": "scene_03_investigation_b_b3_line_steward_confront.mp3",
+      "speaker": "主理人",
+      "text_hash": "7006980f3db12fa1",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_b.b4_line_aqing": {
@@ -569,7 +677,7 @@
     "scene_03_investigation_b.item3_line_guoping": {
       "file": "scene_03_investigation_b_item3_line_guoping.mp3",
       "speaker": "林国平",
-      "text_hash": "6e07601bd5dabecb",
+      "text_hash": "394a1690d6de8b1c",
       "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
     },
     "scene_03_investigation_b.item3_line_guoping_02": {
@@ -605,13 +713,25 @@
     "scene_03_investigation_b.line_guoping_02": {
       "file": "scene_03_investigation_b_line_guoping_02.mp3",
       "speaker": "林国平",
-      "text_hash": "51cd97880d268cf8",
+      "text_hash": "dcc4d60b195ed3ae",
+      "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_03_investigation_b.line_guoping_who": {
+      "file": "scene_03_investigation_b_line_guoping_who.mp3",
+      "speaker": "林国平",
+      "text_hash": "9ff66695c8c786fc",
       "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
     },
     "scene_03_investigation_b.line_steward_01": {
       "file": "scene_03_investigation_b_line_steward_01.mp3",
       "speaker": "主理人",
-      "text_hash": "1761ffc5e4c41f16",
+      "text_hash": "657e334bef965c0b",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_03_investigation_b.line_steward_credential": {
+      "file": "scene_03_investigation_b_line_steward_credential.mp3",
+      "speaker": "主理人",
+      "text_hash": "5cab5437e1bfb373",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_c.c1_direct_line": {
@@ -644,10 +764,22 @@
       "text_hash": "f2fcdceb21e1f17b",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
+    "scene_03_investigation_c.c2_line_steward_02": {
+      "file": "scene_03_investigation_c_c2_line_steward_02.mp3",
+      "speaker": "主理人",
+      "text_hash": "604c7d90cc027d5e",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
     "scene_03_investigation_c.c2_line_xiaoman_01": {
       "file": "scene_03_investigation_c_c2_line_xiaoman_01.mp3",
       "speaker": "林小满",
-      "text_hash": "423adcb4f30ddcb7",
+      "text_hash": "7b7cb3cafd7e8abd",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_03_investigation_c.c2_line_xiaoman_01b": {
+      "file": "scene_03_investigation_c_c2_line_xiaoman_01b.mp3",
+      "speaker": "林小满",
+      "text_hash": "d0531f1091afa9f4",
       "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
     },
     "scene_03_investigation_c.c2_line_xiaoman_02": {
@@ -665,7 +797,13 @@
     "scene_03_investigation_c.c3_line_steward_02": {
       "file": "scene_03_investigation_c_c3_line_steward_02.mp3",
       "speaker": "主理人",
-      "text_hash": "b20faa9acb0d117a",
+      "text_hash": "d6568937806327e7",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_03_investigation_c.c3_line_steward_04": {
+      "file": "scene_03_investigation_c_c3_line_steward_04.mp3",
+      "speaker": "主理人",
+      "text_hash": "67c56a769e68de39",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_c.c3_line_xiaoman_01": {
@@ -689,7 +827,13 @@
     "scene_03_investigation_c.c3_line_xiaoman_04": {
       "file": "scene_03_investigation_c_c3_line_xiaoman_04.mp3",
       "speaker": "林小满",
-      "text_hash": "93e4bce6063be4c2",
+      "text_hash": "886fab69cf883145",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_03_investigation_c.c3_line_xiaoman_04b": {
+      "file": "scene_03_investigation_c_c3_line_xiaoman_04b.mp3",
+      "speaker": "林小满",
+      "text_hash": "495e5294ef912ae7",
       "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
     },
     "scene_03_investigation_c.c3_line_xiaoman_05": {
@@ -707,7 +851,7 @@
     "scene_03_investigation_c.c4_line_steward": {
       "file": "scene_03_investigation_c_c4_line_steward.mp3",
       "speaker": "主理人",
-      "text_hash": "62989808e01c09d6",
+      "text_hash": "cac66779f712e50b",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_c.c4_line_xiaoman_01": {
@@ -749,13 +893,19 @@
     "scene_03_investigation_c.c5_line_aqing_03": {
       "file": "scene_03_investigation_c_c5_line_aqing_03.mp3",
       "speaker": "阿倾",
-      "text_hash": "0e3a0877df6c443d",
+      "text_hash": "24df9ef8370912e8",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_03_investigation_c.c5_line_aqing_invite_fear": {
+      "file": "scene_03_investigation_c_c5_line_aqing_invite_fear.mp3",
+      "speaker": "阿倾",
+      "text_hash": "1cd19562cb67aadb",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_03_investigation_c.c5_line_steward": {
       "file": "scene_03_investigation_c_c5_line_steward.mp3",
       "speaker": "主理人",
-      "text_hash": "208cf7ee90013581",
+      "text_hash": "abb06ed8b2763b07",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_c.c5_no_invite_line": {
@@ -767,13 +917,19 @@
     "scene_03_investigation_c.line_steward_01": {
       "file": "scene_03_investigation_c_line_steward_01.mp3",
       "speaker": "主理人",
-      "text_hash": "dc59675c9787d9fe",
+      "text_hash": "7d7f06c868bc61ba",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_c.line_steward_02": {
       "file": "scene_03_investigation_c_line_steward_02.mp3",
       "speaker": "主理人",
-      "text_hash": "b4d41495b4ae7ad5",
+      "text_hash": "05cd12898900bcf8",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_03_investigation_c.line_steward_reassure": {
+      "file": "scene_03_investigation_c_line_steward_reassure.mp3",
+      "speaker": "主理人",
+      "text_hash": "63749a1f2be72b15",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_03_investigation_c.line_xiaoman_01": {
@@ -792,6 +948,12 @@
       "file": "scene_03_investigation_c_line_xiaoman_03.mp3",
       "speaker": "林小满",
       "text_hash": "b0eb5b982124cb5d",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_03_investigation_c.line_xiaoman_check": {
+      "file": "scene_03_investigation_c_line_xiaoman_check.mp3",
+      "speaker": "林小满",
+      "text_hash": "dd9078b7f15e67e4",
       "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
     },
     "scene_04_restore.contradiction_1_line_aqing_01": {
@@ -827,13 +989,19 @@
     "scene_04_restore.contradiction_2_line_steward": {
       "file": "scene_04_restore_contradiction_2_line_steward.mp3",
       "speaker": "主理人",
-      "text_hash": "d3887ba9efed839c",
+      "text_hash": "9b41eddf4a20112b",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_04_restore.contradiction_3_line_staff": {
       "file": "scene_04_restore_contradiction_3_line_staff.mp3",
       "speaker": "站务员",
-      "text_hash": "5f91da95039617ba",
+      "text_hash": "e191b1c6d27cab53",
+      "profile_key": "zh-CN-YunyangNeural|+2%|-2Hz"
+    },
+    "scene_04_restore.contradiction_3_line_staff_02": {
+      "file": "scene_04_restore_contradiction_3_line_staff_02.mp3",
+      "speaker": "站务员",
+      "text_hash": "cb02e09f735601a7",
       "profile_key": "zh-CN-YunyangNeural|+2%|-2Hz"
     },
     "scene_04_restore.contradiction_3_line_steward": {
@@ -842,10 +1010,16 @@
       "text_hash": "282e048bb8f94c4a",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
+    "scene_04_restore.contradiction_3_line_steward_ask": {
+      "file": "scene_04_restore_contradiction_3_line_steward_ask.mp3",
+      "speaker": "主理人",
+      "text_hash": "ad15164775ceb5e4",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
     "scene_04_restore.line_aqing_01": {
       "file": "scene_04_restore_line_aqing_01.mp3",
       "speaker": "阿倾",
-      "text_hash": "4ca5fef7aa28fb46",
+      "text_hash": "cf28488397e5f82e",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_04_restore.line_steward_01": {
@@ -869,31 +1043,43 @@
     "scene_04_restore.partial_line_steward": {
       "file": "scene_04_restore_partial_line_steward.mp3",
       "speaker": "主理人",
-      "text_hash": "7fca424d7c497a55",
+      "text_hash": "954863caf35266e5",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_04_restore.truth_line_aqing_collapse_01": {
       "file": "scene_04_restore_truth_line_aqing_collapse_01.mp3",
       "speaker": "阿倾",
-      "text_hash": "e416d4139c485288",
+      "text_hash": "4d04378131c90b22",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_04_restore.truth_line_aqing_collapse_02": {
       "file": "scene_04_restore_truth_line_aqing_collapse_02.mp3",
       "speaker": "阿倾",
-      "text_hash": "0a4b40ccfca5b74b",
+      "text_hash": "dc2b04d84d75fddc",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_04_restore.truth_line_aqing_collapse_03": {
       "file": "scene_04_restore_truth_line_aqing_collapse_03.mp3",
       "speaker": "阿倾",
-      "text_hash": "e045b0bc1f650bf3",
+      "text_hash": "bcb82c67e6ee41ac",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_04_restore.truth_line_aqing_collapse_04": {
       "file": "scene_04_restore_truth_line_aqing_collapse_04.mp3",
       "speaker": "阿倾",
-      "text_hash": "e101e9cff5bc3247",
+      "text_hash": "28d36abdd36cf984",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_04_restore.truth_line_aqing_refuse_reason": {
+      "file": "scene_04_restore_truth_line_aqing_refuse_reason.mp3",
+      "speaker": "阿倾",
+      "text_hash": "60e2c0748a5b609c",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_04_restore.truth_line_aqing_refuse_rehear": {
+      "file": "scene_04_restore_truth_line_aqing_refuse_rehear.mp3",
+      "speaker": "阿倾",
+      "text_hash": "68dab023b450a76f",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_04_restore.truth_line_guoping_01": {
@@ -931,6 +1117,24 @@
       "speaker": "站务员",
       "text_hash": "295dbd41bbad8b73",
       "profile_key": "zh-CN-YunyangNeural|+2%|-2Hz"
+    },
+    "scene_04_restore.truth_line_steward_after_collapse": {
+      "file": "scene_04_restore_truth_line_steward_after_collapse.mp3",
+      "speaker": "主理人",
+      "text_hash": "15827be7ad2c4d40",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_04_restore.truth_line_steward_push_rehear": {
+      "file": "scene_04_restore_truth_line_steward_push_rehear.mp3",
+      "speaker": "主理人",
+      "text_hash": "cd99b1d5befc6f30",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_04_restore.truth_line_steward_why": {
+      "file": "scene_04_restore_truth_line_steward_why.mp3",
+      "speaker": "主理人",
+      "text_hash": "8ea4b72a9b87bafb",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_04_restore.truth_line_xiaoman_01": {
       "file": "scene_04_restore_truth_line_xiaoman_01.mp3",
@@ -977,7 +1181,7 @@
     "scene_05_recommit.closer": {
       "file": "scene_05_recommit_closer.mp3",
       "speaker": "阿倾",
-      "text_hash": "6644f6fb562b7bf2",
+      "text_hash": "9aeafabda0024689",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_05_recommit.fear": {
@@ -989,13 +1193,13 @@
     "scene_05_recommit.let_go": {
       "file": "scene_05_recommit_let_go.mp3",
       "speaker": "阿倾",
-      "text_hash": "64c4d1cc2c2ee820",
+      "text_hash": "245241810c0e3681",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_05_recommit.line_aqing_01": {
       "file": "scene_05_recommit_line_aqing_01.mp3",
       "speaker": "阿倾",
-      "text_hash": "0c04b2b5201f2675",
+      "text_hash": "4d26f6bd8b5229ca",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_05_recommit.line_aqing_02": {
@@ -1013,19 +1217,25 @@
     "scene_05_recommit.line_aqing_04": {
       "file": "scene_05_recommit_line_aqing_04.mp3",
       "speaker": "阿倾",
-      "text_hash": "550e7c6937124efe",
+      "text_hash": "6d3b9532a06e9277",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_05_recommit.line_aqing_05": {
       "file": "scene_05_recommit_line_aqing_05.mp3",
       "speaker": "阿倾",
-      "text_hash": "2e208558a522a64f",
+      "text_hash": "acb0c0350edbb9dd",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_05_recommit.line_aqing_06": {
       "file": "scene_05_recommit_line_aqing_06.mp3",
       "speaker": "阿倾",
       "text_hash": "39c5cbab9ab65162",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_05_recommit.line_aqing_private_fear": {
+      "file": "scene_05_recommit_line_aqing_private_fear.mp3",
+      "speaker": "阿倾",
+      "text_hash": "97a8f18cb0aaf10f",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_05_recommit.line_steward_01": {
@@ -1040,6 +1250,18 @@
       "text_hash": "91af0875149f12f8",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
+    "scene_05_recommit.line_steward_boundary": {
+      "file": "scene_05_recommit_line_steward_boundary.mp3",
+      "speaker": "主理人",
+      "text_hash": "ab0d81eeddd57f43",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_05_recommit.line_steward_last_question": {
+      "file": "scene_05_recommit_line_steward_last_question.mp3",
+      "speaker": "主理人",
+      "text_hash": "9d0c736762d5c0e6",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
     "scene_05_recommit.little": {
       "file": "scene_05_recommit_little.mp3",
       "speaker": "阿倾",
@@ -1049,20 +1271,74 @@
     "scene_05_recommit.ordinary": {
       "file": "scene_05_recommit_ordinary.mp3",
       "speaker": "阿倾",
-      "text_hash": "3b94df624ce4276e",
+      "text_hash": "6d413c1b2329330b",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_05_recommit.return": {
       "file": "scene_05_recommit_return.mp3",
       "speaker": "阿倾",
-      "text_hash": "95a359d0328983e5",
+      "text_hash": "ccc20c718d956bb3",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_05_recommit.wish": {
       "file": "scene_05_recommit_wish.mp3",
       "speaker": "主理人",
-      "text_hash": "cf44fa51aefbc84d",
+      "text_hash": "60b3ce087ed85180",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_06_intervention.a_epilogue_line_aqing": {
+      "file": "scene_06_intervention_a_epilogue_line_aqing.mp3",
+      "speaker": "阿倾",
+      "text_hash": "45f74b033fe1148c",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_06_intervention.a_epilogue_line_guoping_01": {
+      "file": "scene_06_intervention_a_epilogue_line_guoping_01.mp3",
+      "speaker": "林国平",
+      "text_hash": "5bc1b7ad0eb2ab61",
+      "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_06_intervention.a_epilogue_line_guoping_02": {
+      "file": "scene_06_intervention_a_epilogue_line_guoping_02.mp3",
+      "speaker": "林国平",
+      "text_hash": "70c92e79d63df105",
+      "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_06_intervention.a_epilogue_line_xiaoman_01": {
+      "file": "scene_06_intervention_a_epilogue_line_xiaoman_01.mp3",
+      "speaker": "林小满",
+      "text_hash": "7f22e1688925e68f",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_06_intervention.a_epilogue_line_xiaoman_02": {
+      "file": "scene_06_intervention_a_epilogue_line_xiaoman_02.mp3",
+      "speaker": "林小满",
+      "text_hash": "74a90f9b3ef3ecba",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_06_intervention.a_epilogue_line_xiaoman_03": {
+      "file": "scene_06_intervention_a_epilogue_line_xiaoman_03.mp3",
+      "speaker": "林小满",
+      "text_hash": "880a216728353189",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_06_intervention.b_epilogue_line_aqing": {
+      "file": "scene_06_intervention_b_epilogue_line_aqing.mp3",
+      "speaker": "阿倾",
+      "text_hash": "a58d69a0e5ab0fdd",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_06_intervention.b_epilogue_line_guoping_01": {
+      "file": "scene_06_intervention_b_epilogue_line_guoping_01.mp3",
+      "speaker": "林国平",
+      "text_hash": "fab4d1de1f03fce3",
+      "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_06_intervention.b_epilogue_line_xiaoman_01": {
+      "file": "scene_06_intervention_b_epilogue_line_xiaoman_01.mp3",
+      "speaker": "林小满",
+      "text_hash": "69bbf40a3c110385",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
     },
     "scene_06_intervention.b_line_guoping_01": {
       "file": "scene_06_intervention_b_line_guoping_01.mp3",
@@ -1079,25 +1355,133 @@
     "scene_06_intervention.b_line_steward_01": {
       "file": "scene_06_intervention_b_line_steward_01.mp3",
       "speaker": "主理人",
-      "text_hash": "b8a904365eaa1101",
+      "text_hash": "c3643887b4ec8d7a",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_06_intervention.b_line_steward_02": {
       "file": "scene_06_intervention_b_line_steward_02.mp3",
       "speaker": "主理人",
-      "text_hash": "54414ade80953333",
+      "text_hash": "2c5de228cbf76bd2",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_aqing_01": {
+      "file": "scene_06_intervention_c_epilogue_line_aqing_01.mp3",
+      "speaker": "阿倾",
+      "text_hash": "75e99c3719f4c627",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_aqing_02": {
+      "file": "scene_06_intervention_c_epilogue_line_aqing_02.mp3",
+      "speaker": "阿倾",
+      "text_hash": "3382d050080ad69b",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_aqing_03": {
+      "file": "scene_06_intervention_c_epilogue_line_aqing_03.mp3",
+      "speaker": "阿倾",
+      "text_hash": "e9ff656599d8b84b",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_guoping_01": {
+      "file": "scene_06_intervention_c_epilogue_line_guoping_01.mp3",
+      "speaker": "林国平",
+      "text_hash": "8b632da5ac8ce559",
+      "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_guoping_02": {
+      "file": "scene_06_intervention_c_epilogue_line_guoping_02.mp3",
+      "speaker": "林国平",
+      "text_hash": "0d7b7923aeac6393",
+      "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_guoping_03": {
+      "file": "scene_06_intervention_c_epilogue_line_guoping_03.mp3",
+      "speaker": "林国平",
+      "text_hash": "36717a88a57fce0a",
+      "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_guoping_04": {
+      "file": "scene_06_intervention_c_epilogue_line_guoping_04.mp3",
+      "speaker": "林国平",
+      "text_hash": "d5e64fc5661f3c5b",
+      "profile_key": "zh-CN-YunjianNeural|-13%|-12Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_steward_01": {
+      "file": "scene_06_intervention_c_epilogue_line_steward_01.mp3",
+      "speaker": "主理人",
+      "text_hash": "899cc7b822b11e87",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_steward_02": {
+      "file": "scene_06_intervention_c_epilogue_line_steward_02.mp3",
+      "speaker": "主理人",
+      "text_hash": "3afe2d951c748cd1",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_xiaoman_01": {
+      "file": "scene_06_intervention_c_epilogue_line_xiaoman_01.mp3",
+      "speaker": "林小满",
+      "text_hash": "071f730a8f8dbad8",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_xiaoman_02": {
+      "file": "scene_06_intervention_c_epilogue_line_xiaoman_02.mp3",
+      "speaker": "林小满",
+      "text_hash": "dd40f3cc081910b7",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_xiaoman_03": {
+      "file": "scene_06_intervention_c_epilogue_line_xiaoman_03.mp3",
+      "speaker": "林小满",
+      "text_hash": "a7158f9cfee31455",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_xiaoman_04": {
+      "file": "scene_06_intervention_c_epilogue_line_xiaoman_04.mp3",
+      "speaker": "林小满",
+      "text_hash": "5c43df8e8e4cc562",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_06_intervention.c_epilogue_line_xiaoman_05": {
+      "file": "scene_06_intervention_c_epilogue_line_xiaoman_05.mp3",
+      "speaker": "林小满",
+      "text_hash": "b87f5b681912b004",
+      "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
+    },
+    "scene_06_intervention.c_epilogue_partial_line_aqing": {
+      "file": "scene_06_intervention_c_epilogue_partial_line_aqing.mp3",
+      "speaker": "阿倾",
+      "text_hash": "6908ba1640a8e0fb",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
+    },
+    "scene_06_intervention.c_epilogue_partial_line_steward": {
+      "file": "scene_06_intervention_c_epilogue_partial_line_steward.mp3",
+      "speaker": "主理人",
+      "text_hash": "4c5dc7b707d6d7ad",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_06_intervention.c_line_aqing_resist": {
+      "file": "scene_06_intervention_c_line_aqing_resist.mp3",
+      "speaker": "阿倾",
+      "text_hash": "ad498be8720006fe",
+      "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_06_intervention.c_line_steward_01": {
       "file": "scene_06_intervention_c_line_steward_01.mp3",
       "speaker": "主理人",
-      "text_hash": "e3d4d2fd893ac0b7",
+      "text_hash": "40479785e2fa7e37",
+      "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
+    },
+    "scene_06_intervention.c_line_steward_boundary": {
+      "file": "scene_06_intervention_c_line_steward_boundary.mp3",
+      "speaker": "主理人",
+      "text_hash": "637c53c187c5020e",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_06_intervention.c_reply_high": {
       "file": "scene_06_intervention_c_reply_high.mp3",
       "speaker": "林小满",
-      "text_hash": "1840f7ab16abfe06",
+      "text_hash": "cd76ccd37d407aa0",
       "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
     },
     "scene_06_intervention.c_reply_mid": {
@@ -1109,25 +1493,25 @@
     "scene_06_intervention.c_retry_success": {
       "file": "scene_06_intervention_c_retry_success.mp3",
       "speaker": "林小满",
-      "text_hash": "96295ba078d2ccc8",
+      "text_hash": "2d0e4456c1880c4f",
       "profile_key": "zh-CN-XiaoxiaoNeural|+0%|+1Hz"
     },
     "scene_06_intervention.d_line_aqing": {
       "file": "scene_06_intervention_d_line_aqing.mp3",
       "speaker": "阿倾",
-      "text_hash": "e329ec4b0a6c2e46",
+      "text_hash": "5d5cf6d2a9269142",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     },
     "scene_06_intervention.d_line_steward": {
       "file": "scene_06_intervention_d_line_steward.mp3",
       "speaker": "主理人",
-      "text_hash": "0c41d1bc28960532",
+      "text_hash": "fbfffefb2d4ee0a6",
       "profile_key": "zh-CN-YunjianNeural|-4%|-3Hz"
     },
     "scene_06_intervention.line_aqing_01": {
       "file": "scene_06_intervention_line_aqing_01.mp3",
       "speaker": "阿倾",
-      "text_hash": "5e13a44c91ff1734",
+      "text_hash": "e2b8084260eea7a4",
       "profile_key": "zh-CN-YunxiNeural|-2%|+3Hz"
     }
   }

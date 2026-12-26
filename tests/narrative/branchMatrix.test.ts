@@ -16,6 +16,7 @@ interface DriveOptions {
   }
   modules?: string[]
   maxSteps?: number
+  visited?: string[]
 }
 
 const A_DEEP_CHOICES: ChoicePlan = {
@@ -71,6 +72,7 @@ async function driveToEnding(game: GameStore, options: DriveOptions = {}) {
       await game.advance()
       continue
     }
+    options.visited?.push(node.id)
 
     if (node.type === 'ending') {
       if (!game.endingResolution) {
@@ -222,7 +224,9 @@ describe('分支矩阵：真实场景 JSON 从标题走到结局', () => {
   it('路径 4：A+C+完整还原，行动 C → 结局三《雨停以后》', async () => {
     const game = createGame()
     await game.startNewGame()
+    const visited: string[] = []
     const resolution = await driveToEnding(game, {
+      visited,
       choices: {
         'scene_03_investigation.hub': ['enter_a', 'enter_c', 'finish'],
         ...A_DEEP_CHOICES,
@@ -255,6 +259,15 @@ describe('分支矩阵：真实场景 JSON 从标题走到结局', () => {
     expect(game.clueIds).not.toContain('clue_B1')
     expect(game.endingsUnlocked).toEqual(['ending_03'])
     expect(loadGallery()).toEqual(['ending_03'])
+    const familyScene = visited.indexOf('scene_06_intervention.c_epilogue_family_01')
+    const daughterFear = visited.indexOf('scene_06_intervention.c_epilogue_line_xiaoman_02')
+    const aqingRelease = visited.indexOf('scene_06_intervention.c_epilogue_line_aqing_03')
+    const lastSceneBeat = visited.indexOf('scene_06_intervention.c_epilogue_stage_light_off')
+    expect(familyScene).toBeGreaterThan(-1)
+    expect(daughterFear).toBeGreaterThan(familyScene)
+    expect(aqingRelease).toBeGreaterThan(daughterFear)
+    expect(lastSceneBeat).toBeGreaterThan(aqingRelease)
+    expect(visited.at(-1)).toBe('scene_06_intervention.c_epilogue_stage_light_off')
   })
 
   it('路径 5：低介入，行动 D → 结局四《未送达》', async () => {

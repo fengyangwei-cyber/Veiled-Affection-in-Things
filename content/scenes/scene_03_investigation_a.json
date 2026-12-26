@@ -16,7 +16,9 @@
       "type": "branch",
       "cases": [
         {
-          "when": { "choice_made": "scene_03_investigation_a.return_hub:return" },
+          "when": {
+            "choice_made": "scene_03_investigation_a.return_hub:return"
+          },
           "next": "scene_03_investigation_a.recap"
         }
       ],
@@ -82,35 +84,56 @@
       "type": "narration",
       "variant": "stage",
       "text": "他不动声色地把伞整个倾向女儿那边。伞沿的雨水成串落在他右肩上。",
+      "next": "scene_03_investigation_a.stage_aqing_imagination"
+    },
+    {
+      "id": "scene_03_investigation_a.stage_aqing_imagination",
+      "type": "narration",
+      "variant": "stage",
+      "text": "阿倾的想象又回到这一刻。它一遍遍试着改变伞的偏向，仿佛只要刚才偏得再准一点，后来的事就不会发生。",
       "next": "scene_03_investigation_a.choice_a1_hub"
     },
     {
       "id": "scene_03_investigation_a.choice_a1_hub",
       "type": "choice",
-      "prompt": "选择 A-1：伞的偏向",
-      "hint": "把伞倾向哪一侧？可反复尝试，没有完美位置。",
+      "prompt": "阿倾忍不住想：如果当时……",
+      "hint": "试着改变阿倾想象中的伞面位置。这里不是真实历史，只会留下它反复想象过的结果。",
       "layout": "grid",
       "options": [
         {
           "id": "lean_xiaoman",
-          "text": "把伞倾向小满",
+          "text": "想象伞倾向小满",
           "note": "小满完全遮住，林国平右肩湿透，雨水顺着袖子往下滴。",
-          "condition": { "not": { "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_xiaoman" } },
+          "condition": {
+            "not": {
+              "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_xiaoman"
+            }
+          },
           "next": "scene_03_investigation_a.reaction_lean_xiaoman"
         },
         {
           "id": "lean_guoping",
-          "text": "把伞倾向林国平",
-          "note": "男人遮住了，小满半边身子立刻淋在雨里，打了个喷嚏，书包带子湿了一片。",
-          "condition": { "not": { "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_guoping" } },
+          "text": "想象伞倾向林国平",
+          "note": "老林遮住了，小满半边身子淋在雨里，打了个喷嚏。",
+          "condition": {
+            "not": {
+              "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_guoping"
+            }
+          },
           "next": "scene_03_investigation_a.reaction_lean_guoping"
         },
         {
           "id": "lean_middle",
-          "text": "努力撑在两人中间",
+          "text": "想象伞撑在两人中间",
           "note": "两人站得有一段距离，伞面不够大，谁都没有被完全遮住，两个人的肩膀各湿一半。",
-          "condition": { "not": { "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_middle" } },
-          "effects": { "cognition": "+1" },
+          "condition": {
+            "not": {
+              "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_middle"
+            }
+          },
+          "effects": {
+            "cognition": "+1"
+          },
           "next": "scene_03_investigation_a.reaction_lean_middle"
         },
         {
@@ -118,9 +141,15 @@
           "text": "继续听下去",
           "condition": {
             "any_of": [
-              { "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_xiaoman" },
-              { "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_guoping" },
-              { "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_middle" }
+              {
+                "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_xiaoman"
+              },
+              {
+                "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_guoping"
+              },
+              {
+                "choice_made": "scene_03_investigation_a.choice_a1_hub:lean_middle"
+              }
             ]
           },
           "next": "scene_03_investigation_a.narration_no_perfect"
@@ -238,7 +267,11 @@
       "clue_id": "clue_A1",
       "title": "童年的“不用接”",
       "description": "小满童年说“不用来接”，是逞强，也是心疼父亲湿肩；林国平的解码是“她能自己走，但我仍不能让她淋雨”。同一句话，从一开始就有两层意思。",
-      "effects": { "add_clues": ["clue_A1"] },
+      "effects": {
+        "add_clues": [
+          "clue_A1"
+        ]
+      },
       "next": "scene_03_investigation_a.choice_a2_hidden"
     },
     {
@@ -250,7 +283,6 @@
         {
           "id": "dive_deeper",
           "text": "“再往深处看看。”",
-          "note": "循着声音往里走。",
           "next": "scene_03_investigation_a.a3_open"
         },
         {
@@ -305,7 +337,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇沉默",
-      "text": "你看他空出来的那一小块地方……刚好够小满站进去。",
+      "text": "……他不是在留我。他是在练。练怎么把我撑到她那边。",
       "next": "scene_03_investigation_a.clue_a2"
     },
     {
@@ -313,8 +345,12 @@
       "type": "clue",
       "clue_id": "clue_A2",
       "title": "深夜练伞",
-      "description": "林国平七次修伞，不只是节俭，更是在反复练习如何把伞撑稳、如何让女儿不淋雨。这是结局三小满“看见”父亲的关键记忆。",
-      "effects": { "add_clues": ["clue_A2"] },
+      "description": "林国平七次修伞，不只是节俭，也在反复校准伞的位置，让小满站进去时不再挨淋。",
+      "effects": {
+        "add_clues": [
+          "clue_A2"
+        ]
+      },
       "next": "scene_03_investigation_a.a4_open"
     },
     {
@@ -346,32 +382,46 @@
       "speaker": "阿倾",
       "emotion": "动摇",
       "direction": "迅速恢复认真，下结论",
-      "text": "你看，她一出校门就往这边找。要是那天老林真没来……她得在雨里站多久啊？",
+      "text": "那就把我修得更稳。既然他一直在练，我更不能在最关键的时候歪。",
+      "next": "scene_03_investigation_a.line_steward_a4"
+    },
+    {
+      "id": "scene_03_investigation_a.line_steward_a4",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "你刚说，他是在练怎么把伞撑稳。……可光把你修直，好像不够。",
+      "next": "scene_03_investigation_a.line_aqing_a4_defend"
+    },
+    {
+      "id": "scene_03_investigation_a.line_aqing_a4_defend",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "紧张辩解",
+      "text": "只要把我修直，他们就不用再争了。修好我，有什么不对？",
       "next": "scene_03_investigation_a.choice_a3_response"
     },
     {
       "id": "scene_03_investigation_a.choice_a3_response",
       "type": "choice",
-      "prompt": "选择 A-3：主理人回应",
-      "hint": "记录 cognition（阿倾认知修正度）。",
+      "prompt": "阿倾又把答案压回了“修直自己”",
+      "hint": "这一次，你要怎样回应它？",
       "options": [
         {
           "id": "she_is_28",
-          "text": "“那是校门口。南站那天，她见到的可是摔倒的爸爸。”",
-          "note": "阿倾一愣，认知修正 +1",
-          "effects": { "cognition": "+1" },
+          "text": "“这回修直了，下回呢？”",
+          "effects": {
+            "cognition": "+1"
+          },
           "next": "scene_03_investigation_a.return_hub"
         },
         {
           "id": "maybe",
-          "text": "“也许吧。”",
-          "note": "不置可否",
+          "text": "“先记住刚才那一幕。”",
           "next": "scene_03_investigation_a.return_hub"
         },
         {
           "id": "you_are_right",
-          "text": "“那咱们先把伞修好。”",
-          "note": "阿倾笃定，认知修正不变",
+          "text": "“先把伞修稳。别的，等他们自己说。”",
           "next": "scene_03_investigation_a.return_hub"
         }
       ]

@@ -27,7 +27,6 @@
         {
           "id": "keep_scars",
           "text": "保留七处旧痕，只在断骨处加固",
-          "note": "它仍然是一把修过很多次的旧伞，只是这次能稳稳撑开。",
           "effects": {
             "repair_style": "保留旧痕"
           },
@@ -36,7 +35,6 @@
         {
           "id": "make_new",
           "text": "把主骨完全翻新，让外观尽量像新伞",
-          "note": "旧伤被覆盖，但它经历过的十五年不会因此消失。",
           "effects": {
             "repair_style": "全新"
           },
@@ -85,7 +83,7 @@
       "id": "scene_05_recommit.return",
       "type": "dialogue",
       "speaker": "阿倾",
-      "text": "以后下雨，我还能来这儿找您吗？",
+      "text": "以后下雨，我还能来这儿找你吗？",
       "emotion": "动摇",
       "next": "scene_05_recommit.clock"
     },
@@ -101,7 +99,7 @@
       "id": "scene_05_recommit.wish",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "修好伞骨，只是让你能再撑开。等你牵挂的事有了着落，你才可能变回一把普通的伞。",
+      "text": "修好伞骨，你就能重新撑开了。……等你牵挂的那件事落了地，你才会变回一把普通的伞。",
       "next": "scene_05_recommit.fear"
     },
     {
@@ -123,14 +121,14 @@
       "id": "scene_05_recommit.ordinary",
       "type": "dialogue",
       "speaker": "阿倾",
-      "text": "我还想知道，小满以后出门记不记得带伞。老林的膝盖，会不会好一点。",
+      "text": "我还能替他们挡雨。只要你把伞骨修直，我就还和前十五年一样有用。",
       "next": "scene_05_recommit.closer"
     },
     {
       "id": "scene_05_recommit.closer",
       "type": "dialogue",
       "speaker": "阿倾",
-      "text": "还有，下次他们一起走路的时候……能不能靠得近一点。",
+      "text": "把我送到南站。老林看见我修好了，就会去。小满看见我在他手里，也不会再生气。",
       "next": "scene_05_recommit.measure"
     },
     {
@@ -144,8 +142,8 @@
       "id": "scene_05_recommit.let_go",
       "type": "dialogue",
       "speaker": "阿倾",
-      "text": "不过，要是他们都好好的……那我不知道，好像也没关系。",
-      "direction": "低头笑了一下",
+      "text": "别问了。先把我修好，送我去。",
+      "direction": "手指攥紧了伞柄",
       "next": "scene_05_recommit.pause"
     },
     {
@@ -160,7 +158,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "您说，她那天喊“别来”的时候，是不是吓坏了？",
+      "text": "你说，她那天喊“别来”的时候，是不是吓坏了？",
       "next": "scene_05_recommit.line_steward_01"
     },
     {
@@ -212,7 +210,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "我不知道。",
+      "text": "我不知道。可只要我还在，他们就能站在同一把伞下。",
       "next": "scene_05_recommit.stage_first_time_unsure"
     },
     {
@@ -227,7 +225,29 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "以前一下雨，我就知道该往哪边偏。可这回……我想先听听，他俩到底想在哪儿见。",
+      "text": "那就送我去南站。让他们再试一次。",
+      "next": "scene_05_recommit.line_steward_boundary"
+    },
+    {
+      "id": "scene_05_recommit.line_steward_boundary",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "你让我送的哪是伞。你是要他们照老样子，再走一遍。",
+      "next": "scene_05_recommit.line_aqing_private_fear"
+    },
+    {
+      "id": "scene_05_recommit.line_aqing_private_fear",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇沉默",
+      "text": "我怕他们不再需要一把会说话的伞。",
+      "next": "scene_05_recommit.line_steward_last_question"
+    },
+    {
+      "id": "scene_05_recommit.line_steward_last_question",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "……所以你就宁可一直坏着。坏着，才还有你的事，是吧。",
       "next": "scene_05_recommit.stage_write_card"
     },
     {
@@ -243,9 +263,9 @@
       "variant": "card",
       "title": "委托记录・委托修正",
       "lines": [
-        "原委托（已完成修复部分）：修好旧伞，周日雨前送达林国平手中。",
-        "委托修正：如何交付这把伞？",
-        "是照旧送他去南站，是劝他留下、替他传话，是让他们看完彼此的记忆、把话说完，还是——只修好伞，不介入他们的人生。"
+        "原委托：修好旧伞，周日雨前送达林国平手中。",
+        "阿倾的修正：把我送到南站，让父女像从前一样共伞。",
+        "主理人的备注：修好的是伞；要不要见面、怎样见面，由林国平和林小满自己决定。"
       ],
       "next": "scene_05_recommit.sfx_phone_vibrate"
     },
@@ -263,7 +283,7 @@
       "title": "时间提醒",
       "lines": [
         "林小满所乘车次：12:40 到站",
-        "林国平的备忘录（B 线可获得 / 或此刻阿倾说出）：11:30 出门，早点到，风大。"
+        "林国平给自己写的提醒：11:30 出门，“早点到，风大”。"
       ],
       "next": "scene_05_recommit.line_aqing_06"
     },
@@ -279,13 +299,12 @@
     {
       "id": "scene_05_recommit.choice_5_1",
       "type": "choice",
-      "prompt": "准备好出门了吗？",
-      "hint": "小满十二点四十到站。老林还在等这把伞。",
+      "prompt": "门外的雨还在下。现在该怎样面对他们？",
+      "hint": "小满十二点四十到站，老林还在等这把伞。阿倾的旧方案和你自己的判断，已经不能同时成立。",
       "options": [
         {
           "id": "proceed",
-          "text": "收起委托卡，拿上伞。",
-          "note": "门外的雨还在下。",
+          "text": "收起委托卡，拿上伞，去见他们。",
           "next": "scene_05_recommit.checkpoint_04"
         }
       ]

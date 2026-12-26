@@ -31,7 +31,7 @@
       "speaker": "阿倾",
       "direction": "紧张",
       "emotion": "笃定",
-      "text": "您不信我？我那天就躺在那儿啊。",
+      "text": "你不信我？我那天就躺在那儿啊。",
       "next": "scene_04_restore.line_steward_02"
     },
     {
@@ -74,13 +74,19 @@
       "puzzle": "south_station",
       "stage": "first",
       "outcomes": {
-        "wrong": { "next": "scene_04_restore.wrong_audio_playback" },
+        "wrong": {
+          "next": "scene_04_restore.wrong_audio_playback"
+        },
         "partial": {
-          "effects": { "truth_level": 1 },
+          "effects": {
+            "truth_level": 1
+          },
           "next": "scene_04_restore.partial_open"
         },
         "full": {
-          "effects": { "truth_level": 2 },
+          "effects": {
+            "truth_level": 2
+          },
           "next": "scene_04_restore.truth_memory_open"
         }
       }
@@ -128,8 +134,14 @@
           "note": "需要线索：折返与求助（C 线）",
           "condition": {
             "all_of": [
-              { "has_clue": "clue_C2" },
-              { "not": { "choice_made": "scene_04_restore.contradictions_hub:contradiction_1" } }
+              {
+                "has_clue": "clue_C2"
+              },
+              {
+                "not": {
+                  "choice_made": "scene_04_restore.contradictions_hub:contradiction_1"
+                }
+              }
             ]
           },
           "next": "scene_04_restore.contradiction_1_stage"
@@ -140,8 +152,14 @@
           "note": "需要线索：毛巾与支付记录（C 线）",
           "condition": {
             "all_of": [
-              { "has_clue": "clue_C3" },
-              { "not": { "choice_made": "scene_04_restore.contradictions_hub:contradiction_2" } }
+              {
+                "has_clue": "clue_C3"
+              },
+              {
+                "not": {
+                  "choice_made": "scene_04_restore.contradictions_hub:contradiction_2"
+                }
+              }
             ]
           },
           "next": "scene_04_restore.contradiction_2_stage"
@@ -152,8 +170,14 @@
           "note": "需要线索：新断骨与灰色颗粒",
           "condition": {
             "all_of": [
-              { "has_clue": "clue_04" },
-              { "not": { "choice_made": "scene_04_restore.contradictions_hub:contradiction_3" } }
+              {
+                "has_clue": "clue_04"
+              },
+              {
+                "not": {
+                  "choice_made": "scene_04_restore.contradictions_hub:contradiction_3"
+                }
+              }
             ]
           },
           "next": "scene_04_restore.contradiction_3_stage"
@@ -161,7 +185,7 @@
         {
           "id": "proceed",
           "text": "重新摆放南站的声音与位置",
-          "note": "把声音放回它们真正发生的顺序；即使线索不全，也可以尝试重摆",
+          "note": "线索不全也能试；把声音放回原本的顺序",
           "next": "scene_04_restore.restore_truth"
         }
       ]
@@ -216,7 +240,7 @@
       "id": "scene_04_restore.contradiction_2_line_steward",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "上个月，南站便利店，摔倒后第六分钟，有人买了毛巾。包装纸夹在你的伞里。",
+      "text": "上个月，南站便利店。你摔了以后第六分钟，有人买了条毛巾。包装纸就卡在你伞里。",
       "next": "scene_04_restore.contradiction_2_line_aqing"
     },
     {
@@ -240,7 +264,21 @@
       "type": "dialogue",
       "speaker": "站务员",
       "direction": "电话里传来站台广播声",
-      "text": "上个月那场雨啊？记得记得。一个老先生在 3 号口滑倒，他姑娘本来拖着箱子出来的，又跑回来，急得不行，来我们岗亭喊人，还去隔壁买了毛巾。我们帮着扶到边上的。老先生不肯去医院，姑娘气得直哭。",
+      "text": "上个月那场雨啊？记得记得。一个老先生在 3 号口滑倒，他姑娘本来拖着箱子出来的，又跑回来，急得不行，来我们岗亭喊人。",
+      "next": "scene_04_restore.contradiction_3_line_steward_ask"
+    },
+    {
+      "id": "scene_04_restore.contradiction_3_line_steward_ask",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "后来呢？",
+      "next": "scene_04_restore.contradiction_3_line_staff_02"
+    },
+    {
+      "id": "scene_04_restore.contradiction_3_line_staff_02",
+      "type": "dialogue",
+      "speaker": "站务员",
+      "text": "还去隔壁便利店买了毛巾。我们帮着扶到边上的。老先生不肯去医院，姑娘气得直哭。",
       "next": "scene_04_restore.contradiction_3_line_steward"
     },
     {
@@ -257,15 +295,53 @@
       "stage": "truth",
       "outcomes": {
         "full": {
-          "effects": { "truth_level": 2 },
-          "next": "scene_04_restore.rehear_open"
+          "effects": {
+            "truth_level": 2
+          },
+          "next": "scene_04_restore.truth_line_aqing_refuse_rehear"
         },
         "partial": {
-          "effects": { "truth_level": 1 },
+          "effects": {
+            "truth_level": 1
+          },
           "next": "scene_04_restore.partial_open"
         },
-        "wrong": { "stay": true }
+        "wrong": {
+          "stay": true
+        }
       }
+    },
+    {
+      "id": "scene_04_restore.truth_line_aqing_refuse_rehear",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "direction": "伸手按住播放器，声音发紧",
+      "text": "别放了。",
+      "next": "scene_04_restore.truth_line_steward_why"
+    },
+    {
+      "id": "scene_04_restore.truth_line_steward_why",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "为什么？",
+      "next": "scene_04_restore.truth_line_aqing_refuse_reason"
+    },
+    {
+      "id": "scene_04_restore.truth_line_aqing_refuse_reason",
+      "type": "dialogue",
+      "speaker": "阿倾",
+      "emotion": "动摇",
+      "direction": "声音发紧，别过脸",
+      "text": "……要是她压根没走呢？那我这些天，不是白怪自己了？",
+      "next": "scene_04_restore.truth_line_steward_push_rehear"
+    },
+    {
+      "id": "scene_04_restore.truth_line_steward_push_rehear",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "我也不知道。……可这回，咱们把后面听完。",
+      "next": "scene_04_restore.rehear_open"
     },
     {
       "id": "scene_04_restore.rehear_open",
@@ -274,9 +350,23 @@
       "title": "重听：滚轮声之后",
       "false_label": "阿倾第一次听见的版本",
       "false_memory": "“她拉起行李箱，转身走了。轮子越滚越远……后来，只剩雨声。”",
-      "initial_sounds": ["雨声", "南站广播", "倒地声", "骨折声", "行李箱远去"],
-      "restored_sounds": ["折返脚步", "便利店门铃", "站务员哨声"],
-      "restored_audio_ids": ["sound_return_steps", "sound_konbini_bell", "sound_whistle"],
+      "initial_sounds": [
+        "雨声",
+        "南站广播",
+        "倒地声",
+        "骨折声",
+        "行李箱远去"
+      ],
+      "restored_sounds": [
+        "折返脚步",
+        "便利店门铃",
+        "站务员哨声"
+      ],
+      "restored_audio_ids": [
+        "sound_return_steps",
+        "sound_konbini_bell",
+        "sound_whistle"
+      ],
       "restore_action": "把遗漏的三段声音放回原位",
       "heard_label": "重新听见的版本",
       "reveal_lines": [
@@ -434,7 +524,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "我一直以为，箱子一走远，她就走了。可我怎么没听见……她跑回来，跑得这么急。",
+      "text": "她回来了……我光听见箱子。……是我没听见。",
       "next": "scene_04_restore.truth_stage_collapse_02"
     },
     {
@@ -449,7 +539,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "动摇",
-      "text": "她喊他的时候，声音都在抖。我还当她是在发脾气。",
+      "text": "那我怎么办。……我老觉得，只要还坏着，就总有东西等着我修。",
       "next": "scene_04_restore.truth_stage_collapse_03"
     },
     {
@@ -464,7 +554,7 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "站直又歪回去",
-      "text": "老林修了我七回。这一回，我也想帮他一次。把他好好送到站口，别再摔了。",
+      "text": "错不在我……那修好了，还有我什么事？",
       "next": "scene_04_restore.truth_stage_collapse_04"
     },
     {
@@ -479,7 +569,14 @@
       "type": "dialogue",
       "speaker": "阿倾",
       "emotion": "站直又歪回去",
-      "text": "可我光顾着听他念叨要去接她。小满那句“我怎么办”……我今天才听清。",
+      "text": "那就……修吧。修新一点，旧的都磨掉，别留印子。",
+      "next": "scene_04_restore.truth_line_steward_after_collapse"
+    },
+    {
+      "id": "scene_04_restore.truth_line_steward_after_collapse",
+      "type": "dialogue",
+      "speaker": "主理人",
+      "text": "伞骨我给你接上。……可上个月那事，抹不掉。",
       "next": "scene_04_restore.clue_06_truth_chain"
     },
     {
@@ -488,7 +585,11 @@
       "clue_id": "clue_06",
       "title": "南站完整证据链",
       "description": "摔倒 → 小满先上前 → 扶到避雨处 → 跑去找站务员并买毛巾热水 → 折返 → 争执 → 父亲拒绝就医 → 两人最终离开。",
-      "effects": { "add_clues": ["clue_06"] },
+      "effects": {
+        "add_clues": [
+          "clue_06"
+        ]
+      },
       "next_scene": "scene_05_recommit"
     },
     {
@@ -511,7 +612,7 @@
       "id": "scene_04_restore.partial_line_steward",
       "type": "dialogue",
       "speaker": "主理人",
-      "text": "今天我们只能走到这里。剩下的，也许要等下一次再问。",
+      "text": "今天先到这儿。……剩下的，下回再问吧。",
       "next_scene": "scene_05_recommit"
     }
   ]

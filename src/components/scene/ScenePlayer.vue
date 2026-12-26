@@ -132,7 +132,10 @@ const aqingSpeaking = computed(() => {
 // 配角立绘：dialogue 节点的说话人为配角时在舞台左侧显示（小满按场景分童年/成年）
 const guestSpeaker = computed(() => {
   const node = game.node
-  return node?.type === 'dialogue' ? node.speaker : null
+  if (node?.type !== 'dialogue' || node.direction?.includes('声音碎片')) {
+    return null
+  }
+  return node.speaker
 })
 
 // 断伞证物：工作台检查解锁「新断骨与灰色颗粒」（clue_04）后展示
@@ -281,6 +284,7 @@ watch(
       cueVisible.value = false
     }, 4500)
   },
+  { flush: 'sync' },
 )
 
 const checkpointNextTitle = computed(() => {
@@ -488,11 +492,15 @@ watch(
     if (cue.kind === 'visual' && cue.effect === 'light_fade_out') {
       blackout.value = true
     }
+    if (cue.kind === 'visual' && cue.effect === 'return_to_studio') {
+      bgOverride.value = 'workbench'
+    }
     if (cue.kind === 'audio') {
       // 声音是证据的一部分：audio 节点统一走合成音效映射（含环境抽空特判）
       audio.triggerAudioCue(cue.cue)
     }
   },
+  { flush: 'sync' },
 )
 
 watch(
