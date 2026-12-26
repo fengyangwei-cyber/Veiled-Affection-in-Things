@@ -40,6 +40,7 @@ import {
 } from '@/systems/save/saveManager'
 import type { GameVariables, RestoreState, SaveData } from '@/types/game'
 import { useCluesStore } from './clues'
+import { useDialogueHistoryStore } from './dialogueHistory'
 
 export interface CheckpointInfo {
   id: string
@@ -69,6 +70,7 @@ const INITIAL_SCENE_ID = 'scene_00_prologue'
 
 export const useGameStore = defineStore('game', () => {
   const cluesStore = useCluesStore()
+  const dialogueHistory = useDialogueHistoryStore()
 
   const sceneId = ref('')
   const nodeId = ref('')
@@ -166,6 +168,12 @@ export const useGameStore = defineStore('game', () => {
     if (sceneChanged) {
       currentLayer.value = scene.value?.meta.layer ?? 'reality'
       lastCue.value = null
+    }
+    if (snapshot.sceneId) {
+      dialogueHistory.syncScene(snapshot.sceneId)
+      if (node.value) {
+        dialogueHistory.recordNode(snapshot.sceneId, node.value)
+      }
     }
     if (node.value?.type === 'ending') {
       finalizeEnding()
@@ -273,6 +281,7 @@ export const useGameStore = defineStore('game', () => {
 
   async function startNewGame() {
     cluesStore.reset()
+    dialogueHistory.reset()
     restoreState.value = { placed_cards: {}, played_audios: [] }
     lastUnlockedClueId.value = null
     savedCheckpoint.value = null
@@ -310,6 +319,11 @@ export const useGameStore = defineStore('game', () => {
   }
 
   async function choose(optionId: string) {
+    const current = node.value
+    const option = availableOptions.value.find((candidate) => candidate.id === optionId)
+    if (current && option && (current.type === 'choice' || current.type === 'action')) {
+      dialogueHistory.recordChoice(current, optionId, option.text)
+    }
     return engine.choose(optionId)
   }
 

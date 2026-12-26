@@ -48,6 +48,7 @@ function goBack() {
   color: #e8e6de;
   font-family: var(--font-sans, sans-serif);
   font-size: 14px;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.2s ease;
 }

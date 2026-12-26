@@ -5,6 +5,7 @@ import ClueBook from '@/components/clue-book/ClueBook.vue'
 import ClueCard from '@/components/clue-book/ClueCard.vue'
 import ChoiceList from '@/components/dialogue/ChoiceList.vue'
 import DialogueBox from '@/components/dialogue/DialogueBox.vue'
+import DialogueHistory from '@/components/dialogue/DialogueHistory.vue'
 import MessageComposer from '@/components/dialogue/MessageComposer.vue'
 import RestoreBoard from '@/components/restore-board/RestoreBoard.vue'
 import TruthRehear from '@/components/scene/TruthRehear.vue'
@@ -33,6 +34,7 @@ import type {
 import { getScene } from '@/systems/narrative/sceneLoader'
 import { bgmTrackForScene } from '@/systems/audio/bgmSynth'
 import { useGameStore } from '@/stores/game'
+import { useDialogueHistoryStore } from '@/stores/dialogueHistory'
 import { useAudioStore } from '@/stores/audio'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -48,6 +50,7 @@ const props = defineProps<{
 }>()
 
 const game = useGameStore()
+const dialogueHistory = useDialogueHistoryStore()
 const audio = useAudioStore()
 const settings = useSettingsStore()
 const route = useRoute()
@@ -307,9 +310,25 @@ let busy = false
 
 const dialogueBoxRef = ref<InstanceType<typeof DialogueBox> | null>(null)
 
+// ---- 对话历史（本场回看）：覆盖式面板，打开时阻断推进 ----
+const historyOpen = ref(false)
+
+function toggleHistory() {
+  historyOpen.value = !historyOpen.value
+}
+
+function closeTransientPanels() {
+  historyOpen.value = false
+}
+
 /** 两段式推进：打字未完先跳过打字，再真正推进 */
 function tryAdvance() {
-  if (mobileBookOpen.value || rehearingNode.value || dialogueBoxRef.value?.skipTyping()) {
+  if (
+    historyOpen.value ||
+    mobileBookOpen.value ||
+    rehearingNode.value ||
+    dialogueBoxRef.value?.skipTyping()
+  ) {
     return
   }
   void handleAdvance()
@@ -355,6 +374,13 @@ function handleKeydown(event: KeyboardEvent) {
   ) {
     return
   }
+  if (historyOpen.value) {
+    if (event.key === 'Escape' || event.key.toLowerCase() === 'h') {
+      event.preventDefault()
+      closeTransientPanels()
+      return
+    }
+  }
   if (event.key === 'Escape' && mobileBookOpen.value) {
     mobileBookOpen.value = false
     return
@@ -370,12 +396,20 @@ function handleKeydown(event: KeyboardEvent) {
   ) {
     return
   }
+  // 对话历史打开期间，除面板自身按钮外不响应推进键
+  if (historyOpen.value) {
+    return
+  }
   if (event.key === 'Enter' || event.key === ' ') {
     if (game.finished || !game.isAdvanceable) {
       return
     }
     event.preventDefault()
     tryAdvance()
+  }
+  if (event.key.toLowerCase() === 'h' && !fullFrame.value) {
+    event.preventDefault()
+    toggleHistory()
   }
   if (event.key.toLowerCase() === 'c' && !vignette.value) {
     event.preventDefault()
@@ -437,6 +471,7 @@ watch(
     // 背景覆盖由 sceneId/node 联合 watcher 按新场景首节点统一处理。
     // 窄屏切换场景后收起线索抽屉，并复位舞台内部滚动与页面滚动。
     mobileBookOpen.value = false
+    historyOpen.value = false
     resetStageScroll()
     window.scrollTo(0, 0)
 
@@ -594,6 +629,31 @@ onBeforeUnmount(() => {
         <h1 class="scene-player__title">{{ game.scene?.title ?? '加载中…' }}</h1>
       </div>
       <div class="scene-player__controls">
+        <button
+          type="button"
+          class="mute-button book-toggle history-toggle"
+          :aria-expanded="historyOpen"
+          title="对话历史（H）"
+          @click="toggleHistory"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 6h12M8 12h12M8 18h8" />
+            <circle cx="4" cy="6" r="0.9" fill="currentColor" stroke="none" />
+            <circle cx="4" cy="12" r="0.9" fill="currentColor" stroke="none" />
+            <circle cx="4" cy="18" r="0.9" fill="currentColor" stroke="none" />
+          </svg>
+          <span>对话历史</span>
+        </button>
         <button
           type="button"
           class="mute-button book-toggle"
@@ -822,6 +882,13 @@ onBeforeUnmount(() => {
       ></div>
     </div>
 
+    <DialogueHistory
+      :open="historyOpen"
+      :scene-title="game.scene?.title"
+      :entries="dialogueHistory.entries"
+      @close="closeTransientPanels"
+    />
+
     <Transition name="toast">
       <button
         v-if="game.notice && toastVisible && !vignette"
@@ -951,6 +1018,7 @@ onBeforeUnmount(() => {
   background: rgb(10 13 20 / 46%);
   backdrop-filter: blur(6px);
   color: #e8e6de;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.2s ease;
 }
@@ -1117,6 +1185,12 @@ onBeforeUnmount(() => {
   width: auto;
   gap: 6px;
   padding: 0 12px;
+}
+
+.history-toggle[aria-expanded='true'] {
+  border-color: var(--scene-accent);
+  background: rgb(169 198 239 / 16%);
+  color: #f4f7fc;
 }
 
 .book-toggle__badge {
@@ -1402,13 +1476,29 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 700px) {
-  .scene-player__header { flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+  .scene-player__header { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
   .scene-player__heading { width: 100%; }
   .scene-player__title { font-size: 19px; line-height: 1.4; }
   .scene-player__eyebrow { font-size: 12px; margin: 0; line-height: 1.5; }
-  .scene-player__controls { width: 100%; gap: 6px; }
-  .book-toggle, .scene-player__controls :deep(.back-button) { padding: 0 8px; }
-  .layer-badge { margin-left: auto; padding: 2px 5px; font-size: 12px; }
+  .scene-player__controls { width: 100%; gap: 5px; flex-wrap: nowrap; }
+  .book-toggle, .scene-player__controls :deep(.back-button) {
+    gap: 4px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .layer-badge { flex: none; margin-left: auto; padding: 2px 5px; font-size: 12px; }
+}
+
+/* 360–375 宽的小屏：按钮行再收 2–3px，避免层标签被挤出视口 */
+@media (max-width: 400px) {
+  .scene-player__controls { gap: 4px; }
+  .book-toggle, .scene-player__controls :deep(.back-button) { padding: 0 7px; }
+  .layer-badge { padding: 2px 4px; }
+}
+
+/* 320–340 宽的旧小屏：文字按钮只留文字，避免按钮行横向溢出 */
+@media (max-width: 340px) {
+  .book-toggle > svg, .scene-player__controls :deep(.back-button__icon) { display: none; }
 }
 @media (max-height: 500px) {
   .scene-player { padding: 5px 10px; }
